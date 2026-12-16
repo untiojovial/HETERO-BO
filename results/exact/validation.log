@@ -1,0 +1,43 @@
+{
+ "n_worlds": 300,
+ "checks": {
+  "V1": {
+   "checked": 900,
+   "violations": 0
+  },
+  "V2": {
+   "checked": 600,
+   "violations": 0
+  },
+  "V3": {
+   "checked": 6000,
+   "violations": 0
+  },
+  "V4": {
+   "checked": 6000,
+   "violations": 0
+  },
+  "V5": {
+   "checked": 22800,
+   "violations": 0
+  },
+  "V6": {
+   "checked": 300,
+   "violations": 0
+  },
+  "V7": {
+   "checked": 300,
+   "violations": 0
+  },
+  "V8": {
+   "checked": 300,
+   "violations": 0
+  },
+  "V9": {
+   "checked": 100,
+   "violations": 0
+  }
+ },
+ "crossing_ratio_max": 0.9259259259259259,
+ "crossing_ratio_median": 0.43301270189221935
+}

@@ -1,0 +1,134 @@
+[
+ {
+  "key": "rosenberg1972",
+  "identifier": "numdam.org RO_1972__6_2_95_0",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Multilinear (0-1) polynomial: discrete optimum = continuous optimum on the cube"
+ },
+ {
+  "key": "boros2002pseudo",
+  "identifier": "10.1016/S0166-218X(01)00341-9",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Survey; NP-hardness of pseudo-Boolean optimization; multilinear extension"
+ },
+ {
+  "key": "coolen2012signature",
+  "identifier": "10.1007/978-3-642-30662-4_8",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Survival signature for multiple component types"
+ },
+ {
+  "key": "marichal2011signature",
+  "identifier": "arXiv:1010.0162",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Signature representation valid for all coherent systems iff exchangeable component states"
+ },
+ {
+  "key": "hesterberg1995defensive",
+  "identifier": "10.1080/00401706.1995.10484303",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Defensive mixtures bound importance weights"
+ },
+ {
+  "key": "owen2000safe",
+  "identifier": "10.1080/01621459.2000.10473909",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Mixture IS with control variates; variance bound"
+ },
+ {
+  "key": "rowland2020cis",
+  "identifier": "arXiv:1910.07479; PMLR 108:45-55",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Conditional importance sampling"
+ },
+ {
+  "key": "liu2020curse",
+  "identifier": "arXiv:1910.06508; PMLR 119:6184-6193",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Variance of per-decision/stationary IS via conditional Monte Carlo"
+ },
+ {
+  "key": "wang2017switch",
+  "identifier": "arXiv:1612.01205; PMLR 70:3589-3597",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Minimax MSE lower bound for OPE; SWITCH estimator"
+ },
+ {
+  "key": "pearce2022crn",
+  "identifier": "10.1287/opre.2021.2208",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Knowledge gradient for CRN in BO"
+ },
+ {
+  "key": "maurer2003nonneg",
+  "identifier": "JIPAM 4(1) art. 15",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Lower-tail bound exp(-t^2/(2 sum E X_i^2)) for non-negative variables"
+ },
+ {
+  "key": "fan2010sharp",
+  "identifier": "10.1017/S0266466609990168",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Sharp bounds on treatment effect distribution (later corrections noted by citing papers)"
+ },
+ {
+  "key": "kallus2022harm",
+  "identifier": "arXiv:2205.10327",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Sharp bounds on fraction negatively affected"
+ },
+ {
+  "key": "goyal2023robust",
+  "identifier": "10.1287/moor.2022.1259",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Factor-model (non-rectangular) robust MDPs"
+ },
+ {
+  "key": "moulos2020bicausal",
+  "identifier": "arXiv:2010.06831",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Bicausal OT for Markov chains via DP"
+ },
+ {
+  "key": "schramm2010noise",
+  "identifier": "10.4007/annals.2010.171.619",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Randomized-algorithm (revealment) control of Fourier levels"
+ },
+ {
+  "key": "osss2005",
+  "identifier": "arXiv:cs/0508071",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "OSSS inequality: depth vs influence"
+ },
+ {
+  "key": "sui2015safeopt",
+  "identifier": "PMLR 37:997-1005",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "SafeOpt"
+ },
+ {
+  "key": "kirschner2020drbo",
+  "identifier": "arXiv:2002.09038; PMLR 108:2174-2184",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "DRBO with MMD ambiguity"
+ },
+ {
+  "key": "howard2021cs",
+  "identifier": "10.1214/20-AOS1991",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Confidence sequences"
+ },
+ {
+  "key": "perezgonzalez2026coupled",
+  "identifier": "github:untiojovial/coupled-harm-bo@1016968",
+  "verification": "full sources read (manuscript .tex, code, protocols, results)",
+  "relevant_content": "Homogeneous harm curve, Bernstein band"
+ },
+ {
+  "key": "NOT_VERIFIED_IN_SESSION",
+  "identifier": null,
+  "verification": "cited only through the bibliography of the original manuscript; not re-checked",
+  "relevant_content": "Makarov 1981; Frank-Nelsen-Schweizer 1987; O'Donnell 2014; Efron-Stein 1981; Clopper-Pearson 1934; Farouki 2012"
+ }
+]

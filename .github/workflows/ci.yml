@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-lock.txt && pip install -e .
+      - run: pytest
+      - run: mypy
+      - run: python experiments/exact/validate_theory.py 60
+      - run: python experiments/exact/counterexamples.py > /dev/null
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          use-mathlib-cache: true

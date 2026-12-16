@@ -1,0 +1,64 @@
+# HETERO-BO
+
+**Beyond Scalar Couplings: Identifiability, Complexity and Efficient Certification of Heterogeneous Harm in
+Adaptive Bayesian Optimization** (título provisional).
+
+Investigación independiente que extiende *Coupled-Harm-BO* (manuscrito enviado a JMLR;
+[coupled-harm-bo](https://github.com/untiojovial/coupled-harm-bo) @ `1016968`, no modificado) del acoplamiento
+escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
+
+## Estado (fases 0–2, 16-12-2026)
+
+| Resultado | Estado |
+|---|---|
+| Representación multiafín, extremos en vértices, restricción diagonal | Demostrado + Lean (clásico, no se reivindica) |
+| No identificabilidad: misma ley escalar conjunta de costes, distinta seguridad heterogénea | Demostrado + Lean + enumeración; versiones sin prefijo |
+| Brecha $R_{\rm het}>R_{\rm hom}$ con GP-EI/transferencia archivados | Enumeración exacta: 5 % de 120 micro-mundos, máx. 0,0154 |
+| Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
+| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + Lean general + 6.000 comprobaciones exactas |
+| Minimax $\lambda^*=1/2$, $V^*=2/(1+P(x))$ | Demostrado + Lean |
+| $\mathbb E_Q[W^2]\le v^d$; la sustitución $\mathbb E[v^M]$ es falsa | Demostrado + Lean; contraejemplo exacto |
+| Certificado superior sin término de rango (Maurer) | Demostrado |
+| Truncamiento: $U-L=\mathbb P_m(M>d)$ | Demostrado; 22.800 comprobaciones exactas |
+| NP-dificultad con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas) |
+| Decisión | **GO condicionado** — ver `docs/GO_NO_GO_PHASES_0_2.md` |
+
+Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Errores de la propuesta:
+[`docs/PROPOSAL_ERRATA.md`](docs/PROPOSAL_ERRATA.md). Auditoría del trabajo original:
+[`docs/ORIGINAL_RESEARCH_AUDIT.md`](docs/ORIGINAL_RESEARCH_AUDIT.md). Prioridad:
+[`literature/priority_audit.md`](literature/priority_audit.md).
+
+## Estructura
+
+```
+src/heterobo/      motor exacto (racional) y métodos: masks, worlds, importance, coupling, partial_bounds,
+                   moments, concentration, branch_bound, hardness, identifiability, trajectories
+experiments/exact/ validate_theory.py, counterexamples.py, gp_realizability.py
+results/exact/     salidas JSON (validation, counterexamples, gp_realizability)
+formal/HeteroBO/   Lean 4.19 + Mathlib v4.19.0 (lake build; Axioms.lean imprime los axiomas)
+reference/         manifiesto y adaptador con verificación SHA-256 del código upstream
+docs/ literature/ protocols/ audits/
+```
+
+Módulos del §17 aún no creados (`factor_graph`, `sensitivity`, `acquisition`, `optimizer`, `certificates`):
+corresponden a fases posteriores y no se han creado vacíos para no aparentar trabajo hecho.
+
+## Reproducción
+
+```bash
+uv venv --python 3.12 .venv && . .venv/bin/activate
+uv pip install -r requirements-lock.txt && uv pip install -e .
+pytest                                   # pruebas unitarias e Hypothesis
+mypy                                     # tipado estricto
+python experiments/exact/validate_theory.py 300
+python experiments/exact/counterexamples.py
+HETEROBO_UPSTREAM=/ruta/a/coupled-harm-bo python experiments/exact/gp_realizability.py --seeds 120 --q 3 --N 10
+cd formal && lake build                  # Lean 4.19.0; Mathlib v4.19.0
+```
+
+`gp_realizability.py` necesita un checkout de `coupled-harm-bo` en `1016968`; el adaptador comprueba las
+huellas antes de importar.
+
+## Licencia
+
+Código: Apache-2.0. Documentación: CC BY 4.0.

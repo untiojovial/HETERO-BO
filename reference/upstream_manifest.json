@@ -1,0 +1,39 @@
+{
+  "upstream": "https://github.com/untiojovial/coupled-harm-bo",
+  "commit": "10169685bab2016803e7d9d392508284608f9f17",
+  "license": "Apache-2.0 (code), CC BY 4.0 (docs)",
+  "policy": "read-only; never modified; imported through reference/adapters/upstream.py after hash verification",
+  "files_sha256": {
+    "reference/SHA256SUMS": "a9880b841f6f1b1cd8b04bad2b7df4f561f05881e5350c0353314bc9e92d6129",
+    "reference/axisforge_bo/models.py": "075b468e050b4ea91ff9cdb104832edb0a7bc96a7a80c876c52ac2af00034dd2",
+    "reference/axisforge_bo/acquisitions.py": "19815a315a11236f4a8e6d6834c8bfb160379180d4b30231bf10f07085f16db1",
+    "reference/research_grasping/contextual_transfer/model.py": "68da300ec14e686ce84efc851c31b959d65789d50d0467a3f59f48e252c6e613",
+    "reference/research_grasping/contextual_transfer/baselines.py": "c80b649a61f0a92ccabd45dcad2532431dcb58c4d741e3058f57edd97ee8bd32",
+    "coupling_paper/study/common.py": "ef55f5dd1d4705cea4575c3bcad82e7ca8725f67effdcdba3ecb16cbc95e5fe4",
+    "coupling_paper/study/episodes.py": "1c6fb830aab6cb7b8198d5e8f661b1fa3b93ac2c3991bcaa52367693d50e5e48",
+    "coupling_paper/study/tables.py": "15d1aac979beacdb4aab49c1460bbddd02e6762cd49c61f0ac588307eacc4c9e",
+    "coupling_paper/phase5/band.py": "6f8d6adf166184004c538bcf299278045003e3e528095585c0d8bb561668957e",
+    "coupling_paper/phase5/trees.py": "ef9dc2bac041f732380db33e30157120bdc998659e2d2f8cc56834a4216f721b",
+    "coupling_paper/phase5c/band30.py": "d3290a043f45e6f68e94b44e2c87436c7b708012d5605cad4692de870c078978",
+    "coupling_paper/software/coupledharm/src/coupledharm/bands.py": "c23d9a71e7b78ab6b2b5735cb8f36944790c717598fc72ab1b5d1c37a13b1276"
+  },
+  "other_repositories_consulted": {
+    "AXISBO-ML (private)": {
+      "branch": "claude/zen-dijkstra-6p1ync",
+      "commit": "abe6f34",
+      "use": "JMLR manuscript sources (read only)"
+    },
+    "AXISFORGE3D": {
+      "use": "original AxisForgeBO library (read only); the byte-identical snapshot in coupled-harm-bo/reference is what we import"
+    },
+    "PRISM-BO": {
+      "use": "Lean 4.19 / project conventions (read only)"
+    },
+    "NEW_BO_IDEA": {
+      "use": "Lean 4.19 formal conventions (read only)"
+    },
+    "BO_CHARGE_BATTERY": {
+      "use": "Lean 4.19 + Mathlib v4.19.0 setup, verification methodology (read only)"
+    }
+  }
+}
