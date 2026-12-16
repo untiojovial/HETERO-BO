@@ -1,7 +1,7 @@
 # Formalización Lean 4 de HETERO-BO
 
 Lean `v4.19.0`, Mathlib `v4.19.0` (misma versión que BO_CHARGE_BATTERY, PRISM-BO y NEW_BO_IDEA).
-`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 38 teoremas principales: todos
+`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 42 teoremas principales: todos
 dependen solo de `propext`, `Classical.choice`, `Quot.sound` (los recuentos exactos, de ninguno).
 Sin `sorry`, `admit` ni axiomas propios.
 
@@ -20,6 +20,7 @@ Sin `sorry`, `admit` ni axiomas propios.
 | `Identification.lean` | `swap_pointwise`, `swap_identity`, `reverse_crossing`, `asymmetry_core` | Fase 2, I.3–I.5 |
 | `LazySampling.lean` | `lazy_sampling` (decisiones diferidas para consultas adaptativas en espacios producto) | Fase 3 |
 | `OverlapTheorem.lean` | `overlap_change_of_measure`, `actM_fresh`, `run_invA`, `emit_is_reference`, `kernel_eq_off_shared`, `kernel_shared` | **Teorema 5 de extremo a extremo** (modelo de campos, conjunto compartido por defecto) |
+| `LowerBound.lean` | `weighted_step`, `weighted_step_eq`, `prod_mix_eq_sum`, `mix_moment_ge` | Fase 4, Teorema L1 ($v^d$ óptimo para IS) |
 | `BranchBound.lean` | `objective_le_partialBound`, `completion_le` | §8.1 |
 
 **Lo que NO está formalizado:** (el paso de modelado del Teorema 5 ya sí lo está, en `OverlapTheorem.lean`, para el

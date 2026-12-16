@@ -522,9 +522,10 @@ $\eta\lesssim1/\sqrt{\kappa d}$, §7.7) + *Dureza del cálculo exacto con $d$ ac
 certificado (no solo su validez) queda abierta.
 
 **Pendientes por orden de prioridad:**
-1. Cota inferior estadística: ¿es inevitable $v^d$ para estimadores de tipo IS con propuestas producto? [CONJ];
-   para estimadores arbitrarios, cota inferior minimax vía $\chi^2$ (Le Cam / Fano).
-2. Algoritmo exacto por anchura de árbol y medición de $w$ en trazas reales.
+1. Cota inferior estadística: **resuelta para IS** (Teorema L1, `docs/COMPLEXITY_PHASE4.md`: $v^d$ es óptimo
+   para cualquier propuesta por revelación, incluso adaptativa); para estimadores arbitrarios en la clase
+   realizable sigue abierta [CONJ].
+2. Algoritmo exacto por anchura de árbol: **hecho** (`complexity.ve_maximize`); $w=10$ en el piloto ($q=11$).
 3. Cotas de realizabilidad más finas que $\sqrt{2h(0)}$ usando toda la curva (pregunta 4 de §6.2).
 4. Estudio D: regenerar episodios del corpus (los resultados agregados de Coupled-Harm-BO no guardan trazas ni
    índices; ver `docs/ORIGINAL_RESEARCH_AUDIT.md`).

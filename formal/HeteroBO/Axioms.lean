@@ -10,6 +10,7 @@ import HeteroBO.Truncation
 import HeteroBO.BranchBound
 import HeteroBO.Identification
 import HeteroBO.OverlapTheorem
+import HeteroBO.LowerBound
 
 /-! Axiom audit: every main theorem must depend only on `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -51,3 +52,7 @@ import HeteroBO.OverlapTheorem
 #print axioms HeteroBO.emit_is_reference
 #print axioms HeteroBO.kernel_eq_off_shared
 #print axioms HeteroBO.kernel_shared
+#print axioms HeteroBO.weighted_step
+#print axioms HeteroBO.weighted_step_eq
+#print axioms HeteroBO.prod_mix_eq_sum
+#print axioms HeteroBO.mix_moment_ge

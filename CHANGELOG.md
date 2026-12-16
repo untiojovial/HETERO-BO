@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-16 (fase 4: complejidad)
+
+* Teorema L1: cota inferior $v^d$ para cualquier propuesta IS por revelación (Lean: `LowerBound.lean`).
+* `complexity.py`: eliminación de variables con anchura inducida; comprobación exacta de L1.
+* Precisión de dos lados del certificado local en el piloto; estudio de escalabilidad; `docs/COMPLEXITY_PHASE4.md`.
+
 ## 0.3.0 — 2026-12-16 (fase 3: reutilización)
 
 * Lean: `LazySampling.lean` (decisiones diferidas) y `OverlapTheorem.lean` (Teorema 5 de extremo a extremo en el

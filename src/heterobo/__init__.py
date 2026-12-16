@@ -3,4 +3,4 @@
 Exact (rational) reference implementations of the objects defined in docs/MATH_PHASE1_2.md.
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
