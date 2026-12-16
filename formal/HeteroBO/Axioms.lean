@@ -8,6 +8,7 @@ import HeteroBO.ImportanceIdentity
 import HeteroBO.OverlapMoments
 import HeteroBO.Truncation
 import HeteroBO.BranchBound
+import HeteroBO.Identification
 
 /-! Axiom audit: every main theorem must depend only on `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -39,3 +40,6 @@ import HeteroBO.BranchBound
 #print axioms HeteroBO.truncation_sandwich
 #print axioms HeteroBO.objective_le_partialBound
 #print axioms HeteroBO.completion_le
+#print axioms HeteroBO.swap_identity
+#print axioms HeteroBO.reverse_crossing
+#print axioms HeteroBO.asymmetry_core

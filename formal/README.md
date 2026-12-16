@@ -1,7 +1,7 @@
 # Formalización Lean 4 de HETERO-BO
 
 Lean `v4.19.0`, Mathlib `v4.19.0` (misma versión que BO_CHARGE_BATTERY, PRISM-BO y NEW_BO_IDEA).
-`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 28 teoremas principales: todos
+`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 31 teoremas principales: todos
 dependen solo de `propext`, `Classical.choice`, `Quot.sound` (los recuentos exactos, de ninguno).
 Sin `sorry`, `admit` ni axiomas propios.
 
@@ -17,6 +17,7 @@ Sin `sorry`, `admit` ni axiomas propios.
 | `ImportanceIdentity.lean` | `change_of_measure`: identidad genérica de IS secuencial (historias finitas, núcleos adaptativos, parada) | Teorema 5 (solo el paso genérico; el paso «objetivo = propuesta fuera de las ranuras compartidas», que exige conjunto de parada, no está formalizado) |
 | `OverlapMoments.lean` | `second_moment_le` (con la cota local como hipótesis), `uniform_local_moments` | Teorema 9.1 |
 | `Truncation.lean` | `truncation_sandwich`, `harm_tail_le` | Teorema 6 (paso algebraico) |
+| `Identification.lean` | `swap_pointwise`, `swap_identity`, `reverse_crossing`, `asymmetry_core` | Fase 2, I.3–I.5 |
 | `BranchBound.lean` | `objective_le_partialBound`, `completion_le` | §8.1 |
 
 **Lo que NO está formalizado:** el paso de modelado probabilístico que identifica los núcleos `P`, `Q` con el

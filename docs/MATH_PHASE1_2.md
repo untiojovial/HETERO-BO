@@ -203,6 +203,10 @@ del peor caso algebraico: motiva las cotas de realizabilidad de §7.
 
 ## 6. Identificación parcial
 
+> **Ampliado en `docs/IDENTIFICATION_PHASE2.md`** (fase 2): Makarov es agudo en la clase realizable y domina a
+> toda cota de una sola máscara (incluidas la de cruce y la espectral); restricciones multi-máscara nuevas
+> (intercambio, asimetría aguda); el LP con la curva escalar no es agudo; las cotas marginales son vacías en P1.
+
 ### 6.1 Proposición 4 [DEM][LEAN]
 
 Con solo $b$ y $a_m\in[0,1]$: $\max_kb_k\le R_{\rm het}\le\max_k\min\{1,N_kb_k\}$. Ambas cotas son **agudas**
@@ -243,9 +247,9 @@ Respuestas a las cinco preguntas obligatorias:
    arbitrarias del campo leído, se realiza cualquier acoplamiento de leyes discretas con soporte fino, así que la
    sucesión anterior es realizable por árboles. En 300 mundos de árboles aleatorios el cociente
    $R_{\rm het}/\sqrt{2p_0}$ llegó a 0,926 (`results/exact/validation.json`).
-4. **Curva diagonal.** $p_0=h(0)$ **es un punto de la curva escalar**. Por tanto la curva sí acota la seguridad
-   heterogénea bajo realizabilidad: $R_{\rm het}\le\min\{\sqrt{2h(0)},\max_k\min(1,N_kb_k)\}$. Que ninguna cota
-   función de la curva mejore estrictamente esta combinación en la clase realizable es **[CONJ]**.
+4. **Curva diagonal.** $p_0=h(0)$ **es un punto de la curva escalar**. La curva sí mejora estrictamente las
+   cotas marginales en algunos mundos (LP de `docs/IDENTIFICATION_PHASE2.md` §I.6–I.7: 12/233 árboles,
+   2/17 mundos GP), pero nunca por debajo del supremo del conjunto identificado, que no es un punto.
 5. **Makarov con marginales empíricas.** $R_{\rm het}\le\mathbb E_U[M_\delta(F_{A\mid U},F_{B\mid U})]$ porque
    cada máscara induce un acoplamiento de las marginales condicionales (invariantes). Variante incondicional
    válida: $R_{\rm het}\le M_\delta(F_A,F_B)\le\sqrt{2p_\perp}$ con $p_\perp$ el daño con prefijos independientes.

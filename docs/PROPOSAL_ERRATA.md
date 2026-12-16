@@ -15,7 +15,7 @@ Cada punto indica la sección del prompt maestro, el problema, la evidencia y la
 | 8 | §6 | "Versión sin prefijo aleatorio" | Resuelto | Existe con $R=3$ (no con $R=2$ binario); variante que cruza 0,10 |
 | 9 | §6 | "Versión con GP-EI y transferencia" | Resuelto parcialmente | Brecha positiva con las políticas archivadas (5 % de 120 micro-mundos, máx. 0,0154); sin cambio de decisión a 0,10 en esa familia; sin par de mundos GP con curva idéntica (no buscado aún) |
 | 10 | §7 Prop. 4 | Cotas por estratos | Correcto, agudas | Lean + construcción extremal |
-| 11 | §7.1 | $R_{\rm het}\le\sqrt{2p_0}$ | Correcto bajo hipótesis que se cumplen en el modelo | Lean (núcleo finito). Matiz: dominada por Makarov cuando se conocen marginales; $\sqrt2$ óptimo; $p_0=h(0)$ es un punto de la curva escalar, lo que matiza la lectura de "independiente de la dimensión": requiere un único escalar del experimento homogéneo |
+| 11 | §7.1 (ver también fase 2) | $R_{\rm het}\le\sqrt{2p_0}$ | Correcto bajo hipótesis que se cumplen en el modelo | Lean (núcleo finito). Matiz: dominada por Makarov cuando se conocen marginales; $\sqrt2$ óptimo; $p_0=h(0)$ es un punto de la curva escalar, lo que matiza la lectura de "independiente de la dimensión": requiere un único escalar del experimento homogéneo |
 | 12 | §7.1 | "Integrando sobre $U$ y aplicando Jensen" | Correcto | Formalizado como Cauchy–Schwarz (`mixture_bound`) |
 | 13 | §7.2 tabla | Valores numéricos | Correcto | Recalculados |
 | 14 | §8.1 | "$S_A$ = configuraciones observadas por A" | Correcto (y es la elección segura) | Se puede quitar la última lectura de A si $C_A$ ignora su valor. **No** vale una regla "influyente" dependiente de valores: el conjunto compartido debe ser un conjunto de parada (contraejemplo exacto de la revisión adversarial: 3/8 frente a 1/2). Nuestra primera versión de este punto era errónea y se corrigió |
@@ -36,3 +36,5 @@ Cada punto indica la sección del prompt maestro, el problema, la evidencia y la
 | 27 | §28 | Compatibilidad estimador/factorización | Condicional | Compatible si el radio de confianza no depende de $m$ (varianza proxy uniforme $v_R^d$); con varianza empírica por máscara no |
 | 28 | §16 | Citas `genui{...turn...}` | No resolubles | Sustituidas por referencias verificadas |
 | 29 | §1 | "Prefijo compartido como información común $U$" | Correcto | Implementado así |
+| 31 | §7.1 punto 5 | Cotas de Makarov como mejora | Correcto y más fuerte | Makarov es **agudo** en la clase realizable (construcción exacta) y domina a cruce, cruce inverso y cota espectral; en P1 es vacío (0/157 con DKW) |
+| 32 | §14 | Vía de sensibilidad | Matiz | La cota $\beta$ es una cota de covarianza válida para todo acoplamiento: en el cubo heterogéneo no mejora a Makarov |

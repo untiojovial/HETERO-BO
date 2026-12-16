@@ -1,0 +1,2392 @@
+{
+ "note": "EXPLORATORY; unconditional marginal bounds valid for every heterogeneous mask",
+ "summary": {
+  "transfer:makarov_plugin": {
+   "median": 0.485,
+   "certify_010": 7,
+   "n": 157
+  },
+  "transfer:makarov_dkw": {
+   "median": 0.6943329079402921,
+   "certify_010": 0,
+   "n": 157
+  },
+  "transfer:crossing_plugin": {
+   "median": 0.6901811356448393,
+   "certify_010": 0,
+   "n": 157
+  },
+  "icm:makarov_plugin": {
+   "median": 0.32000000000000006,
+   "certify_010": 28,
+   "n": 157
+  },
+  "icm:makarov_dkw": {
+   "median": 0.5293329079402922,
+   "certify_010": 0,
+   "n": 157
+  },
+  "icm:crossing_plugin": {
+   "median": 0.5177354536826699,
+   "certify_010": 6,
+   "n": 157
+  }
+ },
+ "rows": [
+  {
+   "target": "openml-1046",
+   "transfer": {
+    "makarov_plugin": 0.4,
+    "makarov_dkw": 0.6093329079402922,
+    "crossing_plugin": 0.561159513863928,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.18500000000000005,
+    "makarov_dkw": 0.3943329079402922,
+    "crossing_plugin": 0.31472209963712433,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-1049",
+   "transfer": {
+    "makarov_plugin": 0.52,
+    "makarov_dkw": 0.7293329079402922,
+    "crossing_plugin": 0.7356289825720572,
+    "h0": 0.05
+   },
+   "icm": {
+    "makarov_plugin": 0.39,
+    "makarov_dkw": 0.5993329079402921,
+    "crossing_plugin": 0.5289139816643156,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "openml-1050",
+   "transfer": {
+    "makarov_plugin": 0.72,
+    "makarov_dkw": 0.9293329079402921,
+    "crossing_plugin": 0.8324662155306964,
+    "h0": 0.155
+   },
+   "icm": {
+    "makarov_plugin": 0.235,
+    "makarov_dkw": 0.444332907940292,
+    "crossing_plugin": 0.35128336140500593,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-1053",
+   "transfer": {
+    "makarov_plugin": 0.655,
+    "makarov_dkw": 0.864332907940292,
+    "crossing_plugin": 0.7723664933177772,
+    "h0": 0.095
+   },
+   "icm": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029214,
+    "crossing_plugin": 0.36180105030251086,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "openml-1067",
+   "transfer": {
+    "makarov_plugin": 0.65,
+    "makarov_dkw": 0.8593329079402922,
+    "crossing_plugin": 0.842941279093627,
+    "h0": 0.21
+   },
+   "icm": {
+    "makarov_plugin": 0.31499999999999995,
+    "makarov_dkw": 0.5243329079402921,
+    "crossing_plugin": 0.48456165758342873,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "openml-1068",
+   "transfer": {
+    "makarov_plugin": 0.78,
+    "makarov_dkw": 0.9893329079402922,
+    "crossing_plugin": 0.9059249417032296,
+    "h0": 0.265
+   },
+   "icm": {
+    "makarov_plugin": 0.745,
+    "makarov_dkw": 0.9543329079402921,
+    "crossing_plugin": 0.9217917335276987,
+    "h0": 0.345
+   }
+  },
+  {
+   "target": "openml-1111",
+   "transfer": {
+    "makarov_plugin": 0.54,
+    "makarov_dkw": 0.7493329079402922,
+    "crossing_plugin": 0.7018903048197773,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.69,
+    "makarov_dkw": 0.8993329079402921,
+    "crossing_plugin": 0.8357631243360765,
+    "h0": 0.285
+   }
+  },
+  {
+   "target": "openml-1120",
+   "transfer": {
+    "makarov_plugin": 0.395,
+    "makarov_dkw": 0.6043329079402922,
+    "crossing_plugin": 0.6428841264178172,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.10999999999999999,
+    "makarov_dkw": 0.3193329079402921,
+    "crossing_plugin": 0.2816913204200655,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-11",
+   "transfer": {
+    "makarov_plugin": 0.6499999999999999,
+    "makarov_dkw": 0.859332907940292,
+    "crossing_plugin": 0.7372584350144799,
+    "h0": 0.115
+   },
+   "icm": {
+    "makarov_plugin": 0.5750000000000001,
+    "makarov_dkw": 0.7843329079402922,
+    "crossing_plugin": 0.7638717169787084,
+    "h0": 0.17
+   }
+  },
+  {
+   "target": "openml-12",
+   "transfer": {
+    "makarov_plugin": 0.18999999999999995,
+    "makarov_dkw": 0.3993329079402921,
+    "crossing_plugin": 0.5388413495640437,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.05500000000000005,
+    "makarov_dkw": 0.2643329079402922,
+    "crossing_plugin": 0.22394195676558692,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-1461",
+   "transfer": {
+    "makarov_plugin": 0.615,
+    "makarov_dkw": 0.8243329079402921,
+    "crossing_plugin": 0.798905501295366,
+    "h0": 0.14
+   },
+   "icm": {
+    "makarov_plugin": 0.625,
+    "makarov_dkw": 0.8343329079402921,
+    "crossing_plugin": 0.7441438033068608,
+    "h0": 0.13
+   }
+  },
+  {
+   "target": "openml-1462",
+   "transfer": {
+    "makarov_plugin": 0.030000000000000027,
+    "makarov_dkw": 0.23933290794029216,
+    "crossing_plugin": 0.23119256043393782,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.020000000000000018,
+    "makarov_dkw": 0.22933290794029215,
+    "crossing_plugin": 0.19222382786741085,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-1464",
+   "transfer": {
+    "makarov_plugin": 0.31499999999999995,
+    "makarov_dkw": 0.5243329079402921,
+    "crossing_plugin": 0.41743262929483604,
+    "h0": 0.045
+   },
+   "icm": {
+    "makarov_plugin": 0.235,
+    "makarov_dkw": 0.4443329079402921,
+    "crossing_plugin": 0.3110466202999158,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-1466",
+   "transfer": {
+    "makarov_plugin": 0.06999999999999995,
+    "makarov_dkw": 0.2793329079402921,
+    "crossing_plugin": 0.365991803186902,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.0,
+    "makarov_dkw": 0.20933290794029213,
+    "crossing_plugin": 0.0,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-1467",
+   "transfer": {
+    "makarov_plugin": 0.785,
+    "makarov_dkw": 0.994332907940292,
+    "crossing_plugin": 0.9729080120956966,
+    "h0": 0.28
+   },
+   "icm": {
+    "makarov_plugin": 0.595,
+    "makarov_dkw": 0.8043329079402921,
+    "crossing_plugin": 0.8234986338786483,
+    "h0": 0.22
+   }
+  },
+  {
+   "target": "openml-1471",
+   "transfer": {
+    "makarov_plugin": 0.605,
+    "makarov_dkw": 0.8143329079402921,
+    "crossing_plugin": 0.8196950652529269,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.5449999999999999,
+    "makarov_dkw": 0.7543329079402921,
+    "crossing_plugin": 0.6965270992574517,
+    "h0": 0.08
+   }
+  },
+  {
+   "target": "openml-1475",
+   "transfer": {
+    "makarov_plugin": 0.73,
+    "makarov_dkw": 0.9393329079402921,
+    "crossing_plugin": 0.8013114251026251,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.42499999999999993,
+    "makarov_dkw": 0.6343329079402921,
+    "crossing_plugin": 0.5821511831131154,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-1476",
+   "transfer": {
+    "makarov_plugin": 0.4,
+    "makarov_dkw": 0.6093329079402922,
+    "crossing_plugin": 0.7024955515873392,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.345,
+    "makarov_dkw": 0.5543329079402921,
+    "crossing_plugin": 0.6294839156007086,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-1480",
+   "transfer": {
+    "makarov_plugin": 0.81,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.9127157279240892,
+    "h0": 0.06
+   },
+   "icm": {
+    "makarov_plugin": 0.565,
+    "makarov_dkw": 0.7743329079402921,
+    "crossing_plugin": 0.7429670248402684,
+    "h0": 0.12
+   }
+  },
+  {
+   "target": "openml-1486",
+   "transfer": {
+    "makarov_plugin": 0.27,
+    "makarov_dkw": 0.47933290794029215,
+    "crossing_plugin": 0.5610704055642215,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.16500000000000004,
+    "makarov_dkw": 0.37433290794029217,
+    "crossing_plugin": 0.32680269276736384,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-1487",
+   "transfer": {
+    "makarov_plugin": 0.8,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.8893818077743664,
+    "h0": 0.085
+   },
+   "icm": {
+    "makarov_plugin": 0.5549999999999999,
+    "makarov_dkw": 0.7643329079402921,
+    "crossing_plugin": 0.7463243262818117,
+    "h0": 0.15
+   }
+  },
+  {
+   "target": "openml-1489",
+   "transfer": {
+    "makarov_plugin": 0.475,
+    "makarov_dkw": 0.6843329079402921,
+    "crossing_plugin": 0.6845071219498012,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029203,
+    "crossing_plugin": 0.35798044639337495,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "openml-1494",
+   "transfer": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.6650563885867122,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.33499999999999996,
+    "makarov_dkw": 0.5443329079402921,
+    "crossing_plugin": 0.41466854233230666,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-1497",
+   "transfer": {
+    "makarov_plugin": 0.29500000000000004,
+    "makarov_dkw": 0.5043329079402922,
+    "crossing_plugin": 0.6670832032063166,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.06999999999999995,
+    "makarov_dkw": 0.2793329079402921,
+    "crossing_plugin": 0.2687936011143122,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-1501",
+   "transfer": {
+    "makarov_plugin": 0.43500000000000005,
+    "makarov_dkw": 0.6443329079402922,
+    "crossing_plugin": 0.6952337736330133,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.43500000000000005,
+    "makarov_dkw": 0.6443329079402922,
+    "crossing_plugin": 0.6264982043070834,
+    "h0": 0.06
+   }
+  },
+  {
+   "target": "openml-1504",
+   "transfer": {
+    "makarov_plugin": 0.07499999999999996,
+    "makarov_dkw": 0.2843329079402921,
+    "crossing_plugin": 0.36979724174201195,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.0,
+    "makarov_dkw": 0.20933290794029213,
+    "crossing_plugin": 0.0,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-1510",
+   "transfer": {
+    "makarov_plugin": 0.12,
+    "makarov_dkw": 0.32933290794029213,
+    "crossing_plugin": 0.39931190816202816,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.06999999999999995,
+    "makarov_dkw": 0.2793329079402921,
+    "crossing_plugin": 0.2945335295004628,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-151",
+   "transfer": {
+    "makarov_plugin": 0.555,
+    "makarov_dkw": 0.7643329079402922,
+    "crossing_plugin": 0.7614131598547532,
+    "h0": 0.05
+   },
+   "icm": {
+    "makarov_plugin": 0.51,
+    "makarov_dkw": 0.7193329079402921,
+    "crossing_plugin": 0.7002499553730797,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "openml-1590",
+   "transfer": {
+    "makarov_plugin": 0.31000000000000005,
+    "makarov_dkw": 0.5193329079402922,
+    "crossing_plugin": 0.6322183167229497,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.265,
+    "makarov_dkw": 0.47433290794029215,
+    "crossing_plugin": 0.5333385416412356,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-15",
+   "transfer": {
+    "makarov_plugin": 0.19999999999999996,
+    "makarov_dkw": 0.4093329079402921,
+    "crossing_plugin": 0.4075536774462966,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.14500000000000002,
+    "makarov_dkw": 0.35433290794029215,
+    "crossing_plugin": 0.30757112998459396,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-182",
+   "transfer": {
+    "makarov_plugin": 0.28500000000000003,
+    "makarov_dkw": 0.49433290794029217,
+    "crossing_plugin": 0.6298412498399895,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.22999999999999998,
+    "makarov_dkw": 0.4393329079402921,
+    "crossing_plugin": 0.5586591089385369,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-188",
+   "transfer": {
+    "makarov_plugin": 0.375,
+    "makarov_dkw": 0.5843329079402921,
+    "crossing_plugin": 0.6805145112339633,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.25,
+    "makarov_dkw": 0.45933290794029213,
+    "crossing_plugin": 0.48373546489791297,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "openml-23380",
+   "transfer": {
+    "makarov_plugin": 0.645,
+    "makarov_dkw": 0.8543329079402922,
+    "crossing_plugin": 0.8628731077047193,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.945,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 1,
+    "h0": 0.915
+   }
+  },
+  {
+   "target": "openml-23381",
+   "transfer": {
+    "makarov_plugin": 0.41000000000000003,
+    "makarov_dkw": 0.6193329079402922,
+    "crossing_plugin": 0.6683187862090965,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.405,
+    "makarov_dkw": 0.6143329079402922,
+    "crossing_plugin": 0.6074537019394977,
+    "h0": 0.145
+   }
+  },
+  {
+   "target": "openml-23512",
+   "transfer": {
+    "makarov_plugin": 0.515,
+    "makarov_dkw": 0.7243329079402921,
+    "crossing_plugin": 0.647533782902483,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.17499999999999993,
+    "makarov_dkw": 0.38433290794029207,
+    "crossing_plugin": 0.26201145013147803,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-23517",
+   "transfer": {
+    "makarov_plugin": 0.525,
+    "makarov_dkw": 0.7343329079402922,
+    "crossing_plugin": 0.5980802621722272,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.22999999999999998,
+    "makarov_dkw": 0.4393329079402921,
+    "crossing_plugin": 0.3047129797038518,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-23",
+   "transfer": {
+    "makarov_plugin": 0.7150000000000001,
+    "makarov_dkw": 0.9243329079402921,
+    "crossing_plugin": 0.7810569761547489,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.5449999999999999,
+    "makarov_dkw": 0.7543329079402921,
+    "crossing_plugin": 0.6077417214573968,
+    "h0": 0.04
+   }
+  },
+  {
+   "target": "openml-24",
+   "transfer": {
+    "makarov_plugin": 0.010000000000000009,
+    "makarov_dkw": 0.21933290794029214,
+    "crossing_plugin": 0.13982131454109564,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.0050000000000000044,
+    "makarov_dkw": 0.21433290794029214,
+    "crossing_plugin": 0.09924716620639604,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-25",
+   "transfer": {
+    "makarov_plugin": 0.275,
+    "makarov_dkw": 0.48433290794029216,
+    "crossing_plugin": 0.5606246516163912,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.15500000000000003,
+    "makarov_dkw": 0.36433290794029216,
+    "crossing_plugin": 0.4041658075592244,
+    "h0": 0.04
+   }
+  },
+  {
+   "target": "openml-28",
+   "transfer": {
+    "makarov_plugin": 0.06499999999999995,
+    "makarov_dkw": 0.2743329079402921,
+    "crossing_plugin": 0.31440419844524975,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.025000000000000022,
+    "makarov_dkw": 0.23433290794029216,
+    "crossing_plugin": 0.1833030277982336,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-29",
+   "transfer": {
+    "makarov_plugin": 0.33999999999999997,
+    "makarov_dkw": 0.5493329079402921,
+    "crossing_plugin": 0.6597726881282674,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029214,
+    "crossing_plugin": 0.5600892785976178,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-307",
+   "transfer": {
+    "makarov_plugin": 0.29000000000000004,
+    "makarov_dkw": 0.49933290794029217,
+    "crossing_plugin": 0.6592040655214438,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.19499999999999995,
+    "makarov_dkw": 0.4043329079402921,
+    "crossing_plugin": 0.5177354536826699,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-312",
+   "transfer": {
+    "makarov_plugin": 0.43000000000000005,
+    "makarov_dkw": 0.6393329079402922,
+    "crossing_plugin": 0.73610461213064,
+    "h0": 0.07
+   },
+   "icm": {
+    "makarov_plugin": 0.45499999999999996,
+    "makarov_dkw": 0.6643329079402921,
+    "crossing_plugin": 0.7058682596632321,
+    "h0": 0.125
+   }
+  },
+  {
+   "target": "openml-31",
+   "transfer": {
+    "makarov_plugin": 0.635,
+    "makarov_dkw": 0.8443329079402921,
+    "crossing_plugin": 0.749933330370107,
+    "h0": 0.045
+   },
+   "icm": {
+    "makarov_plugin": 0.515,
+    "makarov_dkw": 0.7243329079402921,
+    "crossing_plugin": 0.6204836822995429,
+    "h0": 0.085
+   }
+  },
+  {
+   "target": "openml-32",
+   "transfer": {
+    "makarov_plugin": 0.11499999999999999,
+    "makarov_dkw": 0.3243329079402921,
+    "crossing_plugin": 0.4098170323449234,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.050000000000000044,
+    "makarov_dkw": 0.2593329079402922,
+    "crossing_plugin": 0.22781571499789036,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-375",
+   "transfer": {
+    "makarov_plugin": 0.475,
+    "makarov_dkw": 0.6843329079402921,
+    "crossing_plugin": 0.6460263152534887,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.405,
+    "makarov_dkw": 0.6143329079402922,
+    "crossing_plugin": 0.5174939613174244,
+    "h0": 0.04
+   }
+  },
+  {
+   "target": "openml-37",
+   "transfer": {
+    "makarov_plugin": 0.10499999999999998,
+    "makarov_dkw": 0.3143329079402921,
+    "crossing_plugin": 0.39855990766759264,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.08999999999999997,
+    "makarov_dkw": 0.2993329079402921,
+    "crossing_plugin": 0.30315012782448236,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "openml-38",
+   "transfer": {
+    "makarov_plugin": 0.47,
+    "makarov_dkw": 0.6793329079402921,
+    "crossing_plugin": 0.7578588259036112,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.46499999999999997,
+    "makarov_dkw": 0.6743329079402921,
+    "crossing_plugin": 0.6640030120413611,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "openml-3",
+   "transfer": {
+    "makarov_plugin": 0.31999999999999995,
+    "makarov_dkw": 0.5293329079402921,
+    "crossing_plugin": 0.6812488532100439,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.15500000000000003,
+    "makarov_dkw": 0.36433290794029216,
+    "crossing_plugin": 0.4481071300481616,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-40499",
+   "transfer": {
+    "makarov_plugin": 0.06000000000000005,
+    "makarov_dkw": 0.2693329079402922,
+    "crossing_plugin": 0.30372685096974883,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.025000000000000022,
+    "makarov_dkw": 0.23433290794029216,
+    "crossing_plugin": 0.12708265027138835,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-40536",
+   "transfer": {
+    "makarov_plugin": 0.845,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.9023026099929004,
+    "h0": 0.045
+   },
+   "icm": {
+    "makarov_plugin": 0.65,
+    "makarov_dkw": 0.8593329079402922,
+    "crossing_plugin": 0.8119421161634615,
+    "h0": 0.185
+   }
+  },
+  {
+   "target": "openml-40668",
+   "transfer": {
+    "makarov_plugin": 0.53,
+    "makarov_dkw": 0.7393329079402922,
+    "crossing_plugin": 0.7648856123630513,
+    "h0": 0.065
+   },
+   "icm": {
+    "makarov_plugin": 0.06000000000000005,
+    "makarov_dkw": 0.2693329079402922,
+    "crossing_plugin": 0.19222382786741085,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "openml-40701",
+   "transfer": {
+    "makarov_plugin": 0.45999999999999996,
+    "makarov_dkw": 0.6693329079402921,
+    "crossing_plugin": 0.752894414908226,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.27,
+    "makarov_dkw": 0.47933290794029215,
+    "crossing_plugin": 0.5071488933242386,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-40966",
+   "transfer": {
+    "makarov_plugin": 0.15000000000000002,
+    "makarov_dkw": 0.35933290794029216,
+    "crossing_plugin": 0.5122987409705396,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.04500000000000004,
+    "makarov_dkw": 0.2543329079402922,
+    "crossing_plugin": 0.25768197453450253,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-40975",
+   "transfer": {
+    "makarov_plugin": 0.51,
+    "makarov_dkw": 0.7193329079402921,
+    "crossing_plugin": 0.7771743691090179,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029214,
+    "crossing_plugin": 0.4055243519198323,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-40983",
+   "transfer": {
+    "makarov_plugin": 0.6950000000000001,
+    "makarov_dkw": 0.9043329079402921,
+    "crossing_plugin": 0.8827230596285565,
+    "h0": 0.22
+   },
+   "icm": {
+    "makarov_plugin": 0.745,
+    "makarov_dkw": 0.9543329079402921,
+    "crossing_plugin": 0.8986934961375875,
+    "h0": 0.25
+   }
+  },
+  {
+   "target": "openml-40984",
+   "transfer": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.7413838412050805,
+    "h0": 0.04
+   },
+   "icm": {
+    "makarov_plugin": 0.5800000000000001,
+    "makarov_dkw": 0.7893329079402922,
+    "crossing_plugin": 0.7485318964479737,
+    "h0": 0.06
+   }
+  },
+  {
+   "target": "openml-41138",
+   "transfer": {
+    "makarov_plugin": 0.5900000000000001,
+    "makarov_dkw": 0.7993329079402922,
+    "crossing_plugin": 0.9109335870413385,
+    "h0": 0.195
+   },
+   "icm": {
+    "makarov_plugin": 0.73,
+    "makarov_dkw": 0.9393329079402921,
+    "crossing_plugin": 1,
+    "h0": 0.42
+   }
+  },
+  {
+   "target": "openml-41143",
+   "transfer": {
+    "makarov_plugin": 0.5549999999999999,
+    "makarov_dkw": 0.7643329079402921,
+    "crossing_plugin": 0.6821290200541243,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.575,
+    "makarov_dkw": 0.7843329079402921,
+    "crossing_plugin": 0.69831941115796,
+    "h0": 0.055
+   }
+  },
+  {
+   "target": "openml-41144",
+   "transfer": {
+    "makarov_plugin": 0.485,
+    "makarov_dkw": 0.6943329079402921,
+    "crossing_plugin": 0.6794483056127228,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.11499999999999999,
+    "makarov_dkw": 0.3243329079402921,
+    "crossing_plugin": 0.27685736399814254,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-41145",
+   "transfer": {
+    "makarov_plugin": 0.11499999999999999,
+    "makarov_dkw": 0.3243329079402921,
+    "crossing_plugin": 0.42737571292716203,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.06999999999999995,
+    "makarov_dkw": 0.2793329079402921,
+    "crossing_plugin": 0.25573423705088844,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-41146",
+   "transfer": {
+    "makarov_plugin": 0.27,
+    "makarov_dkw": 0.47933290794029215,
+    "crossing_plugin": 0.6232174580353154,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.19999999999999996,
+    "makarov_dkw": 0.4093329079402921,
+    "crossing_plugin": 0.5406939984871295,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-41150",
+   "transfer": {
+    "makarov_plugin": 0.45499999999999996,
+    "makarov_dkw": 0.6643329079402921,
+    "crossing_plugin": 0.7596380717157348,
+    "h0": 0.11
+   },
+   "icm": {
+    "makarov_plugin": 0.43500000000000005,
+    "makarov_dkw": 0.6443329079402922,
+    "crossing_plugin": 0.7313002119512889,
+    "h0": 0.115
+   }
+  },
+  {
+   "target": "openml-41156",
+   "transfer": {
+    "makarov_plugin": 0.37,
+    "makarov_dkw": 0.579332907940292,
+    "crossing_plugin": 0.5974947698515862,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.21499999999999997,
+    "makarov_dkw": 0.424332907940292,
+    "crossing_plugin": 0.3374907406137241,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-41162",
+   "transfer": {
+    "makarov_plugin": 0.125,
+    "makarov_dkw": 0.33433290794029213,
+    "crossing_plugin": 0.44260591952661454,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.16000000000000003,
+    "makarov_dkw": 0.36933290794029217,
+    "crossing_plugin": 0.469041575982343,
+    "h0": 0.04
+   }
+  },
+  {
+   "target": "openml-41166",
+   "transfer": {
+    "makarov_plugin": 0.5700000000000001,
+    "makarov_dkw": 0.7793329079402922,
+    "crossing_plugin": 0.8133879763065102,
+    "h0": 0.095
+   },
+   "icm": {
+    "makarov_plugin": 0.33999999999999997,
+    "makarov_dkw": 0.5493329079402921,
+    "crossing_plugin": 0.5577633906953736,
+    "h0": 0.05
+   }
+  },
+  {
+   "target": "openml-41168",
+   "transfer": {
+    "makarov_plugin": 0.625,
+    "makarov_dkw": 0.8343329079402921,
+    "crossing_plugin": 0.7325981162956945,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.29999999999999993,
+    "makarov_dkw": 0.5093329079402921,
+    "crossing_plugin": 0.4049691346263318,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-4135",
+   "transfer": {
+    "makarov_plugin": 0.29500000000000004,
+    "makarov_dkw": 0.5043329079402922,
+    "crossing_plugin": 0.60390396587537,
+    "h0": 0.115
+   },
+   "icm": {
+    "makarov_plugin": 0.44999999999999996,
+    "makarov_dkw": 0.6593329079402921,
+    "crossing_plugin": 0.7648202403179455,
+    "h0": 0.255
+   }
+  },
+  {
+   "target": "openml-42733",
+   "transfer": {
+    "makarov_plugin": 0.405,
+    "makarov_dkw": 0.6143329079402922,
+    "crossing_plugin": 0.4891318840558239,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.3400000000000001,
+    "makarov_dkw": 0.5493329079402922,
+    "crossing_plugin": 0.4507216435894775,
+    "h0": 0.04
+   }
+  },
+  {
+   "target": "openml-42734",
+   "transfer": {
+    "makarov_plugin": 0.4,
+    "makarov_dkw": 0.6093329079402922,
+    "crossing_plugin": 0.674351540370451,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.03500000000000003,
+    "makarov_dkw": 0.24433290794029217,
+    "crossing_plugin": 0.10723805294763608,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-44089",
+   "transfer": {
+    "makarov_plugin": 0.495,
+    "makarov_dkw": 0.704332907940292,
+    "crossing_plugin": 0.6026607669327746,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.22499999999999998,
+    "makarov_dkw": 0.4343329079402921,
+    "crossing_plugin": 0.30058276730378275,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-44122",
+   "transfer": {
+    "makarov_plugin": 0.32499999999999996,
+    "makarov_dkw": 0.5343329079402921,
+    "crossing_plugin": 0.6779749257900325,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.36,
+    "makarov_dkw": 0.5693329079402921,
+    "crossing_plugin": 0.685383104548106,
+    "h0": 0.055
+   }
+  },
+  {
+   "target": "openml-44123",
+   "transfer": {
+    "makarov_plugin": 0.10999999999999999,
+    "makarov_dkw": 0.3193329079402921,
+    "crossing_plugin": 0.4019328302092279,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.05500000000000005,
+    "makarov_dkw": 0.2643329079402922,
+    "crossing_plugin": 0.20457272545478783,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-44130",
+   "transfer": {
+    "makarov_plugin": 0.6900000000000001,
+    "makarov_dkw": 0.8993329079402921,
+    "crossing_plugin": 0.7609862022402245,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.385,
+    "makarov_dkw": 0.5943329079402921,
+    "crossing_plugin": 0.48528342234203714,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "openml-44",
+   "transfer": {
+    "makarov_plugin": 0.235,
+    "makarov_dkw": 0.4443329079402921,
+    "crossing_plugin": 0.4562345887808157,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.06000000000000005,
+    "makarov_dkw": 0.2693329079402922,
+    "crossing_plugin": 0.16852299546352717,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-45019",
+   "transfer": {
+    "makarov_plugin": 0.585,
+    "makarov_dkw": 0.7943329079402921,
+    "crossing_plugin": 0.7285602240034794,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.345,
+    "makarov_dkw": 0.5543329079402921,
+    "crossing_plugin": 0.4533210782657255,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "openml-45020",
+   "transfer": {
+    "makarov_plugin": 0.11499999999999999,
+    "makarov_dkw": 0.3243329079402921,
+    "crossing_plugin": 0.168967452487158,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.040000000000000036,
+    "makarov_dkw": 0.24933290794029217,
+    "crossing_plugin": 0.08717797887081347,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-45022",
+   "transfer": {
+    "makarov_plugin": 0.595,
+    "makarov_dkw": 0.8043329079402921,
+    "crossing_plugin": 0.717530487157166,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.485,
+    "makarov_dkw": 0.6943329079402921,
+    "crossing_plugin": 0.5702630971753301,
+    "h0": 0.075
+   }
+  },
+  {
+   "target": "openml-45026",
+   "transfer": {
+    "makarov_plugin": 0.385,
+    "makarov_dkw": 0.5943329079402921,
+    "crossing_plugin": 0.4808326112068523,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.375,
+    "makarov_dkw": 0.5843329079402921,
+    "crossing_plugin": 0.45645372164108816,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-45028",
+   "transfer": {
+    "makarov_plugin": 0.16000000000000003,
+    "makarov_dkw": 0.36933290794029217,
+    "crossing_plugin": 0.4933051793768235,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.05500000000000005,
+    "makarov_dkw": 0.2643329079402922,
+    "crossing_plugin": 0.26758176320519306,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-45035",
+   "transfer": {
+    "makarov_plugin": 0.26,
+    "makarov_dkw": 0.46933290794029214,
+    "crossing_plugin": 0.5599553553632647,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.09999999999999998,
+    "makarov_dkw": 0.3093329079402921,
+    "crossing_plugin": 0.29698484809834996,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-45038",
+   "transfer": {
+    "makarov_plugin": 0.5700000000000001,
+    "makarov_dkw": 0.7793329079402922,
+    "crossing_plugin": 0.8054812226240907,
+    "h0": 0.125
+   },
+   "icm": {
+    "makarov_plugin": 0.5,
+    "makarov_dkw": 0.7093329079402921,
+    "crossing_plugin": 0.6782698577999763,
+    "h0": 0.07
+   }
+  },
+  {
+   "target": "openml-45039",
+   "transfer": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029203,
+    "crossing_plugin": 0.3255764119219941,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.21500000000000008,
+    "makarov_dkw": 0.4243329079402922,
+    "crossing_plugin": 0.27468163389640743,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-451",
+   "transfer": {
+    "makarov_plugin": 0.665,
+    "makarov_dkw": 0.8743329079402922,
+    "crossing_plugin": 0.8595056718835542,
+    "h0": 0.135
+   },
+   "icm": {
+    "makarov_plugin": 0.6799999999999999,
+    "makarov_dkw": 0.8893329079402921,
+    "crossing_plugin": 0.8501764522732913,
+    "h0": 0.16
+   }
+  },
+  {
+   "target": "openml-4534",
+   "transfer": {
+    "makarov_plugin": 0.03500000000000003,
+    "makarov_dkw": 0.24433290794029217,
+    "crossing_plugin": 0.18881207588499208,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.0,
+    "makarov_dkw": 0.20933290794029213,
+    "crossing_plugin": 0.0,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-4538",
+   "transfer": {
+    "makarov_plugin": 0.73,
+    "makarov_dkw": 0.9393329079402921,
+    "crossing_plugin": 0.8638576271585497,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.375,
+    "makarov_dkw": 0.5843329079402921,
+    "crossing_plugin": 0.5501817881391569,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "openml-458",
+   "transfer": {
+    "makarov_plugin": 0.11499999999999999,
+    "makarov_dkw": 0.3243329079402921,
+    "crossing_plugin": 0.45727453460694706,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.03500000000000003,
+    "makarov_dkw": 0.24433290794029217,
+    "crossing_plugin": 0.24606909598728566,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-46911",
+   "transfer": {
+    "makarov_plugin": 0.25,
+    "makarov_dkw": 0.45933290794029213,
+    "crossing_plugin": 0.4213074886588179,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.29500000000000004,
+    "makarov_dkw": 0.5043329079402922,
+    "crossing_plugin": 0.4534864937349292,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-46916",
+   "transfer": {
+    "makarov_plugin": 0.355,
+    "makarov_dkw": 0.5643329079402921,
+    "crossing_plugin": 0.5370288632839021,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.15500000000000003,
+    "makarov_dkw": 0.36433290794029216,
+    "crossing_plugin": 0.3336165463522455,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "openml-46920",
+   "transfer": {
+    "makarov_plugin": 0.47,
+    "makarov_dkw": 0.6793329079402921,
+    "crossing_plugin": 0.7250517222929685,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.36,
+    "makarov_dkw": 0.5693329079402921,
+    "crossing_plugin": 0.5891094974620593,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "openml-46924",
+   "transfer": {
+    "makarov_plugin": 0.475,
+    "makarov_dkw": 0.6843329079402921,
+    "crossing_plugin": 0.7144578364046404,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.31000000000000005,
+    "makarov_dkw": 0.5193329079402922,
+    "crossing_plugin": 0.5256900227320279,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "openml-46927",
+   "transfer": {
+    "makarov_plugin": 0.125,
+    "makarov_dkw": 0.33433290794029213,
+    "crossing_plugin": 0.36304269721342697,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.08999999999999997,
+    "makarov_dkw": 0.2993329079402921,
+    "crossing_plugin": 0.20591260281974,
+    "h0": 0.01
+   }
+  },
+  {
+   "target": "openml-46930",
+   "transfer": {
+    "makarov_plugin": 0.43500000000000005,
+    "makarov_dkw": 0.6443329079402922,
+    "crossing_plugin": 0.6281719509815764,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.485,
+    "makarov_dkw": 0.6943329079402921,
+    "crossing_plugin": 0.7018903048197773,
+    "h0": 0.175
+   }
+  },
+  {
+   "target": "openml-46935",
+   "transfer": {
+    "makarov_plugin": 0.755,
+    "makarov_dkw": 0.9643329079402921,
+    "crossing_plugin": 0.8371678445807627,
+    "h0": 0.07
+   },
+   "icm": {
+    "makarov_plugin": 0.6000000000000001,
+    "makarov_dkw": 0.8093329079402922,
+    "crossing_plugin": 0.6762765706425146,
+    "h0": 0.09
+   }
+  },
+  {
+   "target": "openml-46937",
+   "transfer": {
+    "makarov_plugin": 0.5,
+    "makarov_dkw": 0.7093329079402921,
+    "crossing_plugin": 0.6374166612193315,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.49,
+    "makarov_dkw": 0.6993329079402921,
+    "crossing_plugin": 0.6186275131288618,
+    "h0": 0.09
+   }
+  },
+  {
+   "target": "openml-46938",
+   "transfer": {
+    "makarov_plugin": 0.575,
+    "makarov_dkw": 0.7843329079402921,
+    "crossing_plugin": 0.7450838878945109,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.24,
+    "makarov_dkw": 0.4493329079402921,
+    "crossing_plugin": 0.33473870406632095,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "openml-46940",
+   "transfer": {
+    "makarov_plugin": 0.44499999999999995,
+    "makarov_dkw": 0.6543329079402921,
+    "crossing_plugin": 0.6589385403814229,
+    "h0": 0.13
+   },
+   "icm": {
+    "makarov_plugin": 0.21999999999999997,
+    "makarov_dkw": 0.4293329079402921,
+    "crossing_plugin": 0.37980258029665886,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "openml-46941",
+   "transfer": {
+    "makarov_plugin": 0.6950000000000001,
+    "makarov_dkw": 0.9043329079402922,
+    "crossing_plugin": 0.8047670470390794,
+    "h0": 0.105
+   },
+   "icm": {
+    "makarov_plugin": 0.395,
+    "makarov_dkw": 0.6043329079402922,
+    "crossing_plugin": 0.5950630218724736,
+    "h0": 0.08
+   }
+  },
+  {
+   "target": "openml-46947",
+   "transfer": {
+    "makarov_plugin": 0.37,
+    "makarov_dkw": 0.5793329079402921,
+    "crossing_plugin": 0.5938855108520497,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.33999999999999997,
+    "makarov_dkw": 0.5493329079402921,
+    "crossing_plugin": 0.5342284155677233,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "openml-46950",
+   "transfer": {
+    "makarov_plugin": 0.74,
+    "makarov_dkw": 0.9493329079402921,
+    "crossing_plugin": 0.8352544522479363,
+    "h0": 0.115
+   },
+   "icm": {
+    "makarov_plugin": 0.41500000000000004,
+    "makarov_dkw": 0.6243329079402922,
+    "crossing_plugin": 0.6388270501473775,
+    "h0": 0.155
+   }
+  },
+  {
+   "target": "openml-46955",
+   "transfer": {
+    "makarov_plugin": 0.685,
+    "makarov_dkw": 0.8943329079402921,
+    "crossing_plugin": 0.8416056083463322,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.7150000000000001,
+    "makarov_dkw": 0.9243329079402921,
+    "crossing_plugin": 0.9297042540507169,
+    "h0": 0.3
+   }
+  },
+  {
+   "target": "openml-46956",
+   "transfer": {
+    "makarov_plugin": 0.675,
+    "makarov_dkw": 0.8843329079402922,
+    "crossing_plugin": 0.7359347797189639,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.30500000000000005,
+    "makarov_dkw": 0.5143329079402921,
+    "crossing_plugin": 0.32969683043669074,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "openml-46960",
+   "transfer": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.7151223671512449,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.47,
+    "makarov_dkw": 0.6793329079402921,
+    "crossing_plugin": 0.5400462943118859,
+    "h0": 0.065
+   }
+  },
+  {
+   "target": "openml-46962",
+   "transfer": {
+    "makarov_plugin": 0.585,
+    "makarov_dkw": 0.7943329079402921,
+    "crossing_plugin": 0.7677239087067694,
+    "h0": 0.21
+   },
+   "icm": {
+    "makarov_plugin": 0.245,
+    "makarov_dkw": 0.45433290794029213,
+    "crossing_plugin": 0.38678159211627433,
+    "h0": 0.07
+   }
+  },
+  {
+   "target": "openml-46963",
+   "transfer": {
+    "makarov_plugin": 0.55,
+    "makarov_dkw": 0.7593329079402922,
+    "crossing_plugin": 0.855102333057278,
+    "h0": 0.085
+   },
+   "icm": {
+    "makarov_plugin": 0.565,
+    "makarov_dkw": 0.7743329079402921,
+    "crossing_plugin": 0.8832610033280084,
+    "h0": 0.21
+   }
+  },
+  {
+   "target": "openml-46969",
+   "transfer": {
+    "makarov_plugin": 0.14500000000000002,
+    "makarov_dkw": 0.35433290794029215,
+    "crossing_plugin": 0.444915722356493,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.08999999999999997,
+    "makarov_dkw": 0.2993329079402921,
+    "crossing_plugin": 0.30911163032147465,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "openml-469",
+   "transfer": {
+    "makarov_plugin": 0.245,
+    "makarov_dkw": 0.45433290794029213,
+    "crossing_plugin": 0.4114608122288197,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.15500000000000003,
+    "makarov_dkw": 0.36433290794029216,
+    "crossing_plugin": 0.31040296390337513,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-46",
+   "transfer": {
+    "makarov_plugin": 0.33999999999999997,
+    "makarov_dkw": 0.5493329079402921,
+    "crossing_plugin": 0.6146543744251723,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.15000000000000002,
+    "makarov_dkw": 0.35933290794029216,
+    "crossing_plugin": 0.2238302928559939,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "openml-470",
+   "transfer": {
+    "makarov_plugin": 0.535,
+    "makarov_dkw": 0.744332907940292,
+    "crossing_plugin": 0.641833311693932,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.605,
+    "makarov_dkw": 0.8143329079402921,
+    "crossing_plugin": 0.7046985170979148,
+    "h0": 0.14
+   }
+  },
+  {
+   "target": "openml-50",
+   "transfer": {
+    "makarov_plugin": 0.74,
+    "makarov_dkw": 0.9493329079402921,
+    "crossing_plugin": 0.8637997453113772,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.51,
+    "makarov_dkw": 0.7193329079402921,
+    "crossing_plugin": 0.6896375859826667,
+    "h0": 0.18
+   }
+  },
+  {
+   "target": "openml-51",
+   "transfer": {
+    "makarov_plugin": 0.43500000000000005,
+    "makarov_dkw": 0.6443329079402922,
+    "crossing_plugin": 0.6410148204214938,
+    "h0": 0.06
+   },
+   "icm": {
+    "makarov_plugin": 0.42999999999999994,
+    "makarov_dkw": 0.6393329079402921,
+    "crossing_plugin": 0.6390618123468182,
+    "h0": 0.125
+   }
+  },
+  {
+   "target": "openml-54",
+   "transfer": {
+    "makarov_plugin": 0.5,
+    "makarov_dkw": 0.7093329079402921,
+    "crossing_plugin": 0.7915491140794739,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.44999999999999996,
+    "makarov_dkw": 0.6593329079402921,
+    "crossing_plugin": 0.6941181455631311,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "openml-6332",
+   "transfer": {
+    "makarov_plugin": 0.255,
+    "makarov_dkw": 0.46433290794029214,
+    "crossing_plugin": 0.5721450864946758,
+    "h0": 0.05
+   },
+   "icm": {
+    "makarov_plugin": 0.42500000000000004,
+    "makarov_dkw": 0.6343329079402922,
+    "crossing_plugin": 0.6605300901548695,
+    "h0": 0.08
+   }
+  },
+  {
+   "target": "openml-846",
+   "transfer": {
+    "makarov_plugin": 0.5700000000000001,
+    "makarov_dkw": 0.7793329079402922,
+    "crossing_plugin": 0.7629220143631982,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.605,
+    "makarov_dkw": 0.8143329079402921,
+    "crossing_plugin": 0.7885429601486529,
+    "h0": 0.1
+   }
+  },
+  {
+   "target": "openml-934",
+   "transfer": {
+    "makarov_plugin": 0.745,
+    "makarov_dkw": 0.9543329079402921,
+    "crossing_plugin": 0.8319555276575786,
+    "h0": 0.12
+   },
+   "icm": {
+    "makarov_plugin": 0.655,
+    "makarov_dkw": 0.8643329079402922,
+    "crossing_plugin": 0.7658981655546643,
+    "h0": 0.1
+   }
+  },
+  {
+   "target": "pmlb-analcatdata_germangss",
+   "transfer": {
+    "makarov_plugin": 0.55,
+    "makarov_dkw": 0.7593329079402922,
+    "crossing_plugin": 0.7291776189653656,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.32000000000000006,
+    "makarov_dkw": 0.5293329079402922,
+    "crossing_plugin": 0.5547521969312064,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "pmlb-analcatdata_lawsuit",
+   "transfer": {
+    "makarov_plugin": 0.77,
+    "makarov_dkw": 0.979332907940292,
+    "crossing_plugin": 0.9019146301064198,
+    "h0": 0.22
+   },
+   "icm": {
+    "makarov_plugin": 0.37,
+    "makarov_dkw": 0.5793329079402921,
+    "crossing_plugin": 0.4737087712930804,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "pmlb-ann_thyroid",
+   "transfer": {
+    "makarov_plugin": 0.6599999999999999,
+    "makarov_dkw": 0.869332907940292,
+    "crossing_plugin": 0.8802840450672726,
+    "h0": 0.18
+   },
+   "icm": {
+    "makarov_plugin": 0.745,
+    "makarov_dkw": 0.9543329079402921,
+    "crossing_plugin": 0.9335148632989193,
+    "h0": 0.38
+   }
+  },
+  {
+   "target": "pmlb-backache",
+   "transfer": {
+    "makarov_plugin": 0.735,
+    "makarov_dkw": 0.9443329079402921,
+    "crossing_plugin": 0.8524963343029693,
+    "h0": 0.2
+   },
+   "icm": {
+    "makarov_plugin": 0.555,
+    "makarov_dkw": 0.7643329079402921,
+    "crossing_plugin": 0.6923149572268391,
+    "h0": 0.18
+   }
+  },
+  {
+   "target": "pmlb-biomed",
+   "transfer": {
+    "makarov_plugin": 0.33999999999999997,
+    "makarov_dkw": 0.5493329079402921,
+    "crossing_plugin": 0.5570457790882182,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.21999999999999997,
+    "makarov_dkw": 0.4293329079402921,
+    "crossing_plugin": 0.3991240408695021,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-breast_cancer",
+   "transfer": {
+    "makarov_plugin": 0.58,
+    "makarov_dkw": 0.7893329079402921,
+    "crossing_plugin": 0.7423610981186985,
+    "h0": 0.065
+   },
+   "icm": {
+    "makarov_plugin": 0.635,
+    "makarov_dkw": 0.844332907940292,
+    "crossing_plugin": 0.7218725649309579,
+    "h0": 0.17
+   }
+  },
+  {
+   "target": "pmlb-bupa",
+   "transfer": {
+    "makarov_plugin": 0.32000000000000006,
+    "makarov_dkw": 0.5293329079402922,
+    "crossing_plugin": 0.4221374183841087,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.16000000000000003,
+    "makarov_dkw": 0.36933290794029205,
+    "crossing_plugin": 0.21552262062252306,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-calendarDOW",
+   "transfer": {
+    "makarov_plugin": 0.45999999999999996,
+    "makarov_dkw": 0.6693329079402921,
+    "crossing_plugin": 0.6870225614927067,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.20499999999999996,
+    "makarov_dkw": 0.4143329079402921,
+    "crossing_plugin": 0.40024992192379,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "pmlb-cars",
+   "transfer": {
+    "makarov_plugin": 0.805,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.8860022573334675,
+    "h0": 0.06
+   },
+   "icm": {
+    "makarov_plugin": 0.49,
+    "makarov_dkw": 0.6993329079402921,
+    "crossing_plugin": 0.611310068623117,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "pmlb-clean1",
+   "transfer": {
+    "makarov_plugin": 0.15000000000000002,
+    "makarov_dkw": 0.35933290794029216,
+    "crossing_plugin": 0.4909175083453431,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.025000000000000022,
+    "makarov_dkw": 0.23433290794029216,
+    "crossing_plugin": 0.15247950681976907,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-collins",
+   "transfer": {
+    "makarov_plugin": 0.8049999999999999,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.9107963548455824,
+    "h0": 0.165
+   },
+   "icm": {
+    "makarov_plugin": 0.45999999999999996,
+    "makarov_dkw": 0.6693329079402921,
+    "crossing_plugin": 0.644980619863884,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "pmlb-congressional_voting_records",
+   "transfer": {
+    "makarov_plugin": 0.28,
+    "makarov_dkw": 0.48933290794029216,
+    "crossing_plugin": 0.628887907341205,
+    "h0": 0.025
+   },
+   "icm": {
+    "makarov_plugin": 0.30000000000000004,
+    "makarov_dkw": 0.5093329079402922,
+    "crossing_plugin": 0.6244997998398398,
+    "h0": 0.02
+   }
+  },
+  {
+   "target": "pmlb-dermatology",
+   "transfer": {
+    "makarov_plugin": 0.245,
+    "makarov_dkw": 0.45433290794029213,
+    "crossing_plugin": 0.5458021619598076,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.18500000000000005,
+    "makarov_dkw": 0.3943329079402922,
+    "crossing_plugin": 0.42620417642252173,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-ecoli",
+   "transfer": {
+    "makarov_plugin": 0.61,
+    "makarov_dkw": 0.8193329079402921,
+    "crossing_plugin": 0.810586207630009,
+    "h0": 0.11
+   },
+   "icm": {
+    "makarov_plugin": 0.72,
+    "makarov_dkw": 0.9293329079402921,
+    "crossing_plugin": 0.9011936528848836,
+    "h0": 0.32
+   }
+  },
+  {
+   "target": "pmlb-flags",
+   "transfer": {
+    "makarov_plugin": 0.705,
+    "makarov_dkw": 0.9143329079402921,
+    "crossing_plugin": 0.8029632619242303,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.375,
+    "makarov_dkw": 0.5843329079402921,
+    "crossing_plugin": 0.5030904491242106,
+    "h0": 0.06
+   }
+  },
+  {
+   "target": "pmlb-glass2",
+   "transfer": {
+    "makarov_plugin": 0.84,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.9050414355155239,
+    "h0": 0.16
+   },
+   "icm": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402921,
+    "crossing_plugin": 0.6915923654870693,
+    "h0": 0.09
+   }
+  },
+  {
+   "target": "pmlb-haberman",
+   "transfer": {
+    "makarov_plugin": 0.75,
+    "makarov_dkw": 0.9593329079402921,
+    "crossing_plugin": 0.8434156745045708,
+    "h0": 0.21
+   },
+   "icm": {
+    "makarov_plugin": 0.6699999999999999,
+    "makarov_dkw": 0.8793329079402921,
+    "crossing_plugin": 0.7449496627289659,
+    "h0": 0.175
+   }
+  },
+  {
+   "target": "pmlb-hayes_roth",
+   "transfer": {
+    "makarov_plugin": 0.61,
+    "makarov_dkw": 0.8193329079402921,
+    "crossing_plugin": 0.810586207630009,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.275,
+    "makarov_dkw": 0.48433290794029205,
+    "crossing_plugin": 0.45,
+    "h0": 0.045
+   }
+  },
+  {
+   "target": "pmlb-heart_disease_cleveland",
+   "transfer": {
+    "makarov_plugin": 0.6749999999999999,
+    "makarov_dkw": 0.8843329079402921,
+    "crossing_plugin": 0.802153351922187,
+    "h0": 0.055
+   },
+   "icm": {
+    "makarov_plugin": 0.16000000000000003,
+    "makarov_dkw": 0.36933290794029217,
+    "crossing_plugin": 0.30166206257996714,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "pmlb-heart_disease_va_long_beach",
+   "transfer": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.6891661628373813,
+    "h0": 0.13
+   },
+   "icm": {
+    "makarov_plugin": 0.21999999999999997,
+    "makarov_dkw": 0.4293329079402921,
+    "crossing_plugin": 0.42207819180810563,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "pmlb-hepatitis",
+   "transfer": {
+    "makarov_plugin": 0.5700000000000001,
+    "makarov_dkw": 0.7793329079402922,
+    "crossing_plugin": 0.7372923436466704,
+    "h0": 0.075
+   },
+   "icm": {
+    "makarov_plugin": 0.29500000000000004,
+    "makarov_dkw": 0.5043329079402922,
+    "crossing_plugin": 0.40595566260368876,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "pmlb-horse_colic_lesion_type",
+   "transfer": {
+    "makarov_plugin": 0.265,
+    "makarov_dkw": 0.47433290794029215,
+    "crossing_plugin": 0.5310837975310488,
+    "h0": 0.005
+   },
+   "icm": {
+    "makarov_plugin": 0.09999999999999998,
+    "makarov_dkw": 0.3093329079402921,
+    "crossing_plugin": 0.22090722034374521,
+    "h0": 0.03
+   }
+  },
+  {
+   "target": "pmlb-hypothyroid",
+   "transfer": {
+    "makarov_plugin": 0.665,
+    "makarov_dkw": 0.8743329079402922,
+    "crossing_plugin": 0.8023091673413685,
+    "h0": 0.195
+   },
+   "icm": {
+    "makarov_plugin": 0.505,
+    "makarov_dkw": 0.7143329079402921,
+    "crossing_plugin": 0.5967830426545312,
+    "h0": 0.105
+   }
+  },
+  {
+   "target": "pmlb-ionosphere",
+   "transfer": {
+    "makarov_plugin": 0.565,
+    "makarov_dkw": 0.7743329079402921,
+    "crossing_plugin": 0.7814089838234521,
+    "h0": 0.075
+   },
+   "icm": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.8333366666600001,
+    "h0": 0.155
+   }
+  },
+  {
+   "target": "pmlb-iris",
+   "transfer": {
+    "makarov_plugin": 0.54,
+    "makarov_dkw": 0.7493329079402922,
+    "crossing_plugin": 0.7500999933342221,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.45999999999999996,
+    "makarov_dkw": 0.6693329079402921,
+    "crossing_plugin": 0.6615134163416491,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "pmlb-movement_libras",
+   "transfer": {
+    "makarov_plugin": 0.43999999999999995,
+    "makarov_dkw": 0.6493329079402921,
+    "crossing_plugin": 0.7752741450609584,
+    "h0": 0.08
+   },
+   "icm": {
+    "makarov_plugin": 0.345,
+    "makarov_dkw": 0.5543329079402921,
+    "crossing_plugin": 0.5324941314230609,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "pmlb-new_thyroid",
+   "transfer": {
+    "makarov_plugin": 0.44499999999999995,
+    "makarov_dkw": 0.6543329079402921,
+    "crossing_plugin": 0.62,
+    "h0": 0.05
+   },
+   "icm": {
+    "makarov_plugin": 0.21999999999999997,
+    "makarov_dkw": 0.4293329079402921,
+    "crossing_plugin": 0.33933759001914304,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-page_blocks",
+   "transfer": {
+    "makarov_plugin": 0.83,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.9515250916292224,
+    "h0": 0.335
+   },
+   "icm": {
+    "makarov_plugin": 0.83,
+    "makarov_dkw": 1.0,
+    "crossing_plugin": 0.8777243302996676,
+    "h0": 0.23
+   }
+  },
+  {
+   "target": "pmlb-penguins",
+   "transfer": {
+    "makarov_plugin": 0.18000000000000005,
+    "makarov_dkw": 0.3893329079402922,
+    "crossing_plugin": 0.42491175554460714,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.07499999999999996,
+    "makarov_dkw": 0.2843329079402921,
+    "crossing_plugin": 0.19078784028338913,
+    "h0": 0.005
+   }
+  },
+  {
+   "target": "pmlb-prnn_crabs",
+   "transfer": {
+    "makarov_plugin": 0.28500000000000003,
+    "makarov_dkw": 0.49433290794029217,
+    "crossing_plugin": 0.6721606950722424,
+    "h0": 0.045
+   },
+   "icm": {
+    "makarov_plugin": 0.30000000000000004,
+    "makarov_dkw": 0.5093329079402922,
+    "crossing_plugin": 0.6655073252789935,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "pmlb-saheart",
+   "transfer": {
+    "makarov_plugin": 0.655,
+    "makarov_dkw": 0.8643329079402922,
+    "crossing_plugin": 0.7893668348746354,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.615,
+    "makarov_dkw": 0.8243329079402921,
+    "crossing_plugin": 0.807465169527454,
+    "h0": 0.16
+   }
+  },
+  {
+   "target": "pmlb-schizo",
+   "transfer": {
+    "makarov_plugin": 0.5449999999999999,
+    "makarov_dkw": 0.7543329079402921,
+    "crossing_plugin": 0.6901811356448393,
+    "h0": 0.04
+   },
+   "icm": {
+    "makarov_plugin": 0.2649999999999999,
+    "makarov_dkw": 0.47433290794029204,
+    "crossing_plugin": 0.3397057550292606,
+    "h0": 0.015
+   }
+  },
+  {
+   "target": "pmlb-sleep",
+   "transfer": {
+    "makarov_plugin": 0.73,
+    "makarov_dkw": 0.9393329079402921,
+    "crossing_plugin": 0.8107712377730231,
+    "h0": 0.03
+   },
+   "icm": {
+    "makarov_plugin": 0.54,
+    "makarov_dkw": 0.7493329079402922,
+    "crossing_plugin": 0.6110646446980875,
+    "h0": 0.115
+   }
+  },
+  {
+   "target": "pmlb-sonar",
+   "transfer": {
+    "makarov_plugin": 0.48,
+    "makarov_dkw": 0.6893329079402921,
+    "crossing_plugin": 0.7105279727076197,
+    "h0": 0.09
+   },
+   "icm": {
+    "makarov_plugin": 0.47,
+    "makarov_dkw": 0.6793329079402921,
+    "crossing_plugin": 0.6483826030978931,
+    "h0": 0.035
+   }
+  },
+  {
+   "target": "pmlb-soybean",
+   "transfer": {
+    "makarov_plugin": 0.17500000000000004,
+    "makarov_dkw": 0.3843329079402922,
+    "crossing_plugin": 0.4853864439804639,
+    "h0": 0.0
+   },
+   "icm": {
+    "makarov_plugin": 0.0050000000000000044,
+    "makarov_dkw": 0.21433290794029214,
+    "crossing_plugin": 0.040620192023179805,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-spect",
+   "transfer": {
+    "makarov_plugin": 0.615,
+    "makarov_dkw": 0.8243329079402921,
+    "crossing_plugin": 0.8092280271962904,
+    "h0": 0.11
+   },
+   "icm": {
+    "makarov_plugin": 0.16999999999999993,
+    "makarov_dkw": 0.37933290794029206,
+    "crossing_plugin": 0.31432467291003424,
+    "h0": 0.0
+   }
+  },
+  {
+   "target": "pmlb-tae",
+   "transfer": {
+    "makarov_plugin": 0.665,
+    "makarov_dkw": 0.8743329079402922,
+    "crossing_plugin": 0.7741446893184762,
+    "h0": 0.085
+   },
+   "icm": {
+    "makarov_plugin": 0.6799999999999999,
+    "makarov_dkw": 0.8893329079402921,
+    "crossing_plugin": 0.7601644558909605,
+    "h0": 0.14
+   }
+  },
+  {
+   "target": "pmlb-titanic",
+   "transfer": {
+    "makarov_plugin": 0.51,
+    "makarov_dkw": 0.7193329079402921,
+    "crossing_plugin": 0.6132291578194892,
+    "h0": 0.02
+   },
+   "icm": {
+    "makarov_plugin": 0.535,
+    "makarov_dkw": 0.7443329079402922,
+    "crossing_plugin": 0.6343106494455221,
+    "h0": 0.06
+   }
+  },
+  {
+   "target": "pmlb-tokyo1",
+   "transfer": {
+    "makarov_plugin": 0.22499999999999998,
+    "makarov_dkw": 0.4343329079402921,
+    "crossing_plugin": 0.49633657934913483,
+    "h0": 0.015
+   },
+   "icm": {
+    "makarov_plugin": 0.15500000000000003,
+    "makarov_dkw": 0.36433290794029216,
+    "crossing_plugin": 0.37067505985701277,
+    "h0": 0.025
+   }
+  },
+  {
+   "target": "pmlb-wine_quality_red",
+   "transfer": {
+    "makarov_plugin": 0.7749999999999999,
+    "makarov_dkw": 0.984332907940292,
+    "crossing_plugin": 0.85871997764114,
+    "h0": 0.115
+   },
+   "icm": {
+    "makarov_plugin": 0.52,
+    "makarov_dkw": 0.7293329079402922,
+    "crossing_plugin": 0.6459489143887464,
+    "h0": 0.095
+   }
+  },
+  {
+   "target": "pmlb-wine_recognition",
+   "transfer": {
+    "makarov_plugin": 0.56,
+    "makarov_dkw": 0.7693329079402922,
+    "crossing_plugin": 0.6924954873499176,
+    "h0": 0.01
+   },
+   "icm": {
+    "makarov_plugin": 0.595,
+    "makarov_dkw": 0.8043329079402921,
+    "crossing_plugin": 0.7442445834535848,
+    "h0": 0.05
+   }
+  },
+  {
+   "target": "pmlb-yeast",
+   "transfer": {
+    "makarov_plugin": 0.395,
+    "makarov_dkw": 0.6043329079402922,
+    "crossing_plugin": 0.6739807118901846,
+    "h0": 0.035
+   },
+   "icm": {
+    "makarov_plugin": 0.49,
+    "makarov_dkw": 0.6993329079402921,
+    "crossing_plugin": 0.7567694497005015,
+    "h0": 0.11
+   }
+  }
+ ]
+}
