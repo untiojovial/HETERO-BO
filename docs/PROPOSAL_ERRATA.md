@@ -19,7 +19,7 @@ Cada punto indica la sección del prompt maestro, el problema, la evidencia y la
 | 12 | §7.1 | "Integrando sobre $U$ y aplicando Jensen" | Correcto | Formalizado como Cauchy–Schwarz (`mixture_bound`) |
 | 13 | §7.2 tabla | Valores numéricos | Correcto | Recalculados |
 | 14 | §8.1 | "$S_A$ = configuraciones observadas por A" | Correcto (y es la elección segura) | Se puede quitar la última lectura de A si $C_A$ ignora su valor. **No** vale una regla "influyente" dependiente de valores: el conjunto compartido debe ser un conjunto de parada (contraejemplo exacto de la revisión adversarial: 3/8 frente a 1/2). Nuestra primera versión de este punto era errónea y se corrigió |
-| 15 | §8.2 | Teorema 5 | Correcto con condición | Condicionar en la **traza** de A; con $\sigma(X)$ completo la cancelación en posiciones no compartidas falla. Demostrado y formalizado (versión general con parada) |
+| 15 | §8.2 (formalizado en fase 3) | Teorema 5 | Correcto con condición | Condicionar en la **traza** de A; con $\sigma(X)$ completo la cancelación en posiciones no compartidas falla. Demostrado y formalizado (versión general con parada) |
 | 16 | §8.3 | Pesos uniformes | Correcto | Test `test_uniform_weights_section_8_3` |
 | 17 | §8.3 | Comparar índices de partición, no utilidades | Correcto y necesario | Con utilidades duplicadas, la coincidencia de valores sobreestima la coincidencia de índices; marginalizar índices es una variante a estudiar (no implementada) |
 | 18 | §9 | Minimax "local" con $\lambda^*=1/2$, $V^*=2R/(R+1)$ | Correcto y más fuerte | Óptimo sobre **todas** las propuestas de una revelación y para cualquier marginal: $V^*=2/(1+P(x))$. Antecedente: mezclas defensivas (Hesterberg 1995) |

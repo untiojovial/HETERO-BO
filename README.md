@@ -16,7 +16,8 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Brecha $R_{\rm het}>R_{\rm hom}$ con GP-EI/transferencia archivados | Enumeración exacta: 5 % de 120 micro-mundos, máx. 0,0154 |
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
 | **Fase 2 (identificación):** Makarov agudo en la clase realizable; intercambio y asimetría (multi-máscara, aguda); LP con curva escalar no agudo; cotas marginales vacías en P1 | Demostrado + Lean (núcleos) + enumeración — `docs/IDENTIFICATION_PHASE2.md` |
-| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado (conjunto compartido de parada) + Lean (identidad genérica de IS secuencial) + 6.000 comprobaciones exactas |
+| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + **Lean de extremo a extremo** (decisiones diferidas + modelo de campos) + 6.000 comprobaciones exactas |
+| **Fase 3 (reutilización):** una muestra para máscaras cronológicas, espaciales y adaptativas; ablaciones; validación con políticas reales | `docs/REUSE_PHASE3.md` |
 | Minimax $\lambda^*=1/2$, $V^*=2/(1+P(x))$ | Demostrado + Lean |
 | $\mathbb E_Q[W^2]\le v^d$; la sustitución $\mathbb E[v^M]$ es falsa | Demostrado + Lean; contraejemplo exacto |
 | Certificado superior válido sin término de rango ni unión sobre máscaras (Maurer en la máscara fija) | Demostrado (validez; la precisión no está garantizada) |

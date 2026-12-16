@@ -1,7 +1,7 @@
 # Formalización Lean 4 de HETERO-BO
 
 Lean `v4.19.0`, Mathlib `v4.19.0` (misma versión que BO_CHARGE_BATTERY, PRISM-BO y NEW_BO_IDEA).
-`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 31 teoremas principales: todos
+`lake build` compila todo; `HeteroBO/Axioms.lean` imprime los axiomas de los 38 teoremas principales: todos
 dependen solo de `propext`, `Classical.choice`, `Quot.sound` (los recuentos exactos, de ninguno).
 Sin `sorry`, `admit` ni axiomas propios.
 
@@ -18,10 +18,12 @@ Sin `sorry`, `admit` ni axiomas propios.
 | `OverlapMoments.lean` | `second_moment_le` (con la cota local como hipótesis), `uniform_local_moments` | Teorema 9.1 |
 | `Truncation.lean` | `truncation_sandwich`, `harm_tail_le` | Teorema 6 (paso algebraico) |
 | `Identification.lean` | `swap_pointwise`, `swap_identity`, `reverse_crossing`, `asymmetry_core` | Fase 2, I.3–I.5 |
+| `LazySampling.lean` | `lazy_sampling` (decisiones diferidas para consultas adaptativas en espacios producto) | Fase 3 |
+| `OverlapTheorem.lean` | `overlap_change_of_measure`, `actM_fresh`, `run_invA`, `emit_is_reference`, `kernel_eq_off_shared`, `kernel_shared` | **Teorema 5 de extremo a extremo** (modelo de campos, conjunto compartido por defecto) |
 | `BranchBound.lean` | `objective_le_partialBound`, `completion_le` | §8.1 |
 
-**Lo que NO está formalizado:** el paso de modelado probabilístico que identifica los núcleos `P`, `Q` con el
-modelo de mundos (independencia de coordenadas, traza de A), la invariancia de marginales en la cota de
+**Lo que NO está formalizado:** (el paso de modelado del Teorema 5 ya sí lo está, en `OverlapTheorem.lean`, para el
+conjunto compartido por defecto, información común fija, máscaras cronológicas) la invariancia de marginales en la cota de
 cruce, el encadenamiento detenido/no detenido del Teorema 6, la concentración (Maurer/Bernstein), las
 reducciones de NP-dificultad y la optimalidad de $\sqrt2$. Están demostrados en `docs/MATH_PHASE1_2.md`.
 

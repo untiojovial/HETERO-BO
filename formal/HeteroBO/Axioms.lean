@@ -9,6 +9,7 @@ import HeteroBO.OverlapMoments
 import HeteroBO.Truncation
 import HeteroBO.BranchBound
 import HeteroBO.Identification
+import HeteroBO.OverlapTheorem
 
 /-! Axiom audit: every main theorem must depend only on `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -43,3 +44,10 @@ import HeteroBO.Identification
 #print axioms HeteroBO.swap_identity
 #print axioms HeteroBO.reverse_crossing
 #print axioms HeteroBO.asymmetry_core
+#print axioms HeteroBO.lazy_sampling
+#print axioms HeteroBO.actM_fresh
+#print axioms HeteroBO.overlap_change_of_measure
+#print axioms HeteroBO.run_invA
+#print axioms HeteroBO.emit_is_reference
+#print axioms HeteroBO.kernel_eq_off_shared
+#print axioms HeteroBO.kernel_shared

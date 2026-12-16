@@ -277,7 +277,7 @@ otro caso $Y\sim P_{J_t}$. Pesos locales en ranuras compartidas, con $x=X_{J_t}$
 $$w(1;y)=\frac{\mathbf 1\{y=x\}}{\lambda+(1-\lambda)\pi},\qquad w(0;y)=\frac{P(y)}{\lambda\mathbf 1\{y=x\}+(1-\lambda)P(y)},$$
 que con $\lambda=1/2$ y $P$ uniforme son los de §8.3 del prompt (`tests/test_importance.py`).
 
-### 7.2 Teorema 5 [DEM][LEAN][ENUM]
+### 7.2 Teorema 5 [DEM][LEAN de extremo a extremo para el conjunto compartido por defecto, ver `docs/REUSE_PHASE3.md`][ENUM]
 
 $a_m=\mathbb E_Q[D_\delta W_m]$ y $\mathbb E_Q[W_m]=1$ para toda máscara determinista $m$.
 

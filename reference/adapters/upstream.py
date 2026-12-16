@@ -53,3 +53,14 @@ def import_study():
     import common  # type: ignore
     import episodes  # type: ignore
     return common, episodes
+
+
+def import_phase5_runner():
+    """Return the frozen phase-5 chronological ``Runner`` class (read-only, hash-verified)."""
+    root = verify()
+    import_study()
+    p = str(root / "coupling_paper/phase5")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import episodes5  # type: ignore
+    return episodes5.Runner

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-16 (fase 3: reutilización)
+
+* Lean: `LazySampling.lean` (decisiones diferidas) y `OverlapTheorem.lean` (Teorema 5 de extremo a extremo en el
+  modelo de campos, con frescura, fidelidad y pesos locales).
+* `reuse.py`: reponderación a máscaras espaciales y adaptativas predecibles; propuesta sin eliminación (ablación).
+* Ablaciones exactas (`reuse_ablation.py`), validación con políticas reales (`unbiasedness_real.py`),
+  `docs/REUSE_PHASE3.md`.
+
 ## 0.2.0 — 2026-12-16 (fase 2: identificación)
 
 * `realizability.py`: leyes condicionales, Makarov superior e inferior exactos, construcción de mundos que

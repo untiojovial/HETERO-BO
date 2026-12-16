@@ -1,0 +1,13 @@
+openml-1111 all_refresh 0.015 +- 0.0022 | IS 0.0106 +- 0.0047 | z 0.83
+openml-1111 all_keep 0.0033 +- 0.0011 | IS 0.0 +- 0.0 | z 3.17
+openml-1111 alternating 0.0133 +- 0.0021 | IS 0.0015 +- 0.0015 | z 4.65
+openml-1111 first_half_keep 0.0037 +- 0.0011 | IS 0.0 +- 0.0 | z 3.32
+openml-23 all_refresh 0.0223 +- 0.0027 | IS 0.0139 +- 0.0107 | z 0.77
+openml-23 all_keep 0.0043 +- 0.0012 | IS 0.0 +- 0.0 | z 3.61
+openml-23 alternating 0.0203 +- 0.0026 | IS 0.0024 +- 0.0016 | z 5.89
+openml-23 first_half_keep 0.005 +- 0.0013 | IS 0.0026 +- 0.0026 | z 0.8
+pmlb-ionosphere all_refresh 0.0783 +- 0.0049 | IS 0.0739 +- 0.0433 | z 0.1
+pmlb-ionosphere all_keep 0.017 +- 0.0024 | IS 0.0055 +- 0.0038 | z 2.58
+pmlb-ionosphere alternating 0.062 +- 0.0044 | IS 0.0456 +- 0.021 | z 0.77
+pmlb-ionosphere first_half_keep 0.0213 +- 0.0026 | IS 0.0045 +- 0.002 | z 5.07
+max|z| 5.89 chi2 125.35 df 12
