@@ -23,7 +23,8 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Truncamiento: $U-L=\mathbb P_m(M>d)$ | Demostrado; 22.800 comprobaciones exactas |
 | Cálculo exacto NP-difícil con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas); la aproximación a precisión constante queda abierta |
 | Revisión adversarial interna (POPPER, IA; no sustituye a revisión humana) | `audits/POPPER_report.md`; un fallo real (conjunto compartido no de parada) corregido |
-| Decisión | **GO condicionado** — ver `docs/GO_NO_GO_PHASES_0_2.md` |
+| Piloto exploratorio en HPO real (12 datasets de P1) | Certificado global 0/12; local ±0,10 alrededor de ρ=½: 10/12 (mezcla), 8/12 (ICM) — `docs/PILOT_OVERLAP.md` |
+| Decisión | **GO reorientado** (radio de robustez certificable; teoría de identificación y complejidad) — ver `docs/GO_NO_GO_PHASES_0_2.md` |
 
 Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Errores de la propuesta:
 [`docs/PROPOSAL_ERRATA.md`](docs/PROPOSAL_ERRATA.md). Auditoría del trabajo original:

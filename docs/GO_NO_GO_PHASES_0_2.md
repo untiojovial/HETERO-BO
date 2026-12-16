@@ -5,23 +5,24 @@
 | 0. Literatura | Contribución diferenciable de antecedentes directos | `literature/priority_audit.md`: teoremas 1–2 y minimax son conocidos/elementales; identidad de reutilización = IS secuencial. Diferenciable: no identificabilidad realizable con ley escalar conjunta idéntica, cota de cruce óptima, $v^d$ + refutación, certificado sin rango compatible con factorización, dureza con $d=2$ | **GO condicionado** (leer textos completos de referencias de riesgo alto) |
 | 1. Teoría | Representación y contraejemplo correctos | Teoremas 1–3 demostrados, formalizados en Lean, reproducidos exactamente; versiones sin prefijo | **GO** |
 | 2. Identificación | Cotas válidas y límites de realizabilidad delimitados | Prop. 4 aguda; cruce válido y óptimo; ejemplo algebraico no realizable; brecha pequeña con GP real | **GO** |
-| 3. Reutilización | Identidad exacta bajo adaptatividad | Teorema 5 demostrado (filtración de la traza), Lean general con parada, 6.000 comprobaciones exactas | **GO** |
-| 4. Complejidad | Garantía no trivial basada en estructura | $n=O(v_R^d(q+\log1/\gamma)/\varepsilon^2)$ con truncamiento, sin hipótesis de solapamiento; dureza computacional con $d=2$ | **GO teórico**; **riesgo empírico alto**: en el brazo de transferencia de Coupled-Harm-BO $d\approx q$ |
+| 3. Reutilización | Identidad exacta bajo adaptatividad | Teorema 5 demostrado (filtración de la traza, conjunto compartido de parada), Lean de la identidad genérica de IS con parada, 6.000 comprobaciones exactas | **GO** |
+| 4. Complejidad | Garantía no trivial basada en estructura | Certificado válido con $n=O(v_R^d\log(1/\gamma)/\varepsilon^2)$ (truncamiento, sin hipótesis de solapamiento) y $n=O(\log(1/\gamma)/\varepsilon^2)$ en cajas $\eta\lesssim1/\sqrt{\kappa d}$; cálculo exacto NP-difícil con $d=2$ | **GO teórico**; **riesgo empírico alto**: en el brazo de transferencia de Coupled-Harm-BO $d\approx q$ |
 | 5. Implementación | Coincidencia con enumeración exacta | 0 discrepancias en ≈37.000 comprobaciones (300 mundos) + tests | **GO** |
-| 6. Piloto | Utilidad o fenómeno relevante | No iniciado (requiere regenerar trazas) | Pendiente |
+| 6. Piloto | Utilidad o fenómeno relevante | `docs/PILOT_OVERLAP.md` (exploratorio, 12 datasets de P1): certificado global 0/12; certificado local $\pm0{,}10$ alrededor de $\rho=1/2$ certifica 0,10 en 10/12 (mezcla) y 8/12 (ICM); $M$ mediano 9,2/11 en la mezcla | **GO reorientado**: radio de robustez certificable, no certificación global |
 | 7–8 | Confirmación / publicación | No iniciadas | Pendiente |
+
+**Actualización tras la revisión adversarial (POPPER):** un fallo real corregido (conjunto compartido no de
+parada); certificado sin unión sobre máscaras; dureza restringida al cálculo exacto. Ver `audits/COMMITTEE.md`.
 
 ## Recomendación
 
 1. **Tipo de artículo**: teórico-metodológico sobre *límites de lo que se puede certificar* (imposibilidad,
    posibilidad estadística dependiente de $d$, dureza computacional con $d$ acotado). **No** forzar la etiqueta
    BO ni el optimizador (§15) mientras no se demuestre ventaja medible.
-2. **Siguiente paso inmediato (barato, desarrollo):** regenerar con el código congelado de Coupled-Harm-BO
-   las trazas de un subconjunto de datasets de P1 y medir la distribución de $M$ (solapamiento efectivo
-   influyente) por brazo, $\max_m a_m$ estimado con el certificado de Maurer truncado y el tamaño del
-   árbol de ramificación. Si para los brazos que producen cambios de decisión $d\approx q$, H3/H4 deben
-   reformularse (la contribución quedaría en imposibilidad + dureza + certificación para diseños con
-   solapamiento moderado, como ICM).
+2. **Piloto hecho** (`docs/PILOT_OVERLAP.md`): $d\approx q$ en la mezcla, el certificado global no es práctico
+   y el local sí. Reformular H3/H4 como "radio de robustez certificable $\eta\asymp1/\sqrt{\kappa d}$" antes de
+   congelar el protocolo confirmatorio. Pendiente: varios centros $r$, precisión del certificado (división de
+   muestra), más datasets.
 3. **Teoría pendiente prioritaria:** cota inferior estadística en $d$; algoritmo por anchura de árbol.
 4. **Revista** (aspiracional, sin verificar requisitos actuales): si se obtiene la cota inferior, COLT/JMLR
    o Mathematics of Operations Research; si no, JMLR/AISTATS como artículo metodológico.

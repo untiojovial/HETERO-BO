@@ -469,6 +469,13 @@ primal tiende a ser completo; hay que medir $w$ antes de prometer ganancias.
 
 ---
 
+## 8b. Piloto con datos reales (exploratorio)
+
+Resumen en `docs/PILOT_OVERLAP.md`: en 12 datasets de P1 (3.000 episodios), $M$ mediano 9,2 de 11 para la
+mezcla; el certificado global nunca baja de 0,10; el local (§7.7) certifica $\pm0{,}10$ alrededor de
+$\rho=1/2$ en 10/12 (mezcla) y 8/12 (ICM), con umbral empírico $\eta\approx0{,}15$ frente al teórico
+$1/\sqrt{\kappa d}\approx0{,}17$.
+
 ## 9. Modelos cronológico y espacial [ENUM]
 
 Árboles aleatorios, semilla 16 (C5): misma diagonal (como implica el teorema JMLR), pero
