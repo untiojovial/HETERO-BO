@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-16 (fase 5: implementación)
+
+* `certificates.py` (registros, certificado global truncado, certificado local con intervalo de dos lados,
+  despacho VE/B&B), `simulate.py` (ley exacta de caminos y muestreador en vivo), `cli.py` (`heterobo-certify`).
+* Estudio de cobertura sobre 21 mundos exactos (`coverage_study.py`); `docs/IMPLEMENTATION_PHASE5.md`.
+
 ## 0.4.0 — 2026-12-16 (fase 4: complejidad)
 
 * Teorema L1: cota inferior $v^d$ para cualquier propuesta IS por revelación (Lean: `LowerBound.lean`).

@@ -69,7 +69,8 @@ def _min_fill_order(q: int, scopes: list[tuple[int, ...]]) -> list[int]:
     return order
 
 
-def ve_maximize(c: Sequence[float], W0: Sequence[Sequence[float]], W1: Sequence[Sequence[float]]) -> VEResult:
+def ve_maximize(c: Sequence[float] | np.ndarray, W0: Sequence[Sequence[float]] | np.ndarray,
+                W1: Sequence[Sequence[float]] | np.ndarray) -> VEResult:
     c_ = np.asarray(c, float)
     W0_ = np.asarray(W0, float)
     W1_ = np.asarray(W1, float)
@@ -146,7 +147,8 @@ def is_second_moment_lower_bound(R: int, d: int, proposal: dict[tuple[tuple[int,
     return best, v**d
 
 
-def induced_width(c: Sequence[float], W0: Sequence[Sequence[float]], W1: Sequence[Sequence[float]]) -> int:
+def induced_width(c: Sequence[float] | np.ndarray, W0: Sequence[Sequence[float]] | np.ndarray,
+                  W1: Sequence[Sequence[float]] | np.ndarray) -> int:
     """Induced width of the min-fill elimination order (no tables are built)."""
     c_ = np.asarray(c, float)
     W0_ = np.asarray(W0, float)

@@ -1,0 +1,56 @@
+tree 9000 n 300 R_het 0.555 fail g/U/LU 0.0 0.0 0.0 mean cert 0.783 box 0.672 bias 0.0054
+tree 9000 n 3000 R_het 0.555 fail g/U/LU 0.0 0.0 0.0 mean cert 0.626 box 0.564 bias 0.0012
+tree 9001 n 300 R_het 0.198 fail g/U/LU 0.0 0.0 0.0 mean cert 0.515 box 0.343 bias 0.0034
+tree 9001 n 3000 R_het 0.198 fail g/U/LU 0.0 0.0 0.0 mean cert 0.297 box 0.230 bias 0.0006
+tree 9002 n 300 R_het 0.562 fail g/U/LU 0.0 0.0 0.0 mean cert 0.748 box 0.716 bias 0.0050
+tree 9002 n 3000 R_het 0.562 fail g/U/LU 0.0 0.0 0.0 mean cert 0.622 box 0.612 bias 0.0003
+tree 9003 n 300 R_het 0.585 fail g/U/LU 0.0 0.0 0.0 mean cert 0.836 box 0.751 bias 0.0025
+tree 9003 n 3000 R_het 0.585 fail g/U/LU 0.0 0.0 0.0 mean cert 0.664 box 0.634 bias 0.0006
+tree 9004 n 300 R_het 0.625 fail g/U/LU 0.0 0.0 0.0 mean cert 0.885 box 0.767 bias 0.0021
+tree 9004 n 3000 R_het 0.625 fail g/U/LU 0.0 0.0 0.0 mean cert 0.707 box 0.653 bias 0.0022
+tree 9005 n 300 R_het 0.045 fail g/U/LU 0.0 0.0 0.0 mean cert 0.267 box 0.206 bias 0.0013
+tree 9005 n 3000 R_het 0.045 fail g/U/LU 0.0 0.0 0.0 mean cert 0.116 box 0.096 bias 0.0000
+tree 9006 n 300 R_het 0.375 fail g/U/LU 0.0 0.0 0.0 mean cert 0.609 box 0.506 bias 0.0037
+tree 9006 n 3000 R_het 0.375 fail g/U/LU 0.0 0.0 0.0 mean cert 0.448 box 0.396 bias 0.0006
+tree 9007 n 300 R_het 0.332 fail g/U/LU 0.0 0.0 0.0 mean cert 0.638 box 0.469 bias 0.0010
+tree 9007 n 3000 R_het 0.332 fail g/U/LU 0.0 0.0 0.0 mean cert 0.427 box 0.354 bias 0.0012
+tree 9008 n 300 R_het 0.250 fail g/U/LU 0.0 0.0 0.0 mean cert 0.441 box 0.409 bias 0.0002
+tree 9008 n 3000 R_het 0.250 fail g/U/LU 0.0 0.0 0.0 mean cert 0.310 box 0.300 bias 0.0000
+tree 9009 n 300 R_het 0.390 fail g/U/LU 0.0 0.0 0.0 mean cert 0.709 box 0.555 bias 0.0089
+tree 9009 n 3000 R_het 0.390 fail g/U/LU 0.0 0.0 0.0 mean cert 0.488 box 0.435 bias 0.0009
+tree 9010 n 300 R_het 0.312 fail g/U/LU 0.0 0.0 0.0 mean cert 0.552 box 0.458 bias 0.0024
+tree 9010 n 3000 R_het 0.312 fail g/U/LU 0.0 0.0 0.0 mean cert 0.387 box 0.345 bias 0.0021
+tree 9011 n 300 R_het 0.374 fail g/U/LU 0.0 0.0 0.0 mean cert 0.592 box 0.534 bias 0.0017
+tree 9011 n 3000 R_het 0.374 fail g/U/LU 0.0 0.0 0.0 mean cert 0.445 box 0.426 bias 0.0016
+tree 9012 n 300 R_het 0.250 fail g/U/LU 0.0 0.0 0.0 mean cert 0.472 box 0.360 bias 0.0009
+tree 9012 n 3000 R_het 0.250 fail g/U/LU 0.0 0.0 0.0 mean cert 0.319 box 0.250 bias 0.0015
+tree 9013 n 300 R_het 0.312 fail g/U/LU 0.0 0.0 0.0 mean cert 0.600 box 0.467 bias 0.0024
+tree 9013 n 3000 R_het 0.312 fail g/U/LU 0.0 0.0 0.0 mean cert 0.409 box 0.352 bias 0.0014
+tree 9014 n 300 R_het 0.375 fail g/U/LU 0.0 0.0 0.0 mean cert 0.567 box 0.535 bias 0.0014
+tree 9014 n 3000 R_het 0.375 fail g/U/LU 0.0 0.0 0.0 mean cert 0.435 box 0.425 bias 0.0003
+tree 9015 n 300 R_het 0.303 fail g/U/LU 0.0 0.0 0.0 mean cert 0.634 box 0.450 bias 0.0041
+tree 9015 n 3000 R_het 0.303 fail g/U/LU 0.0 0.0 0.0 mean cert 0.404 box 0.332 bias 0.0017
+tree 9016 n 300 R_het 0.125 fail g/U/LU 0.0 0.0 0.0 mean cert 0.349 box 0.269 bias 0.0011
+tree 9016 n 3000 R_het 0.125 fail g/U/LU 0.0 0.0 0.0 mean cert 0.195 box 0.158 bias 0.0006
+tree 9017 n 300 R_het 0.213 fail g/U/LU 0.0 0.0 0.0 mean cert 0.430 box 0.375 bias 0.0009
+tree 9017 n 3000 R_het 0.213 fail g/U/LU 0.0 0.0 0.0 mean cert 0.281 box 0.263 bias 0.0002
+gp 13 n 300 R_het 0.487 fail g/U/LU 0.0 0.0 0.0 mean cert 0.835 box 0.639 bias 0.0042
+gp 13 n 3000 R_het 0.487 fail g/U/LU 0.0 0.0 0.0 mean cert 0.589 box 0.524 bias 0.0024
+gp 17 n 300 R_het 0.117 fail g/U/LU 0.0 0.0 0.0 mean cert 0.452 box 0.279 bias 0.0044
+gp 17 n 3000 R_het 0.117 fail g/U/LU 0.0 0.0 0.0 mean cert 0.220 box 0.164 bias 0.0011
+gp 28 n 300 R_het 0.140 fail g/U/LU 0.0 0.0 0.0 mean cert 0.461 box 0.291 bias 0.0026
+gp 28 n 3000 R_het 0.140 fail g/U/LU 0.0 0.0 0.0 mean cert 0.238 box 0.178 bias 0.0008
+{
+ "300": {
+  "max_fail_global": 0.0,
+  "max_fail_box_U": 0.0,
+  "max_fail_box_LU": 0.0,
+  "median_global_excess": 0.23960741278672248
+ },
+ "3000": {
+  "max_fail_global": 0.0,
+  "max_fail_box_U": 0.0,
+  "max_fail_box_LU": 0.0,
+  "median_global_excess": 0.07432918258790666
+ }
+}

@@ -17,6 +17,7 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
 | **Fase 2 (identificación):** Makarov agudo en la clase realizable; intercambio y asimetría (multi-máscara, aguda); LP con curva escalar no agudo; cotas marginales vacías en P1 | Demostrado + Lean (núcleos) + enumeración — `docs/IDENTIFICATION_PHASE2.md` |
 | Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + **Lean de extremo a extremo** (decisiones diferidas + modelo de campos) + 6.000 comprobaciones exactas |
+| **Fase 5 (implementación):** canal `certificates.py` + CLI `heterobo-certify`; cobertura 0 fallos en 8.400 certificados por tipo sobre 21 mundos exactos | `docs/IMPLEMENTATION_PHASE5.md` |
 | **Fase 4 (complejidad):** $v^d$ óptimo para IS (cota inferior, Lean); precisión de dos lados; eliminación de variables $O(F2^{w+1})$; escalabilidad | `docs/COMPLEXITY_PHASE4.md` |
 | **Fase 3 (reutilización):** una muestra para máscaras cronológicas, espaciales y adaptativas; ablaciones; validación con políticas reales | `docs/REUSE_PHASE3.md` |
 | Minimax $\lambda^*=1/2$, $V^*=2/(1+P(x))$ | Demostrado + Lean |
