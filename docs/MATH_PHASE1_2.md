@@ -31,26 +31,36 @@ Referencias de código: `src/heterobo/*.py`; resultados: `results/exact/*.json`;
    modelo de Coupled-Harm-BO (se demuestran). La constante $\sqrt2$ es **óptima** (sucesión de acoplamientos).
    Está dominada por la cota de Makarov cuando se conocen las marginales. Es informativa solo si el daño con
    mundos independientes es muy pequeño ($p_0\le 0{,}005$ para certificar 0,10).
-5. **Identidad de cambio de medida por solapamiento (Teorema 5)** [DEM][LEAN][ENUM] correcta con dos precisiones:
-   el conjunto compartido debe definirse por las **lecturas influyentes** de A y debe condicionarse en la
-   **traza** de A, no en el campo completo. Es una instancia del muestreo de importancia secuencial clásico; el
-   aporte estructural es que el acoplamiento por refresco solo cambia la ley en las revelaciones compartidas.
+5. **Identidad de cambio de medida por solapamiento (Teorema 5)** [DEM][ENUM] (Lean: solo la identidad genérica
+   de IS secuencial) correcta con dos precisiones: hay que condicionar en la **traza** de A, no en el campo
+   completo, y el conjunto compartido $S_A$ debe ser un **conjunto de parada** (todas las lecturas de A, o todas
+   menos la última si $C_A$ no depende de su valor). **Corrección tras la revisión adversarial:** una regla
+   "influyente" que depende de los valores (p. ej. "cambiar $X_j$ cambia $C_A$ en este camino") sesga la
+   identidad en ambos sentidos (contraejemplo exacto 3/8 frente a 1/2, `audits/POPPER_report.md`).
 6. **Minimax del segundo momento**: $\lambda^*=1/2$ es óptimo **globalmente** (sobre todas las propuestas, no
    solo mezclas) y **para cualquier marginal discreta**, con valor $V^*=2/(1+P_j(x))$ [DEM][LEAN]. Es una mezcla
    defensiva (Hesterberg 1995) con peso 1/2: el dispositivo es conocido; la optimalidad minimax para la familia
    de dos objetivos $\{\delta_x,P\}$ es elemental.
-7. **$\mathbb E_Q[W_m^2]\le v_R^d$** [DEM][LEAN] mediante normalización predecible; **la sustitución ingenua
+7. **$\mathbb E_Q[W_m^2]\le v_R^d$** [DEM][LEAN, con los momentos locales como hipótesis demostrada aparte] mediante
+   normalización predecible (estructura análoga a las cotas por divergencia de Rényi $D_2$ de Metelli et al.
+   2018); **la sustitución ingenua
    $\mathbb E_Q[W^2]\le\mathbb E_Q[v^M]$ es falsa** (contraejemplo exacto con políticas que se sombrean). [ENUM]
-8. **Concentración**: constantes de Bernstein verificadas. **El término $2^d/\varepsilon$ desaparece** para la
-   cota superior (la dirección relevante para certificar seguridad) usando la desigualdad de Maurer (2003) para
-   variables no negativas: $n=\lceil 2v_R^d(q\log2+\log(1/\gamma))/\varepsilon^2\rceil$. [DEM]
+8. **Concentración**: constantes de Bernstein verificadas. Para la **validez** del certificado superior
+   $R_{\rm het}\le\max_m\hat a_m+r$ basta la desigualdad de Maurer (2003) en la máscara maximizadora **fija**
+   (desconocida), sin unión sobre las $2^q$ máscaras ni término de rango: $r=\sqrt{2v_R^d\log(1/\gamma)/n}$. [DEM]
+   **La precisión no queda garantizada**: $\max_m\hat a_m$ sobreestima con cola pesada (simulación del revisor:
+   exceso $>2\varepsilon$ para $d\ge20$). Antecedentes de cotas unilaterales en evaluación off-policy: Thomas et
+   al. (2015), Kuzborskij et al. (2021).
 9. **Truncamiento (Teorema 6)** [DEM][LEAN parcial][ENUM]: correcto; combinado con 8 da un certificado superior
    simultáneo sin ninguna hipótesis sobre el solapamiento, con sesgo $\max_m\mathbb P_m(M>d)$.
-10. **Complejidad computacional**: maximizar el riesgo heterogéneo es **NP-difícil incluso con solapamiento
-    efectivo $d=2$**, tanto para el estimador con pesos admisibles como para el riesgo poblacional de
-    políticas adaptativas realizables dadas explícitamente (reducciones desde MAX-CUT verificadas
-    exactamente). Separación estadística/computacional: la complejidad estadística es $O(v_R^2)$ pero la
-    optimización es NP-difícil. [DEM][ENUM]
+10. **Complejidad computacional**: calcular **exactamente** (o con precisión $O(1/|E|)$) el riesgo heterogéneo
+    máximo es **NP-difícil incluso con solapamiento efectivo $d=2$**, para el riesgo poblacional de políticas
+    adaptativas realizables dadas explícitamente (el caso del estimador es optimización pseudo-booleana
+    cuadrática clásica). [DEM][ENUM] **No** establece una separación estadística/computacional a precisión
+    constante: en estas instancias $R_{\rm het}\in[9/32,5/16]$ y la aproximación aditiva constante es trivial.
+11b. **Certificación local** (§7.7): en una caja de semiancho $\eta$ alrededor de un nivel escalar el factor de
+    varianza por ranura compartida es $1+\kappa\eta^2$; con $\eta\lesssim1/\sqrt{\kappa d}$ el certificado
+    necesita $n=O(\log(1/\gamma)/\varepsilon^2)$, sin dependencia exponencial en $d$. [DEM][LEAN parcial][ENUM]
 11. **Modelos cronológico y espacial no son equivalentes** bajo adaptatividad (mismo diagonal, distinto
     supremo: 11/32 frente a 5/16). [ENUM]
 
@@ -129,7 +139,7 @@ $R_{\rm het}=0$ (`CrossingBound.lean`, `harm_zero_of_indep_zero`).
 
 ## 5. No identificabilidad (Teorema 3)
 
-### 5.1 Contraejemplo del prompt [DEM][LEAN][ENUM]
+### 5.1 Contraejemplo del prompt [DEM][LEAN para la curva de daño y las decisiones; ENUM para la ley conjunta]
 
 Reproducido con dos implementaciones independientes (motor perezoso `worlds.py` y el script de referencia
 literal, `tests/test_examples.py`), y en Lean por enumeración de los $2\cdot6^4=2592$ resultados
@@ -251,9 +261,13 @@ episodios la cota superior de Clopper–Pearson exige $n\gtrsim600$ para llegar 
 
 ### 7.1 Definición precisa
 
-Se ejecuta $A$ sobre $X$. Sea $S_A$ el conjunto de configuraciones cuyo valor de referencia **puede afectar a
-$C_A$** (lecturas influyentes de A; por defecto todas las lecturas de A, lo que es válido pero puede ser
-conservador: el valor de la última lectura de A no afecta al coste *simple regret*). La propuesta $Q_\lambda$:
+Se ejecuta $A$ sobre $X$. Sea $S_A$ el conjunto compartido. **Requisito (conjunto de parada):** para cada $u$,
+la pertenencia a $S_A$ y el valor de $C_A$ están determinados por los valores en las coordenadas de $S_A$,
+leídas por un árbol de decisión que solo lee $S_A$. Reglas válidas: todas las lecturas de A (por defecto), o
+todas salvo la última cuando $C_A$ no depende del valor observado en ella (coste *simple regret*). Una regla
+dependiente de valores del tipo "$X_j$ es influyente en este camino" **no** es válida, ni siquiera como
+superconjunto (contraejemplos exactos de la revisión adversarial: 3/8 frente a 1/2; 1/8 frente a 1/4; y
+$L=5/16>a=1/4$ en el Teorema 6; test `test_non_stopping_shared_set_fails`). La propuesta $Q_\lambda$:
 en la revelación influyente $t$ de $B$, si $J_t\in S_A$, $Y\sim\lambda\delta_{X_{J_t}}+(1-\lambda)P_{J_t}$; en
 otro caso $Y\sim P_{J_t}$. Pesos locales en ranuras compartidas, con $x=X_{J_t}$, $\pi=P(x)$:
 $$w(1;y)=\frac{\mathbf 1\{y=x\}}{\lambda+(1-\lambda)\pi},\qquad w(0;y)=\frac{P(y)}{\lambda\mathbf 1\{y=x\}+(1-\lambda)P(y)},$$
@@ -272,8 +286,9 @@ indicador $s_t=\mathbf 1\{J_t\in S_A\}$ también (predecible). Ley condicional d
   $\mathcal G_0$-medible; $Z_{J_t}$ es independiente de $\mathcal G_{t-1}$);
 * bajo $P_m$ con $s_t=0$: $P_{J_t}$ en ambos casos. Si $m_t=1$ el valor es $X_{J_t}$; el evento
   $\{\mathcal T_A=\tau\}$ es un cilindro sobre las coordenadas de $\tau$ (más, en su caso, coordenadas que A lee
-  pero que no afectan a $C_A$, cuyo valor no aparece en $\mathcal G_0$), y B no revisita, luego $X_{J_t}$ es
-  independiente de $\mathcal G_{t-1}$ con ley $P_{J_t}$;
+  pero que no afectan a $C_A$, cuyo valor no aparece en $\mathcal G_0$; aquí se usa que $S_A$ es un conjunto
+  de parada: el evento $\{J_t\notin S_A\}$ y $\mathcal G_0$ no dependen de $X_{J_t}$), y B no revisita, luego
+  $X_{J_t}$ es independiente de $\mathcal G_{t-1}$ con ley $P_{J_t}$;
 * bajo $Q$: la mezcla en ranuras compartidas y $P_{J_t}$ en las demás.
 
 Como $P_m(\cdot\mid\mathcal G_{t-1})\ll Q(\cdot\mid\mathcal G_{t-1})$ y ambas medidas coinciden en
@@ -283,9 +298,10 @@ igual a $w_t(m_t)$ si $s_t=1$ y a 1 si $s_t=0$. Luego $\mathbb E_{P_m}[D]=\mathb
 *Por qué no condicionar en $X$ completo.* Con $\sigma(X)$ en la filtración, en una ranura no compartida la ley
 bajo $m_t=1$ sería $\delta_{X_{J_t}}$, distinta de $P_{J_t}$, y la cancelación fallaría.
 
-*Lean:* `ImportanceIdentity.lean` (`change_of_measure`): teorema general para historias finitas con núcleos
-$P,Q$ arbitrarios dependientes de la historia (lo que incluye consultas adaptativas y el estado
-compartido/no compartido) y **parada opcional**. *Enumeración:* 6.000 comprobaciones en 300 mundos aleatorios
+*Lean:* `ImportanceIdentity.lean` (`change_of_measure`): identidad genérica de IS secuencial para historias
+finitas con núcleos $P,Q$ arbitrarios dependientes de la historia y **parada opcional**. **No** está
+formalizado el paso específico del modelo ("objetivo = propuesta fuera de las ranuras compartidas"), que es
+justamente donde exige el conjunto de parada. *Enumeración:* 6.000 comprobaciones en 300 mundos aleatorios
 (uniformes y no uniformes, $\lambda\in\{1/4,1/2,3/4\}$), 0 discrepancias.
 
 *Relación con la literatura.* Es muestreo de importancia secuencial; la cancelación donde objetivo y propuesta
@@ -327,18 +343,24 @@ objetivo y $\mathbb E_Q[W^2]=9/4=v^2>\mathbb E_Q[v^M]=25/12$. La cota $v^d$ es e
 
 Con $X_i=D_iW_{i,m}\in[0,2^d]$ y $\mathbb E X^2\le v_R^d$: Bernstein bilateral con
 $L=q\log2+\log(2/\gamma)$ da el radio $\sqrt{2v_R^dL/n}+2\cdot2^dL/(3n)$ simultáneo en las $2^q$ máscaras
-(constantes del prompt **correctas**; derivación en `concentration.py` y `test_concentration_radii`).
+(constantes del prompt **correctas**; derivación en `concentration.py` y `test_concentration_radii`). La
+simultaneidad sí es necesaria si se quieren **intervalos** para todas las máscaras (p. ej. para localizar la
+máscara peligrosa).
 
 **Mejora (objetivo 10.2 para la dirección de seguridad).** Para certificar $R_{\rm het}\le\alpha$ solo se
 necesitan cotas **superiores** de $a_m$, que dependen de la cola inferior de la media de variables **no
 negativas**. Maurer (2003): $\mathbb P(\bar X\le\mu-t)\le\exp(-nt^2/(2\mathbb EX^2))$ (prueba: $e^{-\lambda x}\le
-1-\lambda x+\lambda^2x^2/2$ para $x\ge0$). Unión sobre $2^q$ máscaras:
-$$a_m\le\hat a_m+\sqrt{2v_R^d(q\log2+\log(1/\gamma))/n}\quad\forall m\quad\text{con prob.}\ge1-\gamma,$$
-$$n=\Big\lceil\frac{2v_R^d(q\log2+\log(1/\gamma))}{\varepsilon^2}\Big\rceil.$$
-Sin término $2^d/\varepsilon$ y con solo el segundo momento. El radio no depende de $m$, así que
-$\max_m(\hat a_m+r)=\max_m\hat a_m+r$: **compatible con la factorización** que exige el resolvedor combinatorio
-(una varianza empírica por máscara no lo sería). Para demostrar *inseguridad* (cota inferior) la cola superior
-sí requiere el rango ($2^d$) o estimadores robustos.
+1-\lambda x+\lambda^2x^2/2$ para $x\ge0$). **Corrección tras la revisión adversarial (hallazgo B):** no hace falta unión sobre máscaras. Sea
+$m^*=\arg\max_ma_m$ (fija, desconocida). Con prob. $\ge1-\gamma$, $a_{m^*}\le\hat a_{m^*}+r$ con
+$r=\sqrt{2v_R^d\log(1/\gamma)/n}$, y entonces
+$$R_{\rm het}=a_{m^*}\le\hat a_{m^*}+r\le\max_m\hat a_m+r .$$
+Basta $n=\lceil2v_R^d\log(1/\gamma)/\varepsilon^2\rceil$ para un radio $\varepsilon$; con $K$ variantes
+preespecificadas (profundidades, anchos de caja) se usa $\log(K/\gamma)$. El radio no depende de $m$:
+**compatible con la factorización** (una varianza empírica por máscara no lo sería). **Límite:** esto garantiza
+**validez** (error de tipo I $\le\gamma$), no **precisión**: el exceso $\max_m\hat a_m-R_{\rm het}$ depende de la
+cola superior, pesada (rango $2^d$); en la simulación del revisor ($D\equiv1$, $R=3$) supera $2\varepsilon$ para
+$d\ge20$. La afirmación "el término $2^d/\varepsilon$ desaparece" vale solo para la validez. Para demostrar
+*inseguridad* (cota inferior) se necesita el rango o estimadores robustos.
 
 ### 7.5 Truncamiento (Teorema 6) [DEM][LEAN parcial][ENUM]
 
@@ -355,11 +377,48 @@ las profundidades), 0 discrepancias. La probabilidad de exceso es **bajo la más
 de la de $Q$ (C4: bajo $(1,\cdot)$, $M=2$ c.s.).
 
 **Certificado sin hipótesis sobre el solapamiento.** $\hat U_m=\frac1n\sum_iW^{(d)}_i[D_i\mathbf 1\{M_i\le d\}+
-\mathbf 1\{M_i>d\}]\ge0$, con $\mathbb E\hat U^2\le v_R^d$ (martingala detenida). Por Maurer, con prob.
-$\ge1-\gamma$: $R_{\rm het}\le\max_m\hat U_m+\sqrt{2v_R^d(q\log2+\log(1/\gamma))/n}$, y el sesgo de este
-certificado es a lo sumo $\max_m\mathbb P_m(M>d)$. Selección de $d$: unión sobre una rejilla fija
+\mathbf 1\{M_i>d\}]\ge0$, con $\mathbb E\hat U^2\le v_R^d$ (martingala detenida). Por Maurer en la máscara fija
+$m^*$, con prob. $\ge1-\gamma$: $R_{\rm het}\le\max_m\hat U_m+\sqrt{2v_R^d\log(1/\gamma)/n}$, y el sesgo de la
+esperanza del certificado respecto de $\max_m U_m$ es a lo sumo $\max_m\mathbb P_m(M>d)$ (más el exceso
+estadístico del máximo, no controlado). Selección de $d$: unión sobre una rejilla fija
 $\{d_1,\dots,d_K\}$ con $\gamma/K$ cada una, o división de muestra. Nunca elegir $d$ a posteriori sin
 corrección.
+
+### 7.7 Certificación local en una caja alrededor de un nivel escalar [DEM][LEAN parcial][ENUM]
+
+*Motivación:* en el piloto con datos reales (§12) el brazo de transferencia tiene $M\approx q$, y el certificado
+sobre todo el cubo es vacío con miles de episodios. Pero la pregunta práctica suele ser si la conclusión escalar
+resiste **heterogeneidad moderada** alrededor de un nivel $r$.
+
+**Teorema 7.7.** Sea la propuesta $Q_r$ ($\lambda=r\in(0,1)$) y, para $\boldsymbol\rho\in[0,1]^q$, el peso
+$W_{\boldsymbol\rho}=\prod_{t:s_t=1}[\rho_tw_t(1)+(1-\rho_t)w_t(0)]$. Entonces:
+1. $\mathbb E_Q[DW_{\boldsymbol\rho}]=H(\boldsymbol\rho)$, y el estimador
+   $\hat H(\boldsymbol\rho)=\frac1n\sum_iD_iW_{i,\boldsymbol\rho}$ es la extensión multiafín de los $\hat a_m$.
+2. $\mathbb E_Q[w_t(\rho_t)^2\mid\mathcal G_{t-1}]=1+(\rho_t-r)^2\kappa(\pi,r)$ con
+   $\kappa(\pi,r)=\frac{(1-\pi)^2}{r+(1-r)\pi}+\frac{1-\pi}{1-r}$, $\pi=P(X_{J_t})$; para $r=1/2$ y marginal
+   uniforme en $R$ valores, $\kappa=4(R-1)/(R+1)\le4$. Por tanto, si $M\le d$, $\mathbb E_Q[W_{\boldsymbol\rho}^2]\le
+   (1+\kappa\eta^2)^d$ para $\lvert\rho_t-r\rvert\le\eta$.
+3. Con probabilidad $\ge1-\gamma$, para la caja $B_\eta=\prod_t[r-\eta,r+\eta]$:
+   $$\sup_{\boldsymbol\rho\in B_\eta}H(\boldsymbol\rho)\le\max_{\boldsymbol\rho\in\mathrm{vert}(B_\eta)}\hat H(\boldsymbol\rho)+
+   \sqrt{\frac{2(1+\kappa\eta^2)^d\,\log(1/\gamma)}{n}}.$$
+   Si $\eta^2\le1/(\kappa d)$, el factor es $\le e$ y basta $n=O(\log(1/\gamma)/\varepsilon^2)$ para la
+   validez: **sin dependencia exponencial en $d$** (ni en $q$).
+
+*Demostración.* (1) En una ranura compartida la ley objetivo con moneda $\rho_t$ marginalizada es
+$\rho_t\delta_x+(1-\rho_t)P$, cuyo cociente con $Q_r$ es $\rho_tw(1)+(1-\rho_t)w(0)$; el Teorema 5 se aplica
+con estos núcleos. (2) Objetivo menos propuesta $=(\rho_t-r)(\delta_x-P)$, así que
+$\sum_yT^2/Q=1+(\rho_t-r)^2\sum_y(\delta_x-P)^2/Q_r$, que vale $\kappa$ (`LocalMinimax.lean`,
+`local_second_moment`, `kappa_half_uniform`); la cota sobre $\mathbb E_Q[W^2]$ es `second_moment_le`.
+(3) $H$ es multiafín, luego su supremo en la caja se alcanza en los $2^q$ vértices de la caja (Teorema 2
+generalizado); Maurer en el vértice maximizador fijo. El máximo de $\hat H$ en los vértices es del tipo suma de
+productos no negativos y lo acota la ramificación certificada (§8.1). □
+
+*Coherencia:* con $r=\eta=1/2$ (todo el cubo) el factor $1+\kappa/4=2R/(R+1)=v_R$: se recupera §7.3.
+*Enumeración:* `test_local_box_identity_and_variance` (identidad y martingala exactas con $\lambda\in\{1/3,1/2,3/5\}$,
+marginales no uniformes). *Interpretación:* el radio de heterogeneidad certificable a coste polinómico es
+$\eta\asymp1/\sqrt{\kappa d}$; más allá, el coste crece como $(1+\kappa\eta^2)^d$. Conecta con la vía de
+regularidad (§14 del prompt) sin necesidad de acotar influencias. Que $\eta\asymp d^{-1/2}$ sea también
+**necesario** para estimadores de tipo IS es [CONJ].
 
 ### 7.6 Segundo ejemplo exacto (§12 del prompt) [ENUM]
 
@@ -384,7 +443,7 @@ abierta (inflada $10^{-12}$ relativo por redondeo). 400 instancias frente a fuer
 
 1. **Suma arbitraria de productos**: NP-difícil (contiene MAX-CUT: $m_a(1-m_b)$ es producto de factores locales
    no negativos). [CONOCIDO, Boros–Hammer 2002]
-2. **Estimador con pesos admisibles** (uniforme $R=3$): NP-difícil **incluso con $d=2$** ranuras compartidas
+2. **Estimador con pesos admisibles** (uniforme $R=3$) [CONOCIDO en lo esencial: posiforme cuadrática]: NP-difícil **incluso con $d=2$** ranuras compartidas
    por episodio. Por arista $(a,b)$, dos episodios con $D=1$ (coincidencia en $a$ y no en $b$, y al revés); por
    vértice, $\deg(v)$ episodios coincidentes de una ranura. Entonces
    $\hat H(m)=\text{const}+\kappa\cdot\mathrm{cut}(m)$, $\kappa>0$ (`hardness.maxcut_estimator_instance`).
@@ -395,10 +454,12 @@ abierta (inflada $10^{-12}$ relativo por redondeo). 400 instancias frente a fuer
    efectivo $d\le2$. Por tanto decidir $R_{\rm het}\ge\theta$ es NP-difícil.
 4. **Optimizadores bayesianos reales**: abierto [CONJ].
 
-Verificado exactamente en grafos aleatorios (C8). **Consecuencia:** la complejidad estadística
-($v_R^d$ con $d=2$) y la computacional se separan; la anchura de interacción $w$ (no $d$) es el parámetro
-correcto para $T_{\rm solve}$. La validez del certificado no se pierde: basta una cota superior del máximo
-(ramificación interrumpida), solo se pierde precisión.
+Verificado exactamente en grafos aleatorios (C8). **Alcance (corregido tras la revisión adversarial):** la
+dureza es para el cálculo exacto o con precisión $O(1/|E|)$; como $\mathrm{maxcut}\ge|E|/2$, en estas
+instancias $R_{\rm het}\in[9/32,5/16]$ y la aproximación aditiva constante es trivial. Una separación
+estadística/computacional a precisión constante requeriría dureza de aproximación (abierto [CONJ]). Sí se
+mantiene que $d$ acotado no da por sí solo un algoritmo exacto polinómico y que la validez del certificado no se
+pierde: basta una cota superior del máximo (ramificación interrumpida).
 
 ### 8.3 Pendiente
 
@@ -442,10 +503,12 @@ Ver `docs/PROPOSAL_ERRATA.md` (lista completa con estado). Los más relevantes:
 
 ## 11. Plan matemático definitivo
 
-**Teorema central propuesto (versión demostrada en este documento):**
-*Imposibilidad* (Teorema 3) + *Posibilidad estadística* (Teoremas 5, 6, 9.1 y Maurer: $n=O(v_R^d(q+\log
-1/\gamma)/\varepsilon^2)$ para un certificado superior simultáneo sobre $[0,1]^q$, sin hipótesis de
-solapamiento gracias al truncamiento) + *Dureza computacional con $d$ acotado* (§8.2).
+**Teorema central propuesto (versión demostrada en este documento, tras la revisión adversarial):**
+*Imposibilidad* (Teorema 3) + *Posibilidad estadística* (Teoremas 5, 6, 9.1 y Maurer en la máscara fija:
+$n=O(v_R^d\log(1/\gamma)/\varepsilon^2)$ para un certificado superior **válido** sobre $[0,1]^q$, sin hipótesis de
+solapamiento gracias al truncamiento; y $n=O(\log(1/\gamma)/\varepsilon^2)$ en cajas de semiancho
+$\eta\lesssim1/\sqrt{\kappa d}$, §7.7) + *Dureza del cálculo exacto con $d$ acotado* (§8.2). La precisión del
+certificado (no solo su validez) queda abierta.
 
 **Pendientes por orden de prioridad:**
 1. Cota inferior estadística: ¿es inevitable $v^d$ para estimadores de tipo IS con propuestas producto? [CONJ];
@@ -454,4 +517,8 @@ solapamiento gracias al truncamiento) + *Dureza computacional con $d$ acotado* (
 3. Cotas de realizabilidad más finas que $\sqrt{2h(0)}$ usando toda la curva (pregunta 4 de §6.2).
 4. Estudio D: regenerar episodios del corpus (los resultados agregados de Coupled-Harm-BO no guardan trazas ni
    índices; ver `docs/ORIGINAL_RESEARCH_AUDIT.md`).
-5. Formalizar el encadenamiento detenido/no detenido del Teorema 6 y la concentración.
+5. Formalizar el encadenamiento detenido/no detenido del Teorema 6, el paso "objetivo = propuesta fuera de
+   las ranuras compartidas" (con la hipótesis de conjunto de parada) y la concentración.
+6. Precisión del certificado: controlar la cola superior de $\max_m\hat a_m$ (estimadores robustos,
+   división de muestra: elegir $\hat m$ con una mitad y certificar con la otra).
+7. Dureza de aproximación a precisión constante (o algoritmo de aproximación).

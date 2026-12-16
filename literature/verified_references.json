@@ -126,6 +126,24 @@
   "relevant_content": "Homogeneous harm curve, Bernstein band"
  },
  {
+  "key": "metelli2018pois",
+  "identifier": "arXiv:1809.06098",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Concentration for IS objectives; variance controlled by Renyi divergence (flagged by adversarial review as anticipating the v^d structure; exact statement not checked)"
+ },
+ {
+  "key": "thomas2015hcope",
+  "identifier": "10.1609/aaai.v29i1.9541",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Lower confidence bounds for off-policy IS estimates"
+ },
+ {
+  "key": "kuzborskij2021confident",
+  "identifier": "arXiv:2006.10460; PMLR 130",
+  "verification": "bibliographic record verified via web search (publisher/proceedings/arXiv page), abstract level; full text NOT consulted",
+  "relevant_content": "Confident OPE lower bounds with self-normalized IS"
+ },
+ {
   "key": "NOT_VERIFIED_IN_SESSION",
   "identifier": null,
   "verification": "cited only through the bibliography of the original manuscript; not re-checked",

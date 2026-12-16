@@ -9,6 +9,12 @@ Let ``X_i = D_i W_{i,m} >= 0`` i.i.d. with mean ``a_m``, second moment ``E X^2 <
   range bound at all (Maurer 2003): ``P(mean <= a_m - t) <= exp(-n t^2 / (2 E X^2))`` for non-negative
   ``X``.  With ``L = q log 2 + log(1/gamma)``: ``a_m <= mean_m + sqrt(2 s2 L / n)`` for all masks with
   probability ``1 - gamma``.  This removes the ``2^d / epsilon`` term from the safety certificate.
+* ``maurer_fixed_target_radius``: the union over masks is unnecessary for *validity* of the certificate
+  ``R_het <= max_m hat a_m + r``: it suffices to control the fixed (unknown) maximizing mask ``m*``,
+  because ``max_m hat a_m >= hat a_{m*}``.  Hence ``r = sqrt(2 s2 log(K/gamma) / n)`` with ``K`` the number of
+  pre-specified certificate variants (truncation depths, box widths) combined by a union bound
+  (audits/POPPER_report.md, finding B).  This controls only the type-I error (validity); the *precision*
+  of the certificate depends on the upper tail of ``max_m hat a_m``, which is heavy (range ``2^d``).
 """
 
 from __future__ import annotations
@@ -47,3 +53,8 @@ def sample_size_bernstein(eps: float, s2: float, b: float, q: int, gamma: float)
         else:
             hi = mid
     return hi
+
+
+def maurer_fixed_target_radius(n: int, s2: float, gamma: float, variants: int = 1) -> float:
+    """``sqrt(2 s2 log(variants/gamma) / n)``: valid radius for ``R_het <= max_m hat a_m + r``."""
+    return math.sqrt(2 * s2 * math.log(variants / gamma) / n)

@@ -41,3 +41,15 @@ def import_reference():
     from research_grasping.contextual_transfer.baselines import FixedICM  # type: ignore
     from research_grasping.contextual_transfer.model import AdaptiveTransfer, Source  # type: ignore
     return AdaptiveTransfer, Source, FixedICM
+
+
+def import_study():
+    """Return the frozen phase-3 modules ``(common, episodes)`` of coupled-harm-bo (read-only, hash-verified)."""
+    root = verify()
+    for sub in ("reference", "coupling_paper/study"):
+        p = str(root / sub)
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import common  # type: ignore
+    import episodes  # type: ignore
+    return common, episodes

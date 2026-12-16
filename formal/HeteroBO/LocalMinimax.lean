@@ -68,4 +68,22 @@ theorem v_uniform (R : ℝ) (hR : 1 ≤ R) : 2 / (1 + 1 / R) = 2 * R / (R + 1) :
   have : (0:ℝ) < R := by linarith
   field_simp
 
+/-- **Local (box) certification, Section 7.7.** For the proposal `Q_r = r δₓ + (1-r) P` and the target
+`T_ρ = ρ δₓ + (1-ρ) P` (aggregated over `y ≠ x`, where both are proportional to `P`), the conditional second
+moment of the likelihood ratio is `1 + (ρ - r)² κ` with `κ = (1-π)²/(r+(1-r)π) + (1-π)/(1-r)`. -/
+theorem local_second_moment (π r ρ : ℝ) (hπ0 : 0 ≤ π) (hr0 : 0 < r) (hr1 : r < 1) :
+    (ρ + (1 - ρ) * π) ^ 2 / (r + (1 - r) * π) + (1 - ρ) ^ 2 * (1 - π) / (1 - r) =
+      1 + (ρ - r) ^ 2 * ((1 - π) ^ 2 / (r + (1 - r) * π) + (1 - π) / (1 - r)) := by
+  have h1 : 0 < r + (1 - r) * π := by nlinarith
+  have h2 : (0:ℝ) < 1 - r := by linarith
+  field_simp
+  ring
+
+/-- At the centre `r = 1/2` with uniform marginals (`π = 1/R`): `κ = 4(R-1)/(R+1) ≤ 4`. -/
+theorem kappa_half_uniform (R : ℝ) (hR : 1 ≤ R) :
+    (1 - 1/R) ^ 2 / (1/2 + (1 - 1/2) * (1/R)) + (1 - 1/R) / (1 - 1/2) = 4 * (R - 1) / (R + 1) := by
+  have : (0:ℝ) < R := by linarith
+  field_simp
+  ring
+
 end HeteroBO

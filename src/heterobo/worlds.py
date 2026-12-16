@@ -117,8 +117,16 @@ class World:
 
     ``q`` is the number of influential revelations of ``B``: masks have length ``q``; revelations after
     the ``q``-th are answered by ``tail_keep`` (the cost must not depend on them; see ``check_q``).
-    ``a_influential(u, history_A)`` returns the configurations whose reference values can affect ``C_A``
-    (default: every configuration ``A`` read).  It defines the shared set ``S_A`` of Section 8.
+    The shared set ``S_A`` of Section 8 is chosen by ``shared_rule``:
+
+    * ``"all"`` (default): every configuration ``A`` read;
+    * ``"all_but_last"``: every read except ``A``'s last one; valid only when ``C_A`` does not depend on the
+      value observed at the last read (e.g. the simple-regret cost);
+    * ``"custom"``: ``a_influential(u, history_A)``.  **Validity requires a stopping set**: membership in
+      ``S_A`` and ``C_A`` must be determined by the values at the coordinates of ``S_A`` (as read by a decision
+      tree that only reads ``S_A``).  A value-dependent "influence" rule such as "flipping ``X_j`` changes
+      ``C_A`` on this path" is NOT a stopping set and makes the change of measure biased in either direction
+      (audits/POPPER_report.md, finding A; ``tests/test_importance.py::test_non_stopping_shared_set_fails``).
     """
 
     pmfs: Sequence[Pmf]
@@ -129,6 +137,7 @@ class World:
     delta: Fraction = Fraction(0)
     tail_keep: int = 0
     a_influential: Callable[[int, History], frozenset[int]] | None = None
+    shared_rule: str = "all"
     name: str = ""
     meta: dict[str, object] = field(default_factory=dict)
 
@@ -145,9 +154,13 @@ class World:
         return int(Fraction(cost_b) - Fraction(cost_a) > self.delta)
 
     def shared_set(self, u: int, hist_a: History) -> frozenset[int]:
-        if self.a_influential is None:
+        if self.shared_rule == "all":
             return frozenset(j for j, _ in hist_a)
-        return self.a_influential(u, hist_a)
+        if self.shared_rule == "all_but_last":
+            return frozenset(j for j, _ in hist_a[:-1])
+        if self.shared_rule == "custom" and self.a_influential is not None:
+            return self.a_influential(u, hist_a)
+        raise ValueError("shared_rule must be 'all', 'all_but_last' or 'custom' (with a_influential)")
 
     # ------------------------------------------------------------------------- enumeration of A
     def runs_of_A(self, u: int) -> Iterator[tuple[Fraction, dict[int, int], History]]:

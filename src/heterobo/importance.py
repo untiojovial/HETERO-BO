@@ -238,3 +238,34 @@ def coin_weight_second_moment(world: World, mask: Mask, lam: Fraction = Fraction
                 total += pu * pa * pr * w2
     _ = runs_of_B
     return total
+
+
+# ------------------------------------------------------------------ local (box) certification, Section 7.7
+def rho_weight(path: Path, rho: tuple[Fraction, ...]) -> Fraction:
+    """``W_rho = prod_shared [rho_t w(1) + (1 - rho_t) w(0)]``: likelihood ratio of the independent-coin target."""
+    w = Fraction(1)
+    for slot, w0, w1, _, _ in path.shared:
+        w *= rho[slot] * w1 + (1 - rho[slot]) * w0
+    return w
+
+
+def local_variance_factor(pi: Fraction, r: Fraction, rho: Fraction) -> Fraction:
+    """``E_Q[w(rho)^2 | x] = 1 + (rho - r)^2 kappa(pi, r)`` for the proposal ``Q_r = r delta_x + (1-r) P``."""
+    kappa = (1 - pi) ** 2 / (r + (1 - r) * pi) + (1 - pi) / (1 - r)
+    return 1 + (rho - r) ** 2 * kappa
+
+
+def rho_moments(world: World, lam: Fraction, rho: tuple[Fraction, ...]) -> tuple[Fraction, Fraction, Fraction]:
+    """``(E_Q[D W_rho], E_Q[W_rho^2], E_Q[W_rho^2 / prod_shared V(rho_t)])`` (exact)."""
+    a = s2 = mart = Fraction(0)
+    for p in proposal_paths(world, lam):
+        w = rho_weight(p, rho)
+        a += p.prob * p.harm * w
+        s2 += p.prob * w * w
+        norm = Fraction(1)
+        for slot, w0, w1, V0, V1 in p.shared:
+            # recover pi from V1 = 1/(lam + (1-lam) pi)
+            pi = (1 / V1 - lam) / (1 - lam)
+            norm *= local_variance_factor(pi, lam, rho[slot])
+        mart += p.prob * w * w / norm
+    return a, s2, mart

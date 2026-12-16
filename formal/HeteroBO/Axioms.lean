@@ -30,6 +30,8 @@ import HeteroBO.BranchBound
 #print axioms HeteroBO.minimax_lower
 #print axioms HeteroBO.minimax_attained
 #print axioms HeteroBO.lambda_star
+#print axioms HeteroBO.local_second_moment
+#print axioms HeteroBO.kappa_half_uniform
 #print axioms HeteroBO.change_of_measure
 #print axioms HeteroBO.importance_identity
 #print axioms HeteroBO.second_moment_le

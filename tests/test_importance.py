@@ -51,3 +51,62 @@ def test_truncated_estimator_second_moment(seed):
     for d in range(w.q + 1):
         for m, mm in proposal_moments(w, F(1, 2), depth=d).items():
             assert mm.second_trunc <= v**d
+
+
+@given(st.integers(0, 10**6), st.booleans(), st.sampled_from([F(1, 3), F(1, 2), F(3, 5)]), st.data())
+@settings(max_examples=30, deadline=None)
+def test_local_box_identity_and_variance(seed, uniform, lam, data):
+    """Section 7.7: E_Q[D W_rho] = H(rho) and E_Q[W_rho^2 / prod (1 + (rho_t - r)^2 kappa)] = 1."""
+    from heterobo.importance import rho_moments
+    from heterobo.masks import multiaffine
+    w = random_world(seed, N=4, R=2, depth_a=2, depth_b=3, n_u=2, uniform=uniform, overlap="mixed")
+    a = mask_risks(w)
+    rho = tuple(data.draw(st.fractions(0, 1, max_denominator=7)) for _ in range(w.q))
+    est, s2, mart = rho_moments(w, lam, rho)
+    assert est == multiaffine(a, rho)
+    assert mart == 1
+
+
+def test_non_stopping_shared_set_fails():
+    """POPPER finding A: a value-dependent 'influence' set is not a stopping set; the identity fails (3/8 != 1/2)."""
+    from heterobo.worlds import World, fixed_order
+    A = fixed_order(lambda u: [0, 1], lambda u, v: v[0] * v[1])
+    B = fixed_order(lambda u: [0, 1], lambda u, v: v[0] ^ v[1])
+
+    def flip(u, h):
+        x = dict(h)
+        return frozenset(j for j in (0, 1) if ({**x, j: 1 - x[j]}[0] * {**x, j: 1 - x[j]}[1]) != x[0] * x[1])
+
+    w = World([uniform_pmf(2)] * 2, {0: F(1)}, A, B, q=2, a_influential=flip, shared_rule="custom")
+    assert mask_risks(w)[(1, 1)] == F(1, 2)
+    assert proposal_moments(w, F(1, 2))[(1, 1)].a_is == F(3, 8)       # biased: do not use such rules
+
+
+@given(st.integers(0, 10**6), st.booleans())
+@settings(max_examples=30, deadline=None)
+def test_all_but_last_rule_when_cost_ignores_last_value(seed, uniform):
+    """Structural refinement: drop A's last read when C_A ignores its value (stopping set)."""
+    import random as _r
+    from heterobo.trajectories import random_tree
+    from heterobo.worlds import Leaf, Read, TreePolicy, World
+
+    rng = _r.Random(seed)
+    base = random_world(seed, N=4, R=2, depth_a=2, depth_b=3, n_u=1, uniform=uniform, overlap="full")
+
+    def strip(node):  # make the cost independent of the last read value: copy child 0's leaf to all children
+        if isinstance(node, Read):
+            kids = {v: strip(c) for v, c in node.children.items()}
+            if all(isinstance(c, Leaf) for c in kids.values()):
+                first = kids[min(kids)]
+                kids = {v: first for v in kids}
+            return Read(node.coord, kids)
+        return node
+
+    A = TreePolicy({u: strip(t) for u, t in base.A.trees.items()})
+    _ = (rng, random_tree)
+    w = World(base.pmfs, base.u_pmf, A, base.B, q=base.q, shared_rule="all_but_last")
+    a = mask_risks(w)
+    for d in range(w.q + 1):
+        for m, mm in proposal_moments(w, F(1, 2), depth=d).items():
+            assert mm.a_is == a[m] and mm.lower <= a[m] <= mm.upper
+            assert mm.upper - mm.lower == overlap_exceedance(w, m, d)

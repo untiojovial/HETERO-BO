@@ -15,12 +15,14 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | No identificabilidad: misma ley escalar conjunta de costes, distinta seguridad heterogénea | Demostrado + Lean + enumeración; versiones sin prefijo |
 | Brecha $R_{\rm het}>R_{\rm hom}$ con GP-EI/transferencia archivados | Enumeración exacta: 5 % de 120 micro-mundos, máx. 0,0154 |
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
-| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + Lean general + 6.000 comprobaciones exactas |
+| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado (conjunto compartido de parada) + Lean (identidad genérica de IS secuencial) + 6.000 comprobaciones exactas |
 | Minimax $\lambda^*=1/2$, $V^*=2/(1+P(x))$ | Demostrado + Lean |
 | $\mathbb E_Q[W^2]\le v^d$; la sustitución $\mathbb E[v^M]$ es falsa | Demostrado + Lean; contraejemplo exacto |
-| Certificado superior sin término de rango (Maurer) | Demostrado |
+| Certificado superior válido sin término de rango ni unión sobre máscaras (Maurer en la máscara fija) | Demostrado (validez; la precisión no está garantizada) |
+| Certificación local en caja de semiancho $\eta\lesssim1/\sqrt{\kappa d}$ con $n=O(\log(1/\gamma)/\varepsilon^2)$ | Demostrado + Lean (factor local) + identidades exactas |
 | Truncamiento: $U-L=\mathbb P_m(M>d)$ | Demostrado; 22.800 comprobaciones exactas |
-| NP-dificultad con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas) |
+| Cálculo exacto NP-difícil con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas); la aproximación a precisión constante queda abierta |
+| Revisión adversarial interna (POPPER, IA; no sustituye a revisión humana) | `audits/POPPER_report.md`; un fallo real (conjunto compartido no de parada) corregido |
 | Decisión | **GO condicionado** — ver `docs/GO_NO_GO_PHASES_0_2.md` |
 
 Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Errores de la propuesta:
