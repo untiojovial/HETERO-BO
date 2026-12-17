@@ -1,4 +1,4 @@
-# CONFIRMATORY FREEZE 2026-12-17, amended by deviations D-C1..D-C3 before any outcome (sha256sum -c, ignoring this line)
+# CONFIRMATORY FREEZE 2026-12-17, amended by deviations D-C1..D-C4 before any outcome was seen (sha256sum -c, ignoring this line)
 5dfe5fd2dc8fee8c46e6179a3e02f49ca176da9087789ea6b45a42958203f987  src/heterobo/__init__.py
 2558d398a93f18cf6e5743781a9e30225bd3be864997ac77e5a5ed11690f0a09  src/heterobo/branch_bound.py
 3bab77bdcb655100e3abbb49e9a582881ff98c01cecf181f1b42347fc51b2e0c  src/heterobo/certificates.py
@@ -17,7 +17,7 @@ f0e0fb1a016650263d8d0577777fa389be39edee5c85eac6d69958659c191c11  src/heterobo/i
 5c4e90f6d80d081d299eda4711211936d743551b252a20ec6c94b645781267ec  src/heterobo/simulate.py
 355f34eee5accd252dfee7e5117218d8266cd360b68e77a147747ece476c8ea4  src/heterobo/trajectories.py
 e80c0161498af1e8c2a4eefb0b63ffc8c2b62be4ab3d995250cca7168ab0c5a8  src/heterobo/worlds.py
-59f9f131d04f39f94c1a9aeb3859d2956ca5a2ef305225d5c1c207cc2d5cee91  experiments/confirm/analyse_confirm.py
+955812e31abd32a8b6d196b903e4e757a6d6a7cbd349af61699a55a72b26d4cc  experiments/confirm/analyse_confirm.py
 ec097d0a55d72799cc381d32672c1dfbafdbbbb507468b96ea0e99c0bbab22b8  experiments/confirm/build_tables_confirm.py
 00d94332fe46996f9bcafedfb90f1892d6f1e7ef60c523e95ab3fd23b85e9481  experiments/confirm/episodes_confirm.py
 485aa3ba7b2997f7e2e27c0abfc1ecd1e5b1aedceedda4858ba0af4488ff5616  experiments/confirm/select_confirm.py

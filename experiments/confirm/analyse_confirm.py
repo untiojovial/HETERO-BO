@@ -61,12 +61,12 @@ def main():
     def test(task, arm):
         S = [r for r in rows if r["task"] == task and r["arm"] == arm and r["centre"] == 0.5 and r["ucb"] <= ALPHA]
         k = sum(r["U"]["0.1"] <= ALPHA for r in S)
-        p = binomtest(k, len(S), P0, alternative="greater").pvalue if S else 1.0
+        p = float(binomtest(k, len(S), P0, alternative="greater").pvalue) if S else 1.0
         return dict(n_scalar_safe=len(S), robust=k, proportion=k / len(S) if S else None, p=p)
     H = {"H3'": test("classification", "transfer"), "H5a": test("classification", "icm"), "H5b": test("regression", "transfer")}
     adj = holm([H[h]["p"] for h in H])
     for h, a in zip(H, adj):
-        H[h]["p_holm"], H[h]["supported"] = a, a < 0.05
+        H[h]["p_holm"], H[h]["supported"] = float(a), bool(a < 0.05)
     flips = [r for r in rows if r["ucb"] <= ALPHA and any(r["L"][str(e)] > ALPHA for e in ETAS)]
     k, n = len(flips), len(rows)
     H2 = dict(certified_flips=k, combinations=n, ci95=[float(beta.ppf(0.025, k, n - k + 1)) if k else 0.0,

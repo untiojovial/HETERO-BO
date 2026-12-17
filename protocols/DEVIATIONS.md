@@ -50,3 +50,10 @@ tiempo de más de 30 min se registra como error de construcción, que ya era mot
 regla de selección no cambia.** Se vuelve a ejecutar desde el principio con las mismas semillas (las descargas
 están en caché y se verifican igual). Registros de la ejecución abortada:
 `results/confirm/D-C3_third_attempt_*.log`. Un primer aislamiento con `Pool` se quedaba bloqueado cuando el proceso hijo moría (el resultado nunca llegaba); se sustituyó por un `Process` con tubería y código de salida antes de completar ninguna selección (`D-C3_fourth_attempt_classification.log`).
+
+## D-C4. Serialización de la salida del análisis (17-12-2026, sin haber visto resultados)
+
+La primera ejecución de `analyse_confirm.py` terminó con `TypeError: Object of type bool is not JSON
+serializable` al **escribir** el JSON: `supported` era un `numpy.bool_`. El fallo se produjo antes de
+imprimir o guardar ningún resultado. Corrección: convertir a `bool`/`float` de Python `supported`, `p_holm` y
+`p`. Ningún cálculo, umbral, prueba ni dato cambia. Se vuelve a congelar el código y se ejecuta de nuevo.
