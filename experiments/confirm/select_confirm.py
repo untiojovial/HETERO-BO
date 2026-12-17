@@ -29,6 +29,27 @@ from reference.adapters.upstream import import_corpus, upstream_root  # noqa: E4
 TARGET = 90
 SEED = 20261217
 
+# Deviation D-C1 (17-12-2026, before any outcome): derived copies of other OpenML datasets must not pass.
+import re  # noqa: E402
+DERIVED = re.compile(r"_seed_\d+_nrows_\d+", re.I)          # 2,000-row re-uploads of other datasets
+NAB_ARTIFICIAL = re.compile(r"^art_", re.I)                  # NAB 'artificial' series
+
+
+def base_name(name):
+    s = DERIVED.split(name)[0]
+    s = re.sub(r"^(dataset_|tabclustpfn-uci-)", "", s, flags=re.I)
+    s = re.sub(r"-v\d+-[0-9a-f]+$", "", s)
+    return s
+
+
+def chb_names(root):
+    names = set()
+    for f in ("corpus_manifest.json", "corpus_manifest_regression.json"):
+        m = json.loads((root / "coupling_paper/phase2/results" / f).read_text())
+        for section in ("datasets", "duplicates", "excluded"):
+            names |= {d["name"] for d in m.get(section, []) if d.get("name")}
+    return names
+
 
 def chb_exclusions(root):
     dids, entries = set(), []
@@ -82,8 +103,13 @@ def main():
     log = dict(listed=len(cands))
     cands = [r for r in cands if corpus.eligible_meta(r)[0]]
     log["meta_eligible"] = len(cands)
-    cands = [r for r in cands if r["did"] not in chb_dids and not corpus.ARTIFICIAL.search(corpus.strip_prefix(r["name"]))
-             and not corpus.ANONYMISED.search(r["name"])]
+    chb_norm = {corpus.norm_name(n) for n in chb_names(root)}
+    def excluded_name(name):
+        b = base_name(name)
+        return (DERIVED.search(name) or NAB_ARTIFICIAL.search(b) or corpus.norm_name(b) in chb_norm
+                or corpus.ARTIFICIAL.search(corpus.strip_prefix(name)) or corpus.ARTIFICIAL.search(corpus.strip_prefix(b))
+                or corpus.ANONYMISED.search(name) or corpus.ANONYMISED.search(b))
+    cands = [r for r in cands if r["did"] not in chb_dids and not excluded_name(r["name"])]
     log["after_chb_and_name_exclusions"] = len(cands)
     best = {}
     for r in cands:                                   # one version per normalised name: highest version
@@ -107,7 +133,8 @@ def main():
             reason = "artificial/anonymised"
         else:
             dup = next((e["key"] for e in chb_entries if corpus.same_dataset(e, b)), None) or \
-                next((e["key"] for e in accepted if corpus.same_dataset(e, b)), None)
+                next((e["key"] for e in accepted if corpus.same_dataset(e, b)), None) or \
+                next((e["key"] for e in accepted if corpus.family(base_name(e["name"])) == corpus.family(base_name(b["name"]))), None)
             if dup:
                 reason = f"duplicate of {dup}"
         decisions.append(dict(key=r["key"], name=r["name"], accepted=reason is None, reason=reason))
