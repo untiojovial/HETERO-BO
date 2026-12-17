@@ -39,7 +39,7 @@ ETA_GRID = (0.05, 0.1, 0.15, 0.2, 0.25)
 KAPPA = 4 * (R - 1) / (R + 1)            # centre r = 1/2, uniform marginals (Section 7.7)
 
 
-def episode_records(U_t, U_s, panel, target, n_eps, arms, seed_tag):
+def episode_records(U_t, U_s, panel, target, n_eps, arms, seed_tag, lam=0.5):
     pol = E.Policies(U_s)
     f = U_t.mean(1)
     n = len(E.GRID)
@@ -49,7 +49,7 @@ def episode_records(U_t, U_s, panel, target, n_eps, arms, seed_tag):
         prefix = rng.choice(n, C.PREFIX, replace=False)
         xi = rng.integers(0, R, n)
         fresh = rng.integers(0, R, n)
-        coin = rng.random(n) < 0.5
+        coin = rng.random(n) < lam
         traj_a = pol.run("local", U_t[np.arange(n), xi], prefix)
         ca = round(E.cost(traj_a, f), 7)
         S_A = set(traj_a[C.PREFIX:C.BUDGET - 1])          # influential post-prefix reads of A
@@ -140,6 +140,8 @@ def main():
     ap.add_argument("--episodes", type=int, default=400)
     ap.add_argument("--gamma", type=float, default=0.05)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--keys", nargs="+", help="explicit dataset keys (overrides --datasets)")
+    ap.add_argument("--lam", type=float, default=0.5, help="proposal keep probability (centre of the local box)")
     ap.add_argument("--out", type=Path, default=ROOT / "results/pilot/overlap_pilot.json")
     args = ap.parse_args()
     root = upstream_root()
@@ -149,18 +151,23 @@ def main():
     rows = {x["target"]: x for x in analysis["datasets"] if x["regime"] == "nearest"}
     keys = sorted(rows)
     rng = np.random.default_rng(20261216)
-    chosen = sorted(rng.choice(keys, args.datasets, replace=False).tolist())
+    chosen = sorted(args.keys) if args.keys else sorted(rng.choice(keys, args.datasets, replace=False).tolist())
     arms = ("transfer", "icm")
     report = dict(note="EXPLORATORY development pilot on data already analysed in coupled-harm-bo",
                   datasets=chosen, episodes=args.episodes, gamma=args.gamma, d_grid=D_GRID, per_dataset={})
     from multiprocessing import Pool
-    jobs = [(tables[k], tables[rows[k]["source"]], "P1", k, args.episodes, arms, "hetero-pilot") for k in chosen]
+    tag = "hetero-pilot" if args.lam == 0.5 else f"hetero-pilot-lam{args.lam}"
+    jobs = [(tables[k], tables[rows[k]["source"]], "P1", k, args.episodes, arms, tag, args.lam) for k in chosen]
     recdir = args.out.parent / "records"
     recdir.mkdir(parents=True, exist_ok=True)
     with Pool(args.workers) as pool:
         all_recs = pool.starmap(episode_records, jobs)
     for k, recs in zip(chosen, all_recs):
         src = rows[k]["source"]
+        if args.lam != 0.5:            # records only; the built-in summary assumes lambda = 1/2
+            np.savez_compressed(recdir / f"{k}.npz", lam=args.lam, **{f"{arm}_{f}": np.array([r[f] for r in recs[arm]], np.int8)
+                                                                     for arm in arms for f in ("D", "shared", "coinc")})
+            continue
         np.savez_compressed(recdir / f"{k}.npz", **{f"{arm}_{f}": np.array([r[f] for r in recs[arm]], np.int8)
                                                    for arm in arms for f in ("D", "shared", "coinc")})
         entry = {"source": src}

@@ -1,0 +1,52 @@
+tree 9000 300 fail 0.0 tightening 0.0146
+tree 9000 3000 fail 0.0 tightening 0.0099
+tree 9001 300 fail 0.0 tightening 0.0560
+tree 9001 3000 fail 0.0 tightening 0.0269
+tree 9002 300 fail 0.0 tightening 0.0123
+tree 9002 3000 fail 0.0 tightening 0.0087
+tree 9003 300 fail 0.0 tightening 0.0108
+tree 9003 3000 fail 0.0 tightening 0.0100
+tree 9004 300 fail 0.0 tightening 0.0038
+tree 9004 3000 fail 0.0 tightening 0.0063
+tree 9005 300 fail 0.0 tightening 0.0792
+tree 9005 3000 fail 0.0 tightening 0.0355
+tree 9006 300 fail 0.0 tightening 0.0333
+tree 9006 3000 fail 0.0 tightening 0.0167
+tree 9007 300 fail 0.0 tightening 0.0391
+tree 9007 3000 fail 0.0 tightening 0.0204
+tree 9008 300 fail 0.0 tightening 0.0487
+tree 9008 3000 fail 0.0 tightening 0.0217
+tree 9009 300 fail 0.0 tightening 0.0297
+tree 9009 3000 fail 0.0 tightening 0.0166
+tree 9010 300 fail 0.0 tightening 0.0393
+tree 9010 3000 fail 0.0 tightening 0.0190
+tree 9011 300 fail 0.0 tightening 0.0342
+tree 9011 3000 fail 0.0 tightening 0.0172
+tree 9012 300 fail 0.0 tightening 0.0517
+tree 9012 3000 fail 0.0 tightening 0.0235
+tree 9013 300 fail 0.0 tightening 0.0407
+tree 9013 3000 fail 0.0 tightening 0.0209
+tree 9014 300 fail 0.0 tightening 0.0325
+tree 9014 3000 fail 0.0 tightening 0.0159
+tree 9015 300 fail 0.0 tightening 0.0422
+tree 9015 3000 fail 0.0 tightening 0.0215
+tree 9016 300 fail 0.0 tightening 0.0668
+tree 9016 3000 fail 0.0 tightening 0.0297
+tree 9017 300 fail 0.0 tightening 0.0539
+tree 9017 3000 fail 0.0 tightening 0.0246
+gp 13 300 fail 0.0 tightening 0.0167
+gp 13 3000 fail 0.0 tightening 0.0117
+gp 17 300 fail 0.0 tightening 0.0644
+gp 17 3000 fail 0.0 tightening 0.0296
+gp 28 300 fail 0.0 tightening 0.0622
+gp 28 3000 fail 0.0 tightening 0.0287
+{
+ "300": {
+  "max_fail": 0.0,
+  "median_tightening": 0.03928278120454021
+ },
+ "3000": {
+  "max_fail": 0.0,
+  "median_tightening": 0.020371524582051766
+ }
+}

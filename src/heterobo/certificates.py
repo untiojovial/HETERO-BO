@@ -56,12 +56,16 @@ class Records:
         return out
 
     @classmethod
-    def from_coincidences(cls, D: np.ndarray, shared: np.ndarray, coinc: np.ndarray, R: int) -> "Records":
-        """Uniform marginals on ``R`` values, ``lambda = 1/2`` (Section 8.3 weights)."""
+    def from_coincidences(cls, D: np.ndarray, shared: np.ndarray, coinc: np.ndarray, R: int,
+                          lam: float = 0.5) -> "Records":
+        """Uniform marginals on ``R`` values and proposal keep probability ``lam`` (Section 8.3 weights when
+        ``lam = 1/2``): at a coincidence ``w(1) = 1/p``, ``w(0) = (1/R)/p`` with ``p = lam + (1-lam)/R``;
+        otherwise ``w(1) = 0``, ``w(0) = 1/(1-lam)``."""
         S, C = np.asarray(shared, bool), np.asarray(coinc, bool)
-        W0 = np.where(S, np.where(C, 2 / (R + 1), 2.0), 1.0)
-        W1 = np.where(S, np.where(C, 2 * R / (R + 1), 0.0), 1.0)
-        return cls(np.asarray(D, float), W0, W1, 0.5)
+        p = lam + (1 - lam) / R
+        W0 = np.where(S, np.where(C, (1 / R) / p, 1 / (1 - lam)), 1.0)
+        W1 = np.where(S, np.where(C, 1 / p, 0.0), 1.0)
+        return cls(np.asarray(D, float), W0, W1, lam)
 
 
 @dataclass
@@ -126,10 +130,24 @@ def global_certificate(rec: Records, gamma: float, depths: Sequence[int], v: flo
     return Certificate(best, det)
 
 
+def local_m4(pi: float, r: float, rho: float) -> float:
+    """``E_Q[w(rho)^4 | x]`` for proposal ``r delta_x + (1-r) P`` and target ``rho delta_x + (1-rho) P``:
+    ``(rho + (1-rho) pi)^4 / (r + (1-r) pi)^3 + (1-rho)^4 (1-pi) / (1-r)^3`` (verified exactly)."""
+    return (rho + (1 - rho) * pi) ** 4 / (r + (1 - r) * pi) ** 3 + (1 - rho) ** 4 * (1 - pi) / (1 - r) ** 3
+
+
 def box_certificate(rec: Records, gamma: float, etas: Sequence[float], kappa: float, pi_min: float,
-                    max_overlap: int | None = None) -> dict[str, dict[str, float | str]]:
+                    max_overlap: int | None = None, pis: Sequence[float] | None = None
+                    ) -> dict[str, dict[str, float | str]]:
     """For each ``eta``: validity upper bound ``U`` of ``sup_box H`` and a two-sided interval ``[L, U]``
-    (``P(L <= sup <= U) >= 1 - 2 gamma`` over the grid)."""
+    (``P(L <= sup <= U) >= 1 - 2 gamma`` over the grid).
+
+    ``pis`` (the finite set of possible reference masses, e.g. ``[1/R]``) switches on the **variance-adaptive**
+    upper bound (phase 6): the worst-case second moment ``(1+kappa eta^2)^d`` is replaced by
+    ``min(worst, max_vertices mean(D W^2) + sqrt(2 m4^d log(2K/gamma)/n))``, a valid upper confidence bound of
+    ``E[D W^2]`` at the fixed maximizing vertex (Maurer on ``Y = D W^2``, ``E[Y^2] <= m4^d``), and the radius
+    uses ``log(2K/gamma)``; total error ``<= gamma``.
+    """
     r0 = rec.lam
     d = rec.q if max_overlap is None else max_overlap
     K = len(etas)
@@ -142,9 +160,16 @@ def box_certificate(rec: Records, gamma: float, etas: Sequence[float], kappa: fl
         mx = maximize(c, V0, V1)
         s2 = (1 + kappa * eta**2) ** d
         b = box_slot_bound(pi_min, r0, eta) ** d          # a-priori weight range (not data-dependent)
-        U = min(1.0, mx.upper + maurer_radius(rec.n, s2, gamma, K))
         L = max(0.0, mx.lower - bernstein_radius_union(rec.n, s2, max(b, 1.0), rec.q, gamma, K))
-        out[str(eta)] = dict(U=U, L=L, max_hat=mx.lower, method=mx.method)
+        if pis is None:
+            U = min(1.0, mx.upper + maurer_radius(rec.n, s2, gamma, K))
+            out[str(eta)] = dict(U=U, L=L, max_hat=mx.lower, method=mx.method)
+            continue
+        m4 = max(local_m4(p, r0, rho) for p in pis for rho in (lo, hi))
+        mx2 = maximize(c, V0**2, V1**2)
+        s2_hat = min(s2, mx2.upper + maurer_radius(rec.n, m4**d, gamma / 2, K))
+        U = min(1.0, mx.upper + maurer_radius(rec.n, s2_hat, gamma / 2, K))
+        out[str(eta)] = dict(U=U, L=L, max_hat=mx.lower, method=mx.method, s2_hat=s2_hat, s2_worst=s2)
     return out
 
 

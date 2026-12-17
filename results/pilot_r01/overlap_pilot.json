@@ -1,0 +1,27 @@
+{
+ "note": "EXPLORATORY development pilot on data already analysed in coupled-harm-bo",
+ "datasets": [
+  "openml-1111",
+  "openml-1504",
+  "openml-23",
+  "openml-32",
+  "openml-40499",
+  "openml-41138",
+  "openml-45020",
+  "openml-45026",
+  "openml-458",
+  "openml-46947",
+  "pmlb-ionosphere",
+  "pmlb-soybean"
+ ],
+ "episodes": 3000,
+ "gamma": 0.05,
+ "d_grid": [
+  3,
+  5,
+  7,
+  9,
+  11
+ ],
+ "per_dataset": {}
+}

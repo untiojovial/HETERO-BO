@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-17 (fase 6: piloto)
+
+* Certificado local adaptativo en dos etapas (cuarto momento local; validez $1-\gamma$) y pesos para cualquier centro $\lambda$.
+* Pilotos de desarrollo (36 datasets; centros 0,1/0,5/0,9; datasets con cambio en el JMLR); `phase6_analysis.py`;
+  cobertura del certificado adaptativo; `docs/PILOT_PHASE6.md`; hipótesis, plan de análisis y protocolo confirmatorio
+  completos (no congelados).
+
 ## 0.5.0 — 2026-12-16 (fase 5: implementación)
 
 * `certificates.py` (registros, certificado global truncado, certificado local con intervalo de dos lados,

@@ -17,6 +17,7 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
 | **Fase 2 (identificación):** Makarov agudo en la clase realizable; intercambio y asimetría (multi-máscara, aguda); LP con curva escalar no agudo; cotas marginales vacías en P1 | Demostrado + Lean (núcleos) + enumeración — `docs/IDENTIFICATION_PHASE2.md` |
 | Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + **Lean de extremo a extremo** (decisiones diferidas + modelo de campos) + 6.000 comprobaciones exactas |
+| **Fase 6 (piloto):** certificado local adaptativo; robustez a ±0,10 certificada en el 83–90 % de los datasets escalarmente seguros de P1; 0 cambios heterogéneos certificados; hipótesis confirmatorias fijadas (no congeladas) | `docs/PILOT_PHASE6.md`, `protocols/HYPOTHESES.md` |
 | **Fase 5 (implementación):** canal `certificates.py` + CLI `heterobo-certify`; cobertura 0 fallos en 8.400 certificados por tipo sobre 21 mundos exactos | `docs/IMPLEMENTATION_PHASE5.md` |
 | **Fase 4 (complejidad):** $v^d$ óptimo para IS (cota inferior, Lean); precisión de dos lados; eliminación de variables $O(F2^{w+1})$; escalabilidad | `docs/COMPLEXITY_PHASE4.md` |
 | **Fase 3 (reutilización):** una muestra para máscaras cronológicas, espaciales y adaptativas; ablaciones; validación con políticas reales | `docs/REUSE_PHASE3.md` |
@@ -28,7 +29,7 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Cálculo exacto NP-difícil con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas); la aproximación a precisión constante queda abierta |
 | Revisión adversarial interna (POPPER, IA; no sustituye a revisión humana) | `audits/POPPER_report.md`; un fallo real (conjunto compartido no de parada) corregido |
 | Piloto exploratorio en HPO real (12 datasets de P1) | Certificado global 0/12; local ±0,10 alrededor de ρ=½: 10/12 (mezcla), 8/12 (ICM) — `docs/PILOT_OVERLAP.md` |
-| Decisión | **GO reorientado** (radio de robustez certificable; teoría de identificación y complejidad) — ver `docs/GO_NO_GO_PHASES_0_2.md` |
+| Decisión | **GO hasta la fase 6**; la confirmación espera la elección del conjunto de datos nuevo — ver `docs/GO_NO_GO_PHASES_0_2.md` |
 
 Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Errores de la propuesta:
 [`docs/PROPOSAL_ERRATA.md`](docs/PROPOSAL_ERRATA.md). Auditoría del trabajo original:

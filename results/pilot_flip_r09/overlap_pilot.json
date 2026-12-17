@@ -1,0 +1,27 @@
+{
+ "note": "EXPLORATORY development pilot on data already analysed in coupled-harm-bo",
+ "datasets": [
+  "openml-1068",
+  "openml-11",
+  "openml-1461",
+  "openml-40983",
+  "openml-451",
+  "openml-46941",
+  "openml-934",
+  "pmlb-analcatdata_lawsuit",
+  "pmlb-backache",
+  "pmlb-collins",
+  "pmlb-ecoli",
+  "pmlb-wine_quality_red"
+ ],
+ "episodes": 3000,
+ "gamma": 0.05,
+ "d_grid": [
+  3,
+  5,
+  7,
+  9,
+  11
+ ],
+ "per_dataset": {}
+}

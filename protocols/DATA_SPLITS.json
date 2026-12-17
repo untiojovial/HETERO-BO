@@ -1,10 +1,16 @@
 {
   "development": {
     "coupled_harm_bo_corpus": "All panels (P1, P2, P3, artificial controls) of coupled-harm-bo@10169685bab2016803e7d9d392508284608f9f17. Already analysed in prior work: development and retrospective use only.",
-    "synthetic_exact_worlds": "experiments/exact (random trees, GP micro-worlds)"
+    "synthetic_exact_worlds": "experiments/exact (random trees, GP micro-worlds)",
+    "pilots_phase6": "results/pilot, pilot36, pilot_r01, pilot_r09, pilot_flip_r01/r05/r09 (all P1 of coupled-harm-bo: development only)"
   },
   "confirmatory": {
-    "status": "NOT YET DEFINED",
-    "requirement": "New datasets disjoint from the coupled-harm-bo corpus (by dataset key and by content hash), selected by a rule frozen before any outcome is computed."
+    "status": "NOT YET DEFINED - researcher decision required before freezing",
+    "requirement": "Disjoint from the coupled-harm-bo corpus (dataset keys and content hashes); selected by a rule frozen before any outcome is computed; >= 75 datasets per panel (power analysis).",
+    "options": {
+      "A_new_datasets": "New real datasets from another repository (e.g. OpenML suites not in PMLB). Fully new; needs network access to the source (OpenML is blocked in this session).",
+      "B_new_tasks_same_datasets": "New HPO search spaces/model families (e.g. random forests, k-NN) on the same datasets. New tables and policies' trajectories, but datasets reused: partial independence only.",
+      "C_synthetic_suite": "A new synthetic Bayesian-optimization suite (new functions, instances and noise). Fully new but less realistic."
+    }
   }
 }
