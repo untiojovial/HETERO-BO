@@ -1,0 +1,1262 @@
+{
+ "openml-1005": {
+  "source": "openml-48190",
+  "endpoints": {
+   "transfer": {
+    "0": 0.2325,
+    "1": 0.02
+   },
+   "icm": {
+    "0": 0.2,
+    "1": 0.165
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1040": {
+  "source": "openml-1018",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1025,
+    "1": 0.0125
+   },
+   "icm": {
+    "0": 0.1375,
+    "1": 0.065
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1037": {
+  "source": "openml-46431",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0425,
+    "1": 0.03
+   },
+   "icm": {
+    "0": 0.0875,
+    "1": 0.0625
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1018": {
+  "source": "openml-1040",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1375,
+    "1": 0.1025
+   },
+   "icm": {
+    "0": 0.2025,
+    "1": 0.2
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1048": {
+  "source": "openml-818",
+  "endpoints": {
+   "transfer": {
+    "0": 0.005,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.14,
+    "1": 0.15
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1449": {
+  "source": "openml-1447",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1325,
+    "1": 0.0125
+   },
+   "icm": {
+    "0": 0.1425,
+    "1": 0.1275
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1065": {
+  "source": "openml-1449",
+  "endpoints": {
+   "transfer": {
+    "0": 0.09,
+    "1": 0.02
+   },
+   "icm": {
+    "0": 0.0125,
+    "1": 0.0125
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1447": {
+  "source": "openml-1449",
+  "endpoints": {
+   "transfer": {
+    "0": 0.27,
+    "1": 0.1325
+   },
+   "icm": {
+    "0": 0.4325,
+    "1": 0.4125
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1488": {
+  "source": "openml-852",
+  "endpoints": {
+   "transfer": {
+    "0": 0.175,
+    "1": 0.0425
+   },
+   "icm": {
+    "0": 0.3425,
+    "1": 0.3125
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1452": {
+  "source": "openml-311",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1125,
+    "1": 0.08
+   },
+   "icm": {
+    "0": 0.285,
+    "1": 0.2475
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1495": {
+  "source": "openml-939",
+  "endpoints": {
+   "transfer": {
+    "0": 0.04,
+    "1": 0.0075
+   },
+   "icm": {
+    "0": 0.06,
+    "1": 0.06
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1541": {
+  "source": "openml-43551",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.08,
+    "1": 0.09
+   }
+  },
+  "status": "ok"
+ },
+ "openml-1549": {
+  "source": "openml-48185",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-316": {
+  "source": "openml-1452",
+  "endpoints": {
+   "transfer": {
+    "0": 0.04,
+    "1": 0.015
+   },
+   "icm": {
+    "0": 0.065,
+    "1": 0.05
+   }
+  },
+  "status": "ok"
+ },
+ "openml-311": {
+  "source": "openml-1452",
+  "endpoints": {
+   "transfer": {
+    "0": 0.16,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.1825,
+    "1": 0.115
+   }
+  },
+  "status": "ok"
+ },
+ "openml-40474": {
+  "source": "openml-46863",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.3325,
+    "1": 0.3375
+   }
+  },
+  "status": "ok"
+ },
+ "openml-40985": {
+  "source": "openml-46045",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-41430": {
+  "source": "openml-46844",
+  "endpoints": {
+   "transfer": {
+    "0": 0.01,
+    "1": 0.005
+   },
+   "icm": {
+    "0": 0.125,
+    "1": 0.1375
+   }
+  },
+  "status": "ok"
+ },
+ "openml-41496": {
+  "source": "openml-811",
+  "endpoints": {
+   "transfer": {
+    "0": 0.005,
+    "1": 0.005
+   },
+   "icm": {
+    "0": 0.035,
+    "1": 0.05
+   }
+  },
+  "status": "ok"
+ },
+ "openml-41538": {
+  "source": "openml-1447",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0625,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0225,
+    "1": 0.015
+   }
+  },
+  "status": "ok"
+ },
+ "openml-41768": {
+  "source": "openml-48289",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1075,
+    "1": 0.0075
+   },
+   "icm": {
+    "0": 0.1725,
+    "1": 0.16
+   }
+  },
+  "status": "ok"
+ },
+ "openml-42172": {
+  "source": "openml-41430",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0975,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.03,
+    "1": 0.0375
+   }
+  },
+  "status": "ok"
+ },
+ "openml-42532": {
+  "source": "openml-46863",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1925,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.0725,
+    "1": 0.07
+   }
+  },
+  "status": "ok"
+ },
+ "openml-42750": {
+  "source": "openml-46992",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0725,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0625,
+    "1": 0.06
+   }
+  },
+  "status": "ok"
+ },
+ "openml-43551": {
+  "source": "openml-46809",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-43891": {
+  "source": "openml-46422",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.01
+   },
+   "icm": {
+    "0": 0.0925,
+    "1": 0.0825
+   }
+  },
+  "status": "ok"
+ },
+ "openml-44160": {
+  "source": "openml-46298",
+  "endpoints": {
+   "transfer": {
+    "0": 0.025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.005,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-44226": {
+  "source": "openml-46431",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0525,
+    "1": 0.0075
+   },
+   "icm": {
+    "0": 0.015,
+    "1": 0.0275
+   }
+  },
+  "status": "ok"
+ },
+ "openml-44250": {
+  "source": "openml-40985",
+  "endpoints": {
+   "transfer": {
+    "0": 0.005,
+    "1": 0.005
+   },
+   "icm": {
+    "0": 0.0675,
+    "1": 0.065
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45282": {
+  "source": "openml-41768",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0075,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0175,
+    "1": 0.025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45505": {
+  "source": "openml-47588",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45568": {
+  "source": "openml-1037",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45604": {
+  "source": "openml-957",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0225,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.045,
+    "1": 0.03
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45712": {
+  "source": "openml-46667",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0925,
+    "1": 0.0275
+   },
+   "icm": {
+    "0": 0.63,
+    "1": 0.6225
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45748": {
+  "source": "openml-45712",
+  "endpoints": {
+   "transfer": {
+    "0": 0.125,
+    "1": 0.1225
+   },
+   "icm": {
+    "0": 0.1125,
+    "1": 0.12
+   }
+  },
+  "status": "ok"
+ },
+ "openml-45919": {
+  "source": "openml-45505",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.015
+   },
+   "icm": {
+    "0": 0.03,
+    "1": 0.0225
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46045": {
+  "source": "openml-40985",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.0075,
+    "1": 0.0075
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46279": {
+  "source": "openml-53",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1075,
+    "1": 0.04
+   },
+   "icm": {
+    "0": 0.0875,
+    "1": 0.0575
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46184": {
+  "source": "openml-1549",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0775,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0925,
+    "1": 0.065
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46298": {
+  "source": "openml-725",
+  "endpoints": {
+   "transfer": {
+    "0": 0.045,
+    "1": 0.0175
+   },
+   "icm": {
+    "0": 0.09,
+    "1": 0.095
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46359": {
+  "source": "openml-46431",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0475,
+    "1": 0.0225
+   },
+   "icm": {
+    "0": 0.0175,
+    "1": 0.02
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46372": {
+  "source": "openml-47588",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0625,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.045,
+    "1": 0.03
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46422": {
+  "source": "openml-46848",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.055,
+    "1": 0.0575
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46431": {
+  "source": "openml-1037",
+  "endpoints": {
+   "transfer": {
+    "0": 0.165,
+    "1": 0.1425
+   },
+   "icm": {
+    "0": 0.19,
+    "1": 0.195
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46515": {
+  "source": "openml-46819",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46554": {
+  "source": "openml-46810",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1,
+    "1": 0.0325
+   },
+   "icm": {
+    "0": 0.16,
+    "1": 0.1425
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46561": {
+  "source": "openml-47003",
+  "endpoints": {
+   "transfer": {
+    "0": 0.05,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.05,
+    "1": 0.0475
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46566": {
+  "source": "openml-1037",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.015,
+    "1": 0.015
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46595": {
+  "source": "openml-1447",
+  "endpoints": {
+   "transfer": {
+    "0": 0.2225,
+    "1": 0.0625
+   },
+   "icm": {
+    "0": 0.3425,
+    "1": 0.335
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46667": {
+  "source": "openml-45712",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0525,
+    "1": 0.055
+   },
+   "icm": {
+    "0": 0.1325,
+    "1": 0.1325
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46808": {
+  "source": "openml-47588",
+  "endpoints": {
+   "transfer": {
+    "0": 0.07,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0175,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46809": {
+  "source": "openml-46515",
+  "endpoints": {
+   "transfer": {
+    "0": 0.05,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.1025,
+    "1": 0.0475
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46810": {
+  "source": "openml-46554",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.025,
+    "1": 0.0225
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46819": {
+  "source": "openml-46515",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0025,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46839": {
+  "source": "openml-46595",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0125,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.1675,
+    "1": 0.1725
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46844": {
+  "source": "openml-41430",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46848": {
+  "source": "openml-788",
+  "endpoints": {
+   "transfer": {
+    "0": 0.005,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0025,
+    "1": 0.005
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46856": {
+  "source": "openml-42750",
+  "endpoints": {
+   "transfer": {
+    "0": 0.05,
+    "1": 0.0225
+   },
+   "icm": {
+    "0": 0.01,
+    "1": 0.0175
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46860": {
+  "source": "openml-45568",
+  "endpoints": {
+   "transfer": {
+    "0": 0.02,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46863": {
+  "source": "openml-42532",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46866": {
+  "source": "openml-43891",
+  "endpoints": {
+   "transfer": {
+    "0": 0.005,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0375,
+    "1": 0.0375
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46868": {
+  "source": "openml-45568",
+  "endpoints": {
+   "transfer": {
+    "0": 0.01,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46870": {
+  "source": "openml-46863",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0125,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.05,
+    "1": 0.0525
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46880": {
+  "source": "openml-46515",
+  "endpoints": {
+   "transfer": {
+    "0": 0.025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.075,
+    "1": 0.0625
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46909": {
+  "source": "openml-42532",
+  "endpoints": {
+   "transfer": {
+    "0": 0.075,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.4125,
+    "1": 0.39
+   }
+  },
+  "status": "ok"
+ },
+ "openml-46992": {
+  "source": "openml-47005",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0125,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0625,
+    "1": 0.0925
+   }
+  },
+  "status": "ok"
+ },
+ "openml-47003": {
+  "source": "openml-46561",
+  "endpoints": {
+   "transfer": {
+    "0": 0.155,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.185,
+    "1": 0.16
+   }
+  },
+  "status": "ok"
+ },
+ "openml-47005": {
+  "source": "openml-46992",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-47052": {
+  "source": "openml-41538",
+  "endpoints": {
+   "transfer": {
+    "0": 0.3375,
+    "1": 0.2975
+   },
+   "icm": {
+    "0": 0.14,
+    "1": 0.13
+   }
+  },
+  "status": "ok"
+ },
+ "openml-47171": {
+  "source": "openml-46992",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-47588": {
+  "source": "openml-45505",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0625,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.465,
+    "1": 0.4525
+   }
+  },
+  "status": "ok"
+ },
+ "openml-48185": {
+  "source": "openml-1549",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.1025,
+    "1": 0.095
+   }
+  },
+  "status": "ok"
+ },
+ "openml-48197": {
+  "source": "openml-1005",
+  "endpoints": {
+   "transfer": {
+    "0": 0.08,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0075,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-48190": {
+  "source": "openml-1005",
+  "endpoints": {
+   "transfer": {
+    "0": 0.245,
+    "1": 0.1075
+   },
+   "icm": {
+    "0": 0.0325,
+    "1": 0.0325
+   }
+  },
+  "status": "ok"
+ },
+ "openml-48289": {
+  "source": "openml-46810",
+  "endpoints": {
+   "transfer": {
+    "0": 0.1975,
+    "1": 0.005
+   },
+   "icm": {
+    "0": 0.295,
+    "1": 0.1725
+   }
+  },
+  "status": "ok"
+ },
+ "openml-48291": {
+  "source": "openml-46870",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-53": {
+  "source": "openml-46279",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0175,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.005,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-725": {
+  "source": "openml-46298",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-738": {
+  "source": "openml-46279",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0025,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-747": {
+  "source": "openml-852",
+  "endpoints": {
+   "transfer": {
+    "0": 0.05,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.01,
+    "1": 0.005
+   }
+  },
+  "status": "ok"
+ },
+ "openml-788": {
+  "source": "openml-46848",
+  "endpoints": {
+   "transfer": {
+    "0": 0.165,
+    "1": 0.0325
+   },
+   "icm": {
+    "0": 0.2525,
+    "1": 0.2425
+   }
+  },
+  "status": "ok"
+ },
+ "openml-803": {
+  "source": "openml-725",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-810": {
+  "source": "openml-46848",
+  "endpoints": {
+   "transfer": {
+    "0": 0.06,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.0075,
+    "1": 0.0125
+   }
+  },
+  "status": "ok"
+ },
+ "openml-811": {
+  "source": "openml-41496",
+  "endpoints": {
+   "transfer": {
+    "0": 0.115,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.025,
+    "1": 0.0175
+   }
+  },
+  "status": "ok"
+ },
+ "openml-818": {
+  "source": "openml-1048",
+  "endpoints": {
+   "transfer": {
+    "0": 0.02,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.005,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-852": {
+  "source": "openml-747",
+  "endpoints": {
+   "transfer": {
+    "0": 0.015,
+    "1": 0.0075
+   },
+   "icm": {
+    "0": 0.0,
+    "1": 0.0
+   }
+  },
+  "status": "ok"
+ },
+ "openml-939": {
+  "source": "openml-818",
+  "endpoints": {
+   "transfer": {
+    "0": 0.0075,
+    "1": 0.005
+   },
+   "icm": {
+    "0": 0.005,
+    "1": 0.0025
+   }
+  },
+  "status": "ok"
+ },
+ "openml-941": {
+  "source": "openml-46279",
+  "endpoints": {
+   "transfer": {
+    "0": 0.01,
+    "1": 0.0025
+   },
+   "icm": {
+    "0": 0.005,
+    "1": 0.005
+   }
+  },
+  "status": "ok"
+ },
+ "openml-950": {
+  "source": "openml-47052",
+  "endpoints": {
+   "transfer": {
+    "0": 0.13,
+    "1": 0.0
+   },
+   "icm": {
+    "0": 0.1825,
+    "1": 0.08
+   }
+  },
+  "status": "ok"
+ },
+ "openml-957": {
+  "source": "openml-48190",
+  "endpoints": {
+   "transfer": {
+    "0": 0.08,
+    "1": 0.0175
+   },
+   "icm": {
+    "0": 0.015,
+    "1": 0.01
+   }
+  },
+  "status": "ok"
+ }
+}
