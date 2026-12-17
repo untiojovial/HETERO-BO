@@ -16,7 +16,11 @@
     "coupling_paper/phase5/trees.py": "ef9dc2bac041f732380db33e30157120bdc998659e2d2f8cc56834a4216f721b",
     "coupling_paper/phase5c/band30.py": "d3290a043f45e6f68e94b44e2c87436c7b708012d5605cad4692de870c078978",
     "coupling_paper/software/coupledharm/src/coupledharm/bands.py": "c23d9a71e7b78ab6b2b5735cb8f36944790c717598fc72ab1b5d1c37a13b1276",
-    "coupling_paper/phase5/episodes5.py": "074b19b4a377dd0b3f51adecae44abc1799f538320c2e7e2621962039f12b7a0"
+    "coupling_paper/phase5/episodes5.py": "074b19b4a377dd0b3f51adecae44abc1799f538320c2e7e2621962039f12b7a0",
+    "coupling_paper/phase2/corpus.py": "baa86e2aca276225455e095f30e189942a5315fff94f1c072982a59ca5f09131",
+    "coupling_paper/phase2/results/corpus_manifest.json": "87136de236d382d56e48371109d5663137e7ae2a05e6c74b91c8465fcfa0b8e3",
+    "coupling_paper/phase2/results/corpus_manifest_regression.json": "1c653986ca1cec54d9d8be31859ad03f7d127f5617156952bc65817af97c35fc",
+    "requirements.txt": "ee2fbe260a537c4a03151add3b499614755bb807e90ebfd323cde9398995bb5e"
   },
   "other_repositories_consulted": {
     "AXISBO-ML (private)": {

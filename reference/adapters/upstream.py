@@ -64,3 +64,20 @@ def import_phase5_runner():
         sys.path.insert(0, p)
     import episodes5  # type: ignore
     return episodes5.Runner
+
+
+def import_corpus():
+    """Return the frozen phase-2 corpus builder module of coupled-harm-bo (read-only, hash-verified)."""
+    root = verify()
+    p = str(root / "coupling_paper/phase2")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import corpus  # type: ignore
+    return corpus
+
+
+def import_tables():
+    """Return the frozen phase-3 table builder module (``tables.one``, ``tables.fit_score``)."""
+    import_study()
+    import tables  # type: ignore
+    return tables

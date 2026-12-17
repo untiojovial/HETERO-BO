@@ -6,3 +6,4 @@ __pycache__/
 .hypothesis/
 formal/.lake/
 *.egg-info/
+.venv-upstream/
