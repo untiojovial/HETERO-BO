@@ -58,6 +58,24 @@ def content_duplicate(b, chb_entries, task):
     return None
 
 
+def _build_worker(args):
+    r, cache, task = args
+    corpus = import_corpus()
+    corpus.TASK = task
+    return corpus.build_one(r, cache)
+
+
+def safe_build(r, cache, task, timeout=1800):
+    """Deviation D-C3: build in an isolated process so that a native crash (e.g. a pyarrow segfault on one
+    file) is recorded as a build error -- already a rejection reason -- instead of aborting the selection."""
+    import multiprocessing as mp
+    with mp.get_context("spawn").Pool(1) as pool:
+        try:
+            return pool.apply_async(_build_worker, ((r, cache, task),)).get(timeout)
+        except Exception as e:
+            return {**r, "status": "error", "reason": f"isolated build failed: {type(e).__name__}"}
+
+
 def chb_names(root):
     names = set()
     for f in ("corpus_manifest.json", "corpus_manifest_regression.json"):
@@ -141,7 +159,7 @@ def main():
     for r in order:
         if len(accepted) >= TARGET:
             break
-        b = corpus.build_one(r, args.cache)
+        b = safe_build(r, args.cache, args.task)
         reason = None
         if b["status"] != "ok":
             reason = f"{b['status']}: {b.get('reason')}"

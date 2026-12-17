@@ -1,0 +1,161 @@
+openml-46250 US-Births excluded: target
+openml-46169 whas ACCEPT
+openml-43434 BitCoin-Dataset excluded: target
+openml-43154 coronary_dataset excluded: target
+openml-42626 train excluded: target
+openml-42107 hmeq_p excluded: target
+openml-43721 Hotel-Reviews excluded: target
+openml-48278 ProWrestlingGOATs_best_of_the_2020s_(2026-11-25,_v2.0.103) ACCEPT
+openml-45246 pathfinder_5 excluded: target
+openml-43492 Kaggle-Survey-2017-2020-Merged-Data excluded: target
+openml-42231 hisua excluded: target
+openml-46635 Fetal_cardiotocography_dataset ACCEPT
+openml-43760 Worldwide-Crop-Production excluded: target
+openml-48285 ElementRef-Hydraulic-Filter-Element-Dataset excluded: target
+openml-45202 win95pts_5 excluded: target
+openml-43722 Gen-1-Pokemon excluded: target
+openml-42361 ELE-1 ACCEPT
+openml-43734 Nashville-Housing-Data excluded: target
+openml-46837 RedleafWeka17152 excluded: target
+openml-47001 QSAR_Bioconcentration_regression ACCEPT
+openml-43840 Dow-Jones-Industrial-Average-Dataset excluded: target
+openml-43826 Personal-Loan-Modeling excluded: target
+openml-43761 Football---Russian-First-League-Football-EXTENDED excluded: target
+openml-43698 Pakistans-Migration-History excluded: target
+openml-46665 melbourne_airbnb ACCEPT
+openml-43506 Currency-Exchange-Rates excluded: target
+openml-43508 Anime-Data excluded: target
+openml-43468 MMA-Fight-Predictions-by-Professional-Fighters excluded: target
+openml-43685 Dogecoin--historical-data-(jan2018---feb2021) excluded: target
+openml-45143 insurance_1 excluded: target
+openml-45256 pigs_4 excluded: target
+openml-43451 Peak-Detection-Dataset excluded: target
+openml-45173 water_9 excluded: target
+openml-43034 dgf_6af37c98-0933-4ae4-8380-5f63212fb52a excluded: target has < 10 distinct values
+openml-42362 ELE-2 ACCEPT
+openml-46500 ml-senior excluded: target
+openml-45255 pigs_3 excluded: target
+openml-43564 Parking-Statistics-in-North-America excluded: target
+openml-48256 saascity-free-dofollow-directories-dr4-2026 excluded: target
+openml-43372 Hazardous-Driving-Spots-Around-the-World excluded: target
+openml-46170 patient ACCEPT
+openml-45179 hailfinder_4 excluded: target
+openml-45157 mildew_4 excluded: target
+openml-42931 audit-data excluded: target has < 10 distinct values
+openml-1587 w7a error: ValueError: sparse ARFF not supported
+openml-45225 diabetes_6 excluded: target
+openml-45150 insurance_8 excluded: target
+openml-43445 Mice-Protein-Expression excluded: target
+openml-44794 ECG5000 excluded: target has < 10 distinct values
+openml-563 kdd_el_nino-small ACCEPT
+openml-198 delta_elevators ACCEPT
+openml-43382 Drug-Classification excluded: target
+openml-47035 fitness_claim_dataset excluded: target
+openml-42471 hate_news2 excluded: target
+openml-44236 test_dsn excluded: target has < 10 distinct values
+openml-43463 Insurance-Premium-Data excluded: target
+openml-46557 EMPLOYEE excluded: target
+openml-43812 Performance-Prediction excluded: target has < 10 distinct values
+openml-516 pbcseq excluded: target has < 10 distinct values
+openml-43388 Cinema-Tickets excluded: target
+openml-42566 mydata excluded: target
+openml-45208 andes_0 excluded: target
+openml-46200 firewall_logs1 excluded: target
+openml-46723 Violent_Crime_by_County_1975_to_2016 ACCEPT
+openml-43296 pair0002 excluded: target
+openml-43889 law-school-admission-bianry excluded: target has < 10 distinct values
+openml-40967 feedback excluded: target
+openml-1420 cpu.with.vendor excluded: target
+openml-43299 pair0005 excluded: target
+openml-45135 child_4 excluded: target
+openml-42653 dataset_time_1 excluded: target
+openml-43681 Predicting-Critical-Heat-Flux excluded: target
+openml-45540 Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-11.0GHz(Urbinati) excluded: target has < 10 distinct values
+openml-43452 student-grade-pass-or-fail-prediction excluded: target has < 10 distinct values
+openml-45118 alarm_9 excluded: target
+openml-42204 punch excluded: target
+openml-43482 2019-Ironman-World-Championship-Results excluded: target
+openml-41553 enb excluded: target
+openml-43735 NYC-Hourly-Temperature excluded: target
+openml-46151 ova ACCEPT
+openml-44180 IEEE80211aa-GATS-NS3.35 ACCEPT
+openml-43396 Shark-Tank-Pitches excluded: target
+openml-45928 Ortho3view excluded: target
+openml-46260 FRED-QD excluded: target
+openml-42074 wine_reviews excluded: target
+openml-43006 cnn-stock-pred-sp excluded: target
+openml-43559 Moonrise-Moonset--Phases-Timings-(UK-2005-2017) excluded: target
+openml-46196 seclogs_1 excluded: target
+openml-43766 FIFA20-Players-Dataset-with-Stats--Images excluded: target
+openml-43474 Used-Cars-In-Saudi-Arabia excluded: target
+openml-46286 communities_and_crime ACCEPT
+openml-43719 Math-Students excluded: target
+openml-46588 physicochemical-protein-UCI duplicate of openml-44963
+openml-204 cholesterol ACCEPT
+openml-1429 a8a error: ValueError: sparse ARFF not supported
+openml-41197 ozone ACCEPT
+openml-47322 Court-Rules excluded: target
+openml-46772 munich-rent-index-1999 ACCEPT
+openml-41969 crimecommunitynums2 ACCEPT
+openml-43641 traffic_violations_100k excluded: target
+openml-709 disclosure_x_bias ACCEPT
+openml-45064 Insurance excluded: target has < 10 distinct values
+openml-41559 youtube excluded: target
+openml-43218 17OnlineShoppersPurchasingIntention excluded: target
+openml-43541 Americas-Top-College-Rankings-2019-(Forbes) excluded: target
+openml-46146 rdata ACCEPT
+openml-46094 Parkinson_Dataset excluded: target
+openml-46288 kegg_metabolic_directed ACCEPT
+openml-47180 KGP_customer_behavior_segments_2026-04-11_consumer_stress_cycle excluded: target
+openml-43613 Sample-of-Car-Data excluded: target
+openml-43478 Gold-Rate-History-in-TamilNadu-(2006-2020) excluded: target
+openml-43464 UFC-Fights-(2010---2020)-with-Betting-Odds excluded: target
+openml-48296 marksix_hkjc_draws ACCEPT
+openml-43776 Xeno-Canto-Birds-from-India excluded: target
+openml-43789 Used-cars-in-KSA excluded: target
+openml-43777 International-football-results excluded: target
+openml-47134 UHPC_cluster_idx excluded: target has < 10 distinct values
+openml-46271 mabbob_ela_as_5d_regression_DiagonalCMA ACCEPT
+openml-46619 magic_irri ACCEPT
+openml-40993 ada_agnostic excluded: target
+openml-43075 1DUltrasoundMuscleFatigueDataStudy1Of2 excluded: target
+openml-42545 stock_fardamento02 ACCEPT
+openml-42710 shapes excluded: target
+openml-1424 a3a error: ValueError: sparse ARFF not supported
+openml-405 mtp ACCEPT
+openml-43540 Emissions-by-Cars excluded: target
+openml-506 analcatdata_gsssexsurvey excluded: target has < 10 distinct values
+openml-42890 AI4I2020 excluded: target
+openml-46319 jjj excluded: target
+openml-46662 news_popularity2 ACCEPT
+openml-46145 colrec ACCEPT
+openml-47346 fliarbi-ai-startup-funding-rounds ACCEPT
+openml-42110 S1 ACCEPT
+openml-47065 LimeSoda_BB.250_coordinates excluded: target
+openml-43598 Global-Cause-of-the-Deaths-other-than-diseases excluded: target
+openml-48327 pod_us_eu_uk_landed_costs_2027 excluded: target
+openml-45180 hailfinder_5 excluded: target
+openml-43746 NYC-Uber-Pickups-with-Weather-and-Holidays excluded: target
+openml-43465 Boston-house-price-data duplicate of openml-531
+openml-43003 cnn-stock-pred-nasdaq excluded: target
+openml-43832 Apple-Complete-Stock-Data1980-2020 excluded: target
+openml-46815 G20 excluded: target
+openml-43315 WorldHappinessReport2019 excluded: target
+openml-43809 GDP-per-capita-all-countries excluded: target
+openml-46572 database excluded: target
+openml-42333 SoilHydroDB ACCEPT
+openml-704 disclosure_x_noise duplicate of openml-709
+openml-46289 medical_cost duplicate of openml-46931
+openml-524 pbc excluded: target has < 10 distinct values
+openml-43487 ulaanbaatar-weather-2015-2020 excluded: target
+openml-43638 Measles-Immunization-Rates-in-US-Schools excluded: target
+openml-231 hungarian excluded: target has < 10 distinct values
+openml-42642 dataset_53_heart-statlog excluded: target
+openml-46245 Hospital excluded: target
+openml-47584 heat excluded: target
+openml-42182 Lorenz_attractor_regime_changes excluded: target
+openml-43817 English-Premier-League-Data-2009---2019 excluded: target
+openml-47187 test_dataset_40000 ACCEPT
+openml-48277 ProWrestlingGOATs_best_of_the_2010s_(2026-11-25,_v2.0.103) duplicate of openml-48278
+openml-680 chscase_funds excluded: target
+Segmentation fault

@@ -41,3 +41,12 @@ para que ninguna descarga falle por la red.
 **Estatus.** Sin tablas, episodios ni resultados calculados. El registro de la ejecución detenida se conserva
 en `results/confirm/D-C2_second_attempt_classification.log`. El código se vuelve a congelar en el commit que
 introduce esta entrada. Nada más cambia.
+
+## D-C3. Aislamiento técnico de la construcción de cada dataset (17-12-2026, antes de calcular cualquier resultado)
+
+La tercera ejecución se abortó por un fallo nativo (*segmentation fault*) de pyarrow al leer un fichero Parquet
+concreto (`openml-43471`). Ahora cada construcción se ejecuta en un proceso aislado; un fallo nativo o un
+tiempo de más de 30 min se registra como error de construcción, que ya era motivo de rechazo en la regla. **La
+regla de selección no cambia.** Se vuelve a ejecutar desde el principio con las mismas semillas (las descargas
+están en caché y se verifican igual). Registros de la ejecución abortada:
+`results/confirm/D-C3_third_attempt_*.log`.
