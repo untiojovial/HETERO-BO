@@ -58,22 +58,38 @@ def content_duplicate(b, chb_entries, task):
     return None
 
 
-def _build_worker(args):
-    r, cache, task = args
+def _build_worker(conn, r, cache, task):
     corpus = import_corpus()
     corpus.TASK = task
-    return corpus.build_one(r, cache)
+    try:
+        conn.send(corpus.build_one(r, cache))
+    except Exception as e:  # build_one already maps ordinary errors; this is a last resort
+        conn.send({**r, "status": "error", "reason": f"{type(e).__name__}: {e}"})
+    conn.close()
 
 
 def safe_build(r, cache, task, timeout=1800):
     """Deviation D-C3: build in an isolated process so that a native crash (e.g. a pyarrow segfault on one
-    file) is recorded as a build error -- already a rejection reason -- instead of aborting the selection."""
+    file) or a hang is recorded as a build error -- already a rejection reason -- instead of aborting the run."""
     import multiprocessing as mp
-    with mp.get_context("spawn").Pool(1) as pool:
+    ctx = mp.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_build_worker, args=(child, r, cache, task))
+    proc.start()
+    child.close()
+    out = None
+    if parent.poll(timeout):
         try:
-            return pool.apply_async(_build_worker, ((r, cache, task),)).get(timeout)
-        except Exception as e:
-            return {**r, "status": "error", "reason": f"isolated build failed: {type(e).__name__}"}
+            out = parent.recv()
+        except EOFError:
+            out = None
+    proc.join(5)
+    if proc.is_alive():
+        proc.kill()
+        proc.join()
+    if out is None:
+        out = {**r, "status": "error", "reason": f"isolated build failed (exit code {proc.exitcode})"}
+    return out
 
 
 def chb_names(root):

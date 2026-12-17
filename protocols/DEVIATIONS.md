@@ -49,4 +49,4 @@ concreto (`openml-43471`). Ahora cada construcción se ejecuta en un proceso ais
 tiempo de más de 30 min se registra como error de construcción, que ya era motivo de rechazo en la regla. **La
 regla de selección no cambia.** Se vuelve a ejecutar desde el principio con las mismas semillas (las descargas
 están en caché y se verifican igual). Registros de la ejecución abortada:
-`results/confirm/D-C3_third_attempt_*.log`.
+`results/confirm/D-C3_third_attempt_*.log`. Un primer aislamiento con `Pool` se quedaba bloqueado cuando el proceso hijo moría (el resultado nunca llegaba); se sustituyó por un `Process` con tubería y código de salida antes de completar ninguna selección (`D-C3_fourth_attempt_classification.log`).
