@@ -13,12 +13,12 @@ repositorio tal como salieron. No se ha enviado nada, ni publicado preprint, ni 
 | Congelación | `87820aa` | protocolo + hipótesis + plan + hashes |
 | D-C1 | `67618db` | excluir copias derivadas / renombradas del corpus de Coupled-Harm-BO (por nombre) |
 | D-C2 | `1442c55` | excluir copias por contenido (mismas variables y proporciones/cuantiles del objetivo) |
-| D-C3 | `8ff45a2`, siguiente | construir cada dataset en un proceso aislado: un fallo nativo cuenta como error de construcción |
+| D-C3 | `8ff45a2`, `5f814f2` | construir cada dataset en un proceso aislado: un fallo nativo cuenta como error de construcción |
 | Selección | `results/confirm/manifest_*.json` | 90 + 90 datasets, regla congelada, semilla 20261217 |
 | Tablas | `1959b47` | 180 tablas $U[x,r]$ (P1: SVC/exactitud equilibrada; P3: SVR/$R^2$ recortado), 0 errores |
 | Episodios | `f710b25` | 3.000 episodios × 2 brazos × 2 centros + 400 de extremos por dataset; **análisis aún no ejecutado** |
-| D-C4 | siguiente | la primera ejecución del análisis falló al **serializar** (`numpy.bool_`) antes de imprimir nada |
-| Análisis | `results/confirm/analysis_confirm.json` | una única ejecución válida del script congelado (hashes verificados) |
+| D-C4 | `66ca679` | la primera ejecución del análisis falló al **serializar** (`numpy.bool_`) antes de imprimir nada |
+| Análisis | `1f5267b` (`results/confirm/analysis_confirm.json`) | una única ejecución válida del script congelado (hashes verificados) |
 
 `sha256sum -c` de `FROZEN_CODE_CONFIRM.sha256` pasa antes del análisis. Los datos de Coupled-Harm-BO **no** se
 usan en esta fase (son de desarrollo).
