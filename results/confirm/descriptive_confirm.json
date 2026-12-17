@@ -1,0 +1,209 @@
+{
+ "note": "DESCRIPTIVE / EXPLORATORY outputs pre-specified in the SAP; no tests",
+ "summary": {
+  "classification:transfer:r=0.5": {
+   "datasets": 90,
+   "scalar_safe": 74,
+   "scalar_unsafe": 13,
+   "robust_given_scalar_safe": {
+    "0.05": 70,
+    "0.1": 66,
+    "0.15": 59,
+    "0.2": 33,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 8,
+   "eta_cert_median_safe": 0.15,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.9413121180096284,
+   "EW_keep_median": 1.0276468946983872,
+   "EW_refresh_range": [
+    0.6036584735752099,
+    1.5994845793432924
+   ],
+   "global_certified_safe": 0,
+   "global_cert_median": 1.0,
+   "H4_exploratory_spearman_eta_cert_vs_M": {
+    "rho": 0.31139359019288365,
+    "p": 0.0069213888918025395,
+    "n": 74
+   }
+  },
+  "classification:transfer:r=0.9": {
+   "datasets": 90,
+   "scalar_safe": 83,
+   "scalar_unsafe": 5,
+   "robust_given_scalar_safe": {
+    "0.05": 80,
+    "0.1": 13,
+    "0.15": 0,
+    "0.2": 0,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 70,
+   "eta_cert_median_safe": 0.05,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.052571568348790454,
+   "EW_keep_median": 0.9991687662027334,
+   "EW_refresh_range": [
+    0.0003008853524196189,
+    44.28632183280728
+   ]
+  },
+  "classification:icm:r=0.5": {
+   "datasets": 90,
+   "scalar_safe": 62,
+   "scalar_unsafe": 25,
+   "robust_given_scalar_safe": {
+    "0.05": 57,
+    "0.1": 54,
+    "0.15": 46,
+    "0.2": 29,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 8,
+   "eta_cert_median_safe": 0.15,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.9842870417095835,
+   "EW_keep_median": 0.9827169806161458,
+   "EW_refresh_range": [
+    0.6000084967787969,
+    1.5066096386712218
+   ],
+   "global_certified_safe": 0,
+   "global_cert_median": 0.9986685097684849,
+   "H4_exploratory_spearman_eta_cert_vs_M": {
+    "rho": -0.14907576138780085,
+    "p": 0.2475131628134763,
+    "n": 62
+   }
+  },
+  "classification:icm:r=0.9": {
+   "datasets": 90,
+   "scalar_safe": 62,
+   "scalar_unsafe": 23,
+   "robust_given_scalar_safe": {
+    "0.05": 57,
+    "0.1": 8,
+    "0.15": 0,
+    "0.2": 0,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 54,
+   "eta_cert_median_safe": 0.05,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.19980821505149785,
+   "EW_keep_median": 1.0005492135749425,
+   "EW_refresh_range": [
+    0.001949266310938277,
+    4.558700659086435
+   ]
+  },
+  "regression:transfer:r=0.5": {
+   "datasets": 90,
+   "scalar_safe": 67,
+   "scalar_unsafe": 19,
+   "robust_given_scalar_safe": {
+    "0.05": 60,
+    "0.1": 56,
+    "0.15": 49,
+    "0.2": 27,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 11,
+   "eta_cert_median_safe": 0.15,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.984178269385374,
+   "EW_keep_median": 0.9570820081838555,
+   "EW_refresh_range": [
+    0.5307303037961485,
+    2.9030899221108437
+   ],
+   "global_certified_safe": 0,
+   "global_cert_median": 1.0,
+   "H4_exploratory_spearman_eta_cert_vs_M": {
+    "rho": 0.17146643967599773,
+    "p": 0.1653198639088274,
+    "n": 67
+   }
+  },
+  "regression:transfer:r=0.9": {
+   "datasets": 90,
+   "scalar_safe": 84,
+   "scalar_unsafe": 6,
+   "robust_given_scalar_safe": {
+    "0.05": 74,
+    "0.1": 8,
+    "0.15": 0,
+    "0.2": 0,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 76,
+   "eta_cert_median_safe": 0.05,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.06561637461355821,
+   "EW_keep_median": 0.9983673586324346,
+   "EW_refresh_range": [
+    0.0006830606907921686,
+    36.682908621406725
+   ]
+  },
+  "regression:icm:r=0.5": {
+   "datasets": 90,
+   "scalar_safe": 55,
+   "scalar_unsafe": 32,
+   "robust_given_scalar_safe": {
+    "0.05": 48,
+    "0.1": 48,
+    "0.15": 41,
+    "0.2": 23,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 7,
+   "eta_cert_median_safe": 0.15,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 1.0093182713525786,
+   "EW_keep_median": 1.0012090981594777,
+   "EW_refresh_range": [
+    0.5679270836898127,
+    1.578137212766241
+   ],
+   "global_certified_safe": 0,
+   "global_cert_median": 1.0,
+   "H4_exploratory_spearman_eta_cert_vs_M": {
+    "rho": 0.022089164026619684,
+    "p": 0.8728224767621336,
+    "n": 55
+   }
+  },
+  "regression:icm:r=0.9": {
+   "datasets": 90,
+   "scalar_safe": 56,
+   "scalar_unsafe": 33,
+   "robust_given_scalar_safe": {
+    "0.05": 48,
+    "0.1": 10,
+    "0.15": 0,
+    "0.2": 0,
+    "0.25": 0
+   },
+   "certified_flips": 0,
+   "inconclusive_010": 46,
+   "eta_cert_median_safe": 0.05,
+   "lipschitz_comparator_010": 0,
+   "EW_refresh_median": 0.2200195361650661,
+   "EW_keep_median": 0.9943242679670659,
+   "EW_refresh_range": [
+    0.010459594140564023,
+    36.68349498130992
+   ]
+  }
+ }
+}

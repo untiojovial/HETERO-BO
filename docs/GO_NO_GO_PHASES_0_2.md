@@ -9,7 +9,7 @@
 | 4. Complejidad (ver `docs/COMPLEXITY_PHASE4.md`) | Garantía no trivial basada en estructura | Validez con $n\propto v^d$ (truncamiento) y $\propto e^{c^2}$ en cajas $\eta=c/\sqrt{\kappa d}$; precisión con término de rango; **cota inferior: $v^d$ óptimo para IS** (Teorema L1, Lean); $T_{\rm solve}=O(F\,2^{w+1})$ por eliminación de variables; anchura real $q=11$: trivial; $q\gtrsim24$ sin estructura: inviable exacto | **GO**; cota inferior intrínseca abierta |
 | 5. Implementación (ver `docs/IMPLEMENTATION_PHASE5.md`) | Coincidencia con enumeración exacta | Canal de certificación en biblioteca y CLI; cero discrepancias en todos los puntos del Estudio A; **cobertura**: 0 fallos en 8.400 certificados de cada tipo sobre 21 mundos exactos (incluidos GP); certificados conservadores (exceso mediano 0,074 con $n=3000$) | **GO** |
 | 6. Piloto (ver `docs/PILOT_PHASE6.md`) | Evidencia de utilidad o fenómeno relevante | Certificado local adaptativo (válido, 0 fallos en 25.200; ×2 más ajustado en datos reales). P1 (36 datasets): robustez a ±0,10 certificada en 25/30 (mezcla) y 27/30 (ICM) de los escalarmente seguros; comparadores, 0. Cambios heterogéneos certificados: 0/192. Robustez menor donde la curva escalar es empinada (datasets con cambio en el JMLR). H4 sin apoyo | **GO por utilidad**; H3′ primaria, H2 descriptiva, H4 retirada |
-| 7. Confirmación | Resultados según protocolo | Protocolo completo pero **no congelado**: falta que el investigador elija el conjunto confirmatorio nuevo (`protocols/DATA_SPLITS.json`) | Bloqueado por decisión del investigador |
+| 7. Confirmación (ver `docs/CONFIRMATION_PHASE7.md`) | Resultados según protocolo | Opción A: 90 + 90 datasets OpenML nuevos, disjuntos del corpus de desarrollo; protocolo congelado, 4 desviaciones técnicas previas a ver resultados. H3′ 66/74 (0,89), H5a 54/62 (0,87), H5b 56/67 (0,84), todas $p_{\rm Holm}<10^{-4}$ frente a $p_0=0{,}6$. H2: 0/720 cambios certificados (IC 95 % $[0;0{,}0051]$). Global y lipschitziano: 0 | **GO**: hipótesis confirmatorias apoyadas; el resultado es de robustez, no de cambios |
 | 8. Publicación | Contribución original y afirmaciones auditadas | No iniciada | Pendiente |
 
 **Actualización tras la revisión adversarial (POPPER):** un fallo real corregido (conjunto compartido no de
@@ -27,5 +27,12 @@ parada); certificado sin unión sobre máscaras; dureza restringida al cálculo 
 3. **Teoría pendiente prioritaria:** cota inferior estadística en $d$; algoritmo por anchura de árbol.
 4. **Revista** (aspiracional, sin verificar requisitos actuales): si se obtiene la cota inferior, COLT/JMLR
    o Mathematics of Operations Research; si no, JMLR/AISTATS como artículo metodológico.
+
+**Actualización tras la fase 7.** El artículo pasa a tener una parte empírica confirmatoria: en datos nuevos,
+la decisión escalarmente segura es robusta a heterogeneidad local en el 84–89 % de los casos y no aparece
+ningún cambio certificado. El mensaje honesto es "la no identificabilidad es real en teoría, pero en esta
+práctica la heterogeneidad local no invierte decisiones seguras, y solo los certificados locales lo pueden
+demostrar"; no es una demostración de que la heterogeneidad importe. La fase 8 (redacción y auditoría de
+afirmaciones) requiere la autorización expresa del investigador para cualquier envío.
 
 No se ha enviado nada, ni publicado preprint, ni generado DOI.

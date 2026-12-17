@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heterobo"
-version = "0.6.0"
+version = "0.7.0"
 description = "Identifiability, complexity and certification of heterogeneous harm between adaptive optimizers"
 readme = "README.md"
 requires-python = ">=3.12"

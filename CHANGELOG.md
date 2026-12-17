@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-17 (fase 7: confirmación)
+
+* Protocolo congelado; desviaciones D-C1…D-C4 (todas antes de ver resultados): exclusión de copias del corpus
+  de desarrollo por nombre y por contenido, construcción aislada de cada dataset, serialización del análisis.
+* Selección de 90 + 90 datasets OpenML nuevos; tablas, episodios y análisis confirmatorio en `results/confirm/`.
+* H3′, H5a y H5b apoyadas (Holm); H2: 0/720 cambios certificados. `descriptive_confirm.py` (descriptivos
+  preespecificados); `docs/CONFIRMATION_PHASE7.md`.
+
 ## 0.6.0 — 2026-12-17 (fase 6: piloto)
 
 * Certificado local adaptativo en dos etapas (cuarto momento local; validez $1-\gamma$) y pesos para cualquier centro $\lambda$.
