@@ -42,6 +42,22 @@ def base_name(name):
     return s
 
 
+def content_duplicate(b, chb_entries, task):
+    """Deviation D-C2: same raw feature count as an original-corpus dataset and the same class proportions
+    (classification, as rounded in the original fingerprint) or target quantiles within 2 % (regression),
+    whatever the number of rows: catches subsamples and renamed re-uploads."""
+    for e in chb_entries:
+        if e.get("features") is None or b.get("features") is None or int(e["features"]) != int(b["features"]):
+            continue
+        fe, fb = e["fingerprint"][1], b["fingerprint"][1]
+        if task == "classification":
+            if tuple(fe) == tuple(fb):
+                return e["key"]
+        elif len(fe) == len(fb) and all(abs(x - y) <= 0.02 * max(abs(x), abs(y), 1e-9) for x, y in zip(fe, fb)):
+            return e["key"]
+    return None
+
+
 def chb_names(root):
     names = set()
     for f in ("corpus_manifest.json", "corpus_manifest_regression.json"):
@@ -133,6 +149,7 @@ def main():
             reason = "artificial/anonymised"
         else:
             dup = next((e["key"] for e in chb_entries if corpus.same_dataset(e, b)), None) or \
+                content_duplicate(b, chb_entries, args.task) or \
                 next((e["key"] for e in accepted if corpus.same_dataset(e, b)), None) or \
                 next((e["key"] for e in accepted if corpus.family(base_name(e["name"])) == corpus.family(base_name(b["name"]))), None)
             if dup:
