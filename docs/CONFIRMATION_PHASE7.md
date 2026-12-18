@@ -1,4 +1,14 @@
-# Fase 7 — Confirmación (opción A: conjunto OpenML nuevo y disjunto)
+# Fase 7 — Confirmación (opción A: conjunto OpenML nuevo, con exclusión del corpus de desarrollo)
+
+> **Actualización del 18-12-2026 (fase 8, tras la revisión adversarial interna).** Tres correcciones a este
+> informe: (1) la exclusión del corpus de desarrollo fue **incompleta**: 13 de los 180 datasets probablemente
+> comparten registros con él (desviación post hoc D-C5); sin ellos las tres hipótesis siguen apoyadas (H3′ 58/66,
+> H5a 49/55, H5b 54/65). (2) **H2 no tenía potencia**: la cota inferior $L(\eta)$ vale 0 en los 543 casos
+> escalarmente seguros, de modo que "0/720" no es informativo (no se podía certificar un cambio salvo que la
+> heterogeneidad subiera el daño ≈0,13 en $r=0{,}5$, y nunca en $r=0{,}9$). (3) "Robusto" coincide en un 97–100 % con
+> $\mathrm{UCB}(h(\tfrac12))\le0{,}07$; las caídas en $\eta\ge0{,}15$ con $r=0{,}9$ y en $\eta=0{,}25$ son el **suelo**
+> del certificado (independiente de los datos), y los comparadores global y lipschitziano no pueden certificar nada
+> por construcción. Las conclusiones de la §5 deben leerse con estas correcciones; ver `paper/main.tex` §9.
 
 *17-12-2026. Protocolo, hipótesis y plan de análisis **congelados** antes de acceder a los datos
 (`protocols/CONFIRMATORY_PROTOCOL.md`, `HYPOTHESES.md`, `STATISTICAL_ANALYSIS_PLAN.md`,

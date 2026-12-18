@@ -1,0 +1,145 @@
+{
+ "note": "POST-HOC audit and sensitivity analysis; not part of the preregistered analysis",
+ "n_suspects": {
+  "classification": 10,
+  "regression": 3
+ },
+ "suspects": [
+  {
+   "task": "classification",
+   "key": "openml-40474",
+   "name": "thyroid-allbp",
+   "reasons": [
+    "manual: thyroid-allbp: Garavan thyroid records (sick, openml-38); named as a copy in D-C2 yet accepted"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-48185",
+   "name": "TabClustPFN-openml-16-v1-6c4e5550",
+   "reasons": [
+    "manual: TabClustPFN-openml-16: re-upload of mfeat-karhunen (duplicate of mfeat-factors in the corpus)"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-46863",
+   "name": "Fetal_cardiotocography_dataset",
+   "reasons": [
+    "automatic fingerprint match (feature count ignored): openml-1466 cardiotocography (classification)",
+    "manual: Fetal_cardiotocography = cardiotocography (openml-1466): 2126 rows, identical 10-class proportions"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-1005",
+   "name": "glass",
+   "reasons": [
+    "manual: glass: superset of glass2 (pmlb) in the corpus"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-44160",
+   "name": "rl",
+   "reasons": [
+    "automatic fingerprint match (feature count ignored): openml-45039 compas-two-years (classification)"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-43891",
+   "name": "communities-and-crime-binary",
+   "reasons": [
+    "manual: communities-and-crime-binary: same records as us_crime, binarized target"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-46298",
+   "name": "electrical_grid_stability_simulated_classification",
+   "reasons": [
+    "manual: electrical_grid_stability (classification) = grid_stability (openml-44973) with a class target"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-53",
+   "name": "heart-statlog",
+   "reasons": [
+    "manual: heart-statlog: 270-record Statlog subset of the Cleveland heart data"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-46868",
+   "name": "Phishing_Legitimate_full",
+   "reasons": [
+    "automatic fingerprint match (feature count ignored): openml-44122 pol (classification); openml-45026 heloc (classification)"
+   ]
+  },
+  {
+   "task": "classification",
+   "key": "openml-48190",
+   "name": "TabClustPFN-uci-breast-v1-8a61fc5f",
+   "reasons": [
+    "manual: TabClustPFN-uci-breast: breast_cancer (pmlb) minus rows with missing values"
+   ]
+  },
+  {
+   "task": "regression",
+   "key": "openml-46286",
+   "name": "communities_and_crime",
+   "reasons": [
+    "automatic fingerprint match (feature count ignored): openml-42730 us_crime (regression)",
+    "manual: communities_and_crime = us_crime (openml-42730): 1994 rows, identical target quantiles"
+   ]
+  },
+  {
+   "task": "regression",
+   "key": "openml-204",
+   "name": "cholesterol",
+   "reasons": [
+    "manual: cholesterol: same 303 Cleveland heart records as heart_disease_cleveland, other target"
+   ]
+  },
+  {
+   "task": "regression",
+   "key": "openml-41969",
+   "name": "crimecommunitynums2",
+   "reasons": [
+    "manual: crimecommunitynums2: same 1994 Communities-and-Crime records as us_crime, other target"
+   ]
+  }
+ ],
+ "names_in_both_panels": [
+  "Fetal_cardiotocography_dataset",
+  "bank8FM",
+  "melbourne_airbnb",
+  "servo",
+  "triazines"
+ ],
+ "sensitivity_without_suspects": {
+  "H3'": {
+   "n_scalar_safe": 66,
+   "robust": 58,
+   "proportion": 0.8787878787878788,
+   "p": 6.361816109017567e-07,
+   "p_holm": 1.90854483270527e-06
+  },
+  "H5a": {
+   "n_scalar_safe": 55,
+   "robust": 49,
+   "proportion": 0.8909090909090909,
+   "p": 1.935208618849369e-06,
+   "p_holm": 3.870417237698738e-06
+  },
+  "H5b": {
+   "n_scalar_safe": 65,
+   "robust": 54,
+   "proportion": 0.8307692307692308,
+   "p": 5.5220010314936544e-05,
+   "p_holm": 5.5220010314936544e-05
+  }
+ }
+}

@@ -121,6 +121,16 @@ def tab_descriptive(Dd):
         g = v.get("global_certified_safe")
         lines.append(f"{name} & {v['scalar_safe']} / {v['scalar_unsafe']} & {rb['0.05']} & {rb['0.1']} & {rb['0.15']} & "
                      f"{rb['0.2']} & {v['inconclusive_010']} & {'--' if g is None else g}\\\\")
+    # data-independent floor: the certificate's value when no harm is observed (D = 0 in every episode)
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from heterobo.certificates import Records, box_certificate, kappa
+    lines.append(r"\midrule")
+    for c in (0.5, 0.9):
+        rec = Records.from_coincidences(np.zeros(3000), np.ones((3000, 11), bool), np.ones((3000, 11), bool), 10, c)
+        fl = box_certificate(rec, 0.05, [float(e) for e in ETAS], kappa(0.1, c), 0.1, pis=[0.1])
+        lines.append(f"Floor of $U(\\eta)$, centre {c} & & " + " & ".join(f"{fl[e]['U']:.3f}" for e in ETAS[:4])
+                     + f" & \\multicolumn{{2}}{{l}}{{($\\eta=0.25$: {fl['0.25']['U']:.3f})}}\\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (GEN / "tab_descriptive.tex").write_text("\n".join(lines) + "\n")
 

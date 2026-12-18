@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — 2026-12-18 (fase 8: publicación, NO enviado)
+
+* `paper/`: manuscrito en formato JMLR (`main.tex`), suplemento, bibliografía, figuras y tablas generadas desde
+  `results/` (`scripts/make_paper_assets.py`, `paper/build.sh`).
+* Auditoría de prioridad con texto completo de 8 artículos; requisitos editoriales verificados (JMLR, TMLR).
+* Revisión adversarial interna (revisión mayor) y respuesta: alcance del Teorema 2, prueba del Teorema 9 corregida
+  (traza restringida), enunciado del Teorema 10 corregido, afirmaciones Lean acotadas, atribuciones (Guo Cor. 2,
+  Metelli, Liu, Kallus, Kuzborskij).
+* `experiments/confirm/overlap_audit.py` y desviación post hoc D-C5 (13/180 datasets solapados; sensibilidad).
+* Matriz afirmación–evidencia, limitaciones, novedad, reproducibilidad, lista de envío, borrador de carta (no
+  enviada) e informe de defensa en español.
+
 ## 0.7.0 — 2026-12-17 (fase 7: confirmación)
 
 * Protocolo congelado; desviaciones D-C1…D-C4 (todas antes de ver resultados): exclusión de copias del corpus

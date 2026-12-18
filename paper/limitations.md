@@ -33,6 +33,11 @@ manuscrito. Las etiquetas siguen `docs/MATH_PHASE1_2.md`.*
    detenido/no detenido del Teorema 12; información común aleatoria (Lean la fija); máscaras espaciales y
    adaptativas en el Teorema 9; las reducciones de dureza; la construcción de Makarov. (Supl. S7.)
 10. La igualdad de la **ley conjunta** escalar del Teorema 2 es [ENUM] (polinomio de grado 2 en 5 puntos), no Lean.
+10b. Los Teoremas 10 y 11 están en Lean para un proceso abstracto de núcleos por paso, no enlazado con el modelo de dos
+    campos; `truncation_sandwich` es solo el paso algebraico; el conjunto "todas menos la última" que usan los
+    experimentos no está en Lean.
+10c. **El Teorema 2 solo vale para información de costes:** con $U$ registrado los mundos ya difieren, y con trazas el
+    Teorema 9 identifica todos los $a_m$. No se exhibe un par de optimizadores bayesianos con ley conjunta idéntica.
 
 ## Empírico
 
@@ -42,16 +47,23 @@ manuscrito. Las etiquetas siguen `docs/MATH_PHASE1_2.md`.*
     15, prefijo 3, tres políticas (GP-EI local, mezcla de transferencia, ICM 0,5), regla de fuente "nearest", cajas
     hasta $\eta=0{,}25$ y centros 0,5 y 0,9. Nada sobre otros optimizadores, presupuestos (p. ej. $q=26$), ni
     heterogeneidad grande.
-13. **El fenómeno no aparece:** 0/720 cambios certificados. El estudio apoya la **robustez** de decisiones
-    escalarmente seguras; no muestra que la heterogeneidad importe en la práctica. El Teorema 2 es una posibilidad
-    teórica cuya frecuencia empírica, en esta población, es < 0,51 % (IC 95 %) **para cambios certificables** con
-    3.000 episodios (no excluye cambios pequeños no certificables).
+13. **H2 no tenía potencia.** La cota inferior $L(\eta)$ vale 0 en los 543 casos escalarmente seguros: no se
+    podía certificar un cambio salvo que la heterogeneidad subiera el daño ≈0,13 sobre la cota escalar en $r=0{,}5$,
+    y nunca en $r=0{,}9$ con $\eta\ge0{,}10$. "0/720" **no** es evidencia de que los cambios sean raros. (Revisión
+    interna, M3.)
+13b. **"Robusto" ≈ margen escalar:** la robustez a ±0,10 coincide en un 97–100 % con $\mathrm{UCB}(h(\frac12))\le0{,}07$;
+    el certificado añade una garantía cuantitativa (≈0,03 sobre la cota escalar), no poder discriminante nuevo.
+13c. **Suelos del certificado:** con daño nulo el certificado vale 0,151 en $\eta=0{,}25$ ($r=0{,}5$) y 0,0998 en
+    $\eta=0{,}10$ ($r=0{,}9$); los ceros en esas columnas son estructurales. Los comparadores global y lipschitziano no
+    pueden certificar nada por construcción.
+13d. **La teoría del solapamiento no se usa en los datos:** el análisis emplea $d=q=11$.
 14. **E1 es en parte geométrico:** la falta de robustez donde la curva escalar cruza $\alpha$ entre los extremos
     refleja sobre todo el margen escalar, no heterogeneidad oculta.
-15. **Contaminación residual posible:** la exclusión de copias del corpus de desarrollo es por nombre, familia y
-    contenido (variables y proporciones/cuantiles dentro del 2 %). Una copia transformada (p. ej. variables
-    renombradas y remuestreadas) podría pasar. Las desviaciones D-C1 y D-C2 se introdujeron tras ver que las
-    primeras ejecuciones de **selección** aceptaban copias, pero antes de construir tablas o ver resultados.
+15. **Contaminación confirmada (post hoc):** 13 de los 180 datasets probablemente comparten registros con el corpus
+    de desarrollo (D-C5; la regla de contenido exigía igual número de variables y `thyroid-allbp`, nombrado en D-C2,
+    se aceptó). Sin ellos, las tres hipótesis siguen apoyadas, pero solo en un análisis post hoc. Cinco nombres están
+    en ambos paneles: no son 180 unidades independientes. El prerregistro se apoya solo en marcas de tiempo de git
+    controladas por el autor; un registro externo con fecha lo reforzaría (requiere autorización).
 16. **Descriptivos tardíos:** `descriptive_confirm.py` se escribió después del análisis confirmatorio (los
     elementos estaban preespecificados en el plan; su código no estaba congelado).
 17. **N aleatorio:** el denominador de H3′/H5 (datasets escalarmente seguros) es aleatorio; la prueba binomial es
@@ -61,8 +73,9 @@ manuscrito. Las etiquetas siguen `docs/MATH_PHASE1_2.md`.*
 
 ## Bibliografía
 
-19. Se leyó el texto completo de ocho artículos de riesgo alto (Marichal et al. 2011; Rowland et al. 2020; Liu et
-    al. 2020; Metelli et al. 2018; Kuzborskij et al. 2021; Kallus 2022; Jiang y Li 2016; Guo et al. 2017). **No** se
+19. Se leyó el texto completo de seis artículos de riesgo alto (Marichal et al. 2011; Rowland et al. 2020; Liu et
+    al. 2020; Metelli et al. 2018; Kuzborskij et al. 2021; Kallus 2022); de Jiang y Li (2016) y Guo et al. (2017) solo
+    se consultaron los pasajes pertinentes (Teorema 2; Teoremas 1–2 y Corolario 2). **No** se
     han leído los textos completos de Hesterberg (1995), Owen y Zhou (2000), Maurer (2003), Makarov (1981), Frank
     et al. (1987), Fan y Park (2010), Boros y Hammer (2002) ni Rosenberg (1972). Las entradas marcadas "classical"
     en `references.bib` no se han verificado en línea en esta sesión.

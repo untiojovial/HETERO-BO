@@ -57,3 +57,27 @@ La primera ejecución de `analyse_confirm.py` terminó con `TypeError: Object of
 serializable` al **escribir** el JSON: `supported` era un `numpy.bool_`. El fallo se produjo antes de
 imprimir o guardar ningún resultado. Corrección: convertir a `bool`/`float` de Python `supported`, `p_holm` y
 `p`. Ningún cálculo, umbral, prueba ni dato cambia. Se vuelve a congelar el código y se ejecuta de nuevo.
+
+## D-C5. Auditoría de solapamiento posterior a los resultados (18-12-2026, **después** del análisis confirmatorio)
+
+**No es un cambio del análisis primario**, que se mantiene tal como se calculó (`results/confirm/analysis_confirm.json`).
+Una revisión adversarial interna (asistida por IA, `paper/reviewer_2_report.md`, M2) encontró que la exclusión
+del corpus de desarrollo fue incompleta. `experiments/confirm/overlap_audit.py` (escrito después de los
+resultados) identifica 13 datasets aceptados que probablemente comparten registros con el corpus de Coupled-Harm-BO:
+
+* 11 por relaciones documentadas (mismos registros con otra columna u otro objetivo, subconjunto o re-subida):
+  `Fetal_cardiotocography` (= `cardiotocography`, una columna más), `communities_and_crime`, `crimecommunitynums2`,
+  `communities-and-crime-binary` (registros de `us_crime`), `electrical_grid_stability…classification`
+  (= `grid_stability`), `cholesterol` y `heart-statlog` (registros de Cleveland), `thyroid-allbp` (**nombrado como
+  copia en D-C2 y aun así aceptado**), `TabClustPFN-openml-16` (re-subida de `mfeat-karhunen`), `TabClustPFN-uci-breast`
+  (`breast_cancer` sin faltantes), `glass` (contiene a `glass2`);
+* 2 por una coincidencia automática débil de huella (filas ±2 % y proporciones ±0,02 sin exigir igual número de
+  variables): `rl` y `Phishing_Legitimate_full` (probables falsos positivos; se incluyen para ser conservadores).
+
+Causas: la regla de contenido de D-C2 exigía igual número de variables; la regla de nombres no eliminaba el prefijo
+`TabClustPFN-openml-`. Además, cinco nombres aparecen en ambos paneles, y `S1`/`S3` parecen bancos sintéticos de
+agrupamiento que el filtro de datos artificiales no detectó.
+
+**Análisis de sensibilidad (post hoc):** sin los 13, H3′ 58/66 = 0,88, H5a 49/55 = 0,89, H5b 54/65 = 0,83; todas
+con $p_{\rm Holm}<10^{-4}$. Las conclusiones no cambian, pero el conjunto confirmatorio **no** es enteramente nuevo
+ni consta de 180 unidades independientes, y así se declara en el artículo.

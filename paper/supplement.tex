@@ -78,7 +78,8 @@ Catalogue of 10 configurations in one dimension, synthetic utility tables with $
 one configuration, $T=5$, $q=3$ (checked), cost the mean simple regret as in the original study, archived policies
 (\texttt{AdaptiveTransfer} with and without a source, floor $0.1$, $k=1$) imported unmodified from the hash-verified
 snapshot. The $2^3$ coefficients are enumerated exactly and $\Rhom$ is certified by rational de Casteljau
-subdivision (tolerance $10^{-12}$). Of 120 instances, 6 have $\Rhet>\Rhom$; the largest gap is $0.0154$
+subdivision (tolerance $10^{-12}$). Of 120 instances, 88 have constant coefficients (74 identically $0$, 3
+identically $1$); 6 of the remaining 32 have $\Rhet>\Rhom$; the largest gap is $0.0154$
 ($34/243$ versus $\approx0.1245$); none flips at $\alpha=0.10$. [\texttt{gp\_realizability.py}]
 
 \subsection{Chronological versus spatial}\label{s:chrono}
@@ -135,14 +136,16 @@ $\frac18\le\sup\{\Rhet\}\le\frac12(\frac16+\frac5{36})=\frac{11}{72}<\frac16$. C
 
 \subsection{Change of measure}\label{s:com}
 \begin{proof}[Proof of Theorem~\ref{thm:com}]
-Fix $u$ and the mask $m$. Let $\G_0=\sigma(\Tr_A)$ and $\G_t=\G_0\vee\sigma(Y_{J_1},\dots,Y_{J_t})$. $C_A$ is
-$\G_0$-measurable, $C_B$ is a function of $u$ and the revealed values, so $D$ is $\G_q$-measurable. $J_t$ and
+Fix $u$ and the mask $m$. Let $\G_0=\sigma(\Tr_A|_{S_A})$, the trace restricted to the stopping set (values on
+$S_A$; identities only of the other configurations read by $A$), and $\G_t=\G_0\vee\sigma(Y_{J_1},\dots,Y_{J_t})$. By the
+stopping-set property $C_A$ and $S_A$ are $\G_0$-measurable (with the full trace instead, a keep at $A$'s last read
+outside $S_A$ would have conditional law $\delta$, and the cancellation would fail), $C_B$ is a function of $u$ and the revealed values, so $D$ is $\G_q$-measurable. $J_t$ and
 $s_t=\ind\{J_t\in S_A\}$ are $\G_{t-1}$-measurable. Conditional law of $Y_{J_t}$ given $\G_{t-1}$:
 \begin{itemize}[nosep]
 \item under $P_m$ with $s_t=1$: $\delta_{X_{J_t}}$ if $m_t=1$ (and $X_{J_t}$ is $\G_0$-measurable), $P_{J_t}$ if $m_t=0$
 ($Z_{J_t}$ is independent of $\G_{t-1}$);
 \item under $P_m$ with $s_t=0$: $P_{J_t}$ in both cases. If $m_t=1$ the value is $X_{J_t}$; since $S_A$ is a stopping
-set, the event $\{\Tr_A=\tau\}$ is a cylinder on the coordinates of $S_A$ and does not involve $X_{J_t}$, and
+set, the event $\{\Tr_A|_{S_A}=\tau\}$ is a cylinder on the coordinates of $S_A$ and does not involve $X_{J_t}$, and
 $\{J_t\notin S_A\}$ does not depend on $X_{J_t}$; $B$ does not revisit, so $X_{J_t}$ is independent of $\G_{t-1}$;
 \item under $Q_\lambda$: the mixture at shared slots and $P_{J_t}$ elsewhere.
 \end{itemize}
@@ -163,7 +166,9 @@ the $X$ values (\texttt{run\_invA}) and that a keep at a configuration read by $
 (\texttt{emit\_is\_reference}), identifies the kernels (\texttt{kernel\_eq\_off\_shared}, \texttt{kernel\_shared}) and
 concludes \texttt{overlap\_change\_of\_measure}: for every chronological mask, $\lambda\in(0,1)$ and every function
 $D$ of the records, the target expectation equals $\E_Q[DW_m]$. Hypotheses: finite catalogue and values,
-deterministic policies given the common information, no rereads, shared set equal to all reads of $A$.
+deterministic policies given the common information, no rereads, shared set equal to all reads of $A$. The ``all but
+last'' set used in the experiments (\texttt{overlap\_pilot.py}) is covered by the proof above and by 1{,}280 exact
+checks, not by Lean.
 
 \subsection{Counterexample: value-dependent shared sets}\label{s:stopping}
 Binary uniform fields, $C_A=X_0X_1$, $C_B=Y_0\oplus Y_1$, both read coordinates $0,1$, harm $\{C_B>C_A\}$. Define
@@ -309,10 +314,16 @@ Branch-and-bound dominance & BranchBound & \texttt{objective\_le\_partialBound},
 \end{tabular}
 \end{center}
 
-\noindent\textbf{Not formalized:} concentration inequalities and certificate validity; the modelling step identifying
-the product law with full refreshing (Proposition~\ref{prop:crossing}); the stopped/unstopped chaining of
-Theorem~\ref{thm:trunc}; random common information (the Lean statement fixes it); spatial and adaptive masks in
-Theorem~\ref{thm:com}; the hardness reductions; the Makarov sharpness construction.
+\noindent\textbf{Scope of the formal statements.} \texttt{same\_scalar\_curve} is the equality of the harm curves, not
+of the joint cost laws. \texttt{second\_moment\_le}, \texttt{minimax\_lower}, \texttt{weighted\_step} and
+\texttt{mix\_moment\_ge} concern an abstract per-step kernel process with a local-moment hypothesis and the reduced
+form of $V_0$; their link to the two-field model of \texttt{OverlapTheorem.lean} is not formalized.
+\texttt{truncation\_sandwich} is the algebraic step $a=L+e$, $0\le e\le x\Rightarrow L\le a\le L+x$.
+\textbf{Not formalized:} concentration inequalities and certificate validity; the modelling step identifying
+the product law with full refreshing (Proposition~\ref{prop:crossing}); the probabilistic content of
+Theorem~\ref{thm:trunc}; random common information (the Lean statement fixes it); spatial, adaptive and heterogeneous
+masks and the ``all but last'' shared set in Theorem~\ref{thm:com}; the hardness reductions; the Makarov sharpness
+construction.
 
 % ---------------------------------------------------------------------------------------------------------
 \section{Exact validation and coverage}\label{s:coverage}
@@ -321,9 +332,10 @@ marginals, $\lambda\in\{\frac14,\frac12,\frac34\}$); martingale second-moment id
 (22{,}800); spatial and adaptive masks (\texttt{tests/test\_reuse.py}); branch-and-bound (400) and variable
 elimination (450) against brute force; diagonal against brute-force per-coordinate refresh.
 \emph{Coverage} (\texttt{coverage\_study.py}, \texttt{coverage\_adaptive.py}): 21 worlds with exactly known risk
-(18 adaptive trees with null, mixed and full overlap; 3 GP worlds), 200 repetitions, two box widths and
-$n\in\{300,3000\}$: 0/8{,}400 failures for the global certificate (target $\le5\%$), 0/8{,}400 for the local upper
-bound, 0/8{,}400 for the two-sided interval (target $\le10\%$), and 0/25{,}200 for the variance-adaptive local bound.
+(18 adaptive trees with null, mixed and full overlap; 3 GP worlds; $q\in\{2,3\}$), 200 repetitions, two box widths and
+$n\in\{300,3000\}$: 0/8{,}400 failures for the global certificate (target $\le5\%$), 0/16{,}800 for the local upper
+bound, 0/16{,}800 for the two-sided interval (target $\le10\%$), and 0/25{,}200 for the variance-adaptive local bound.
+These worlds are far from the $q=11$ regime of the data.
 The certificates are conservative (median excess $0.074$ with $n=3000$ for the global one).
 
 % ---------------------------------------------------------------------------------------------------------
@@ -362,12 +374,19 @@ accepted if it builds without error and passes the target rules; 90 per task. Ta
 \texttt{tables.one} of the companion study. Episodes: 3{,}000 per dataset, arm and centre, seeds
 \texttt{seed\_of("hetero-confirm-l<$\lambda$>", panel, dataset, episode)}; 400 endpoint episodes at $\rho=0$ and $\rho=1$.
 
-\paragraph{Deviations (all before any outcome was seen).} \textbf{D-C1}: the first selection run accepted derived
+\paragraph{Deviations D-C1 to D-C4 (all before any outcome was seen).} \textbf{D-C1}: the first selection run accepted derived
 copies of development datasets; derived names were excluded. \textbf{D-C2}: renamed re-uploads remained; a content
 rule was added and the \texttt{openml.org} host allowed. \textbf{D-C3}: a native crash of the Parquet reader aborted
 the selection; each build now runs in an isolated process and a crash counts as a build error (already a rejection
 reason). \textbf{D-C4}: the first analysis run failed while serializing its output (a \texttt{numpy.bool\_}), before
 printing anything; the conversion was fixed. Each deviation was committed with re-frozen hashes before the next run.
+\textbf{D-C5 (post hoc, after the outcomes)}: an internal adversarial review found 13 accepted datasets that plausibly
+share records with the development corpus (\texttt{experiments/confirm/overlap\_audit.py},
+\texttt{results/confirm/overlap\_audit.json}); the frozen content rule missed them because it required equal feature
+counts, and the name rule did not strip the prefix \texttt{TabClustPFN-openml-}. The primary analysis is unchanged;
+a sensitivity analysis without them is reported in the main text. Five dataset names occur in both panels, and two
+regression datasets (\texttt{S1}, \texttt{S3}) appear to be synthetic clustering benchmarks that the artificial-data
+filter missed.
 
 \subsection{Exploratory E1}
 \begin{table}[h]

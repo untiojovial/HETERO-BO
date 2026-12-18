@@ -17,6 +17,7 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
 | **Fase 2 (identificación):** Makarov agudo en la clase realizable; intercambio y asimetría (multi-máscara, aguda); LP con curva escalar no agudo; cotas marginales vacías en P1 | Demostrado + Lean (núcleos) + enumeración — `docs/IDENTIFICATION_PHASE2.md` |
 | Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + **Lean de extremo a extremo** (decisiones diferidas + modelo de campos) + 6.000 comprobaciones exactas |
+| **Fase 8 (publicación, no enviado):** manuscrito JMLR + suplemento (`paper/`), auditorías, informe de defensa; la revisión adversarial interna (revisión mayor) obligó a acotar afirmaciones: Thm 2 solo para información de costes, 13/180 datasets solapados (D-C5), H2 sin potencia | `paper/`, `paper/reviewer_2_response.md` |
 | **Fase 7 (confirmación, opción A):** 90 + 90 datasets OpenML nuevos; H3′ 66/74, H5a 54/62, H5b 56/67 robustos a ±0,10 (todas apoyadas, Holm); 0/720 cambios heterogéneos certificados | `docs/CONFIRMATION_PHASE7.md`, `results/confirm/` |
 | **Fase 6 (piloto):** certificado local adaptativo; robustez a ±0,10 certificada en el 83–90 % de los datasets escalarmente seguros de P1; 0 cambios heterogéneos certificados; hipótesis confirmatorias fijadas (congeladas antes de la fase 7) | `docs/PILOT_PHASE6.md`, `protocols/HYPOTHESES.md` |
 | **Fase 5 (implementación):** canal `certificates.py` + CLI `heterobo-certify`; cobertura 0 fallos en 8.400 certificados por tipo sobre 21 mundos exactos | `docs/IMPLEMENTATION_PHASE5.md` |
@@ -30,7 +31,7 @@ escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 | Cálculo exacto NP-difícil con solapamiento $d=2$ | Demostrado (reducciones MAX-CUT verificadas); la aproximación a precisión constante queda abierta |
 | Revisión adversarial interna (POPPER, IA; no sustituye a revisión humana) | `audits/POPPER_report.md`; un fallo real (conjunto compartido no de parada) corregido |
 | Piloto exploratorio en HPO real (12 datasets de P1) | Certificado global 0/12; local ±0,10 alrededor de ρ=½: 10/12 (mezcla), 8/12 (ICM) — `docs/PILOT_OVERLAP.md` |
-| Decisión | **GO hasta la fase 7**; fase 8 (publicación) no iniciada; nada enviado ni publicado — ver `docs/GO_NO_GO_PHASES_0_2.md` |
+| Decisión | **GO condicionado** tras la fase 8 (artículo de alcance acotado); **nada enviado, sin preprint ni DOI** — ver `docs/GO_NO_GO_PHASES_0_2.md` |
 
 Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Errores de la propuesta:
 [`docs/PROPOSAL_ERRATA.md`](docs/PROPOSAL_ERRATA.md). Auditoría del trabajo original:

@@ -44,7 +44,7 @@ del cubo. Este artículo pregunta qué pasa fuera de la diagonal.
 # 2. Lema 1: representación multiafín y vértices [DEM][LEAN][CONOCIDO]
 
 **Enunciado.** $H(\boldsymbol\rho)=\sum_m a_m\prod_t\rho_t^{m_t}(1-\rho_t)^{1-m_t}$. Por tanto
-$R_{\rm het}=\sup H=\max_m a_m$, y en cualquier caja los extremos están en los vértices de la caja. La diagonal es
+$R_{\mathrm{het}}=\sup H=\max_m a_m$, y en cualquier caja los extremos están en los vértices de la caja. La diagonal es
 $h(\rho)=\sum_k\binom qk\rho^k(1-\rho)^{q-k}b_k$ con $b_k$ = media de los $a_m$ con $|m|=k$.
 
 **Demostración.** Las monedas son independientes de todo lo demás. Condicionando en $M=m$, la probabilidad de
@@ -73,7 +73,7 @@ la **misma ley conjunta** (siguiente sección).
 # 3. Teorema 2: no identificabilidad [DEM][LEAN núcleo][ENUM]
 
 **Enunciado.** Hay dos comparaciones realizables con **la misma ley conjunta de $(C_A,C_B)$ para todo nivel
-escalar $\rho$**, pero con $R_{\rm het}=1/8$ en una y $1/12$ en la otra. Si $\alpha\in[1/12,1/8)$, toda regla
+escalar $\rho$**, pero con $R_{\mathrm{het}}=1/8$ en una y $1/12$ en la otra. Si $\alpha\in[1/12,1/8)$, toda regla
 (incluso aleatorizada) que decida "seguro" a partir de experimentos escalares se equivoca con probabilidad
 $\ge1/2$ en uno de los dos mundos.
 
@@ -105,14 +105,14 @@ $P(C_A=0)=1/2$, $P(C_B=1)=1/6$, $P(C_A=0,C_B=1)=1/12$ para todo $\rho$.
 
 **Versiones más fuertes.** Sin prefijo aleatorio (campos de 3 valores): $a=(2/9, 8/27, 4/27, 2/9)$ frente a
 $a\equiv2/9$; y una versión que cruza $\alpha=0{,}10$: $h\equiv4/45\approx0{,}089$ en ambos y
-$R_{\rm het}=16/135\approx0{,}119$ frente a $4/45$. Con dos valores no existe (búsqueda exhaustiva).
+$R_{\mathrm{het}}=16/135\approx0{,}119$ frente a $4/45$. Con dos valores no existe (búsqueda exhaustiva).
 
 **Casos límite.** Si la heterogeneidad es por **bloques** conocidos y se experimenta por bloques, se recupera la
 identificación dentro del modelo por bloques (análogo a la firma por tipos de Coolen y Coolen-Maturi).
 Si $q=1$ no hay nada que identificar ($H$ es la diagonal).
 
 **Con optimizadores bayesianos reales.** En 120 micro-mundos con GP-EI y la mezcla de transferencia archivadas,
-la brecha $R_{\rm het}>R_{\rm hom}$ aparece en 6 (5 %), máximo 0,0154, y ningún cambio a 0,10.
+la brecha $R_{\mathrm{het}}>R_{\mathrm{hom}}$ aparece en 6 (5 %), máximo 0,0154, y ningún cambio a 0,10.
 
 **Antecedentes.** Kallus (2022, Teoremas 1–3): el daño no se identifica con marginales (datos factuales, sin
 acoplamiento diseñado). Aquí el acoplamiento **lo elige el experimentador** y se observa **toda** la familia
@@ -120,13 +120,19 @@ escalar, y aun así no se identifica el riesgo heterogéneo.
 
 **Preguntas difíciles.**
 
-1. *"El ejemplo es artificial."* — Sí, es mínimo a propósito: prueba que la imposibilidad es lógica. Que exista con
-   políticas BO reales se muestra aparte (6/120), y el estudio confirmatorio mide cuánto importa en la práctica
-   (poco: 0/720 cambios certificables).
+1. *"El ejemplo es artificial."* — Sí, es mínimo a propósito (políticas de árbol de decisión, no optimizadores BO):
+   prueba que la imposibilidad es lógica. Con políticas BO reales solo se muestra que $R_{\mathrm{het}}>R_{\mathrm{hom}}$ ocurre
+   (6 de 120 micro-mundos; 88 de ellos tienen coeficientes constantes); **no** se tiene un par BO con ley conjunta
+   idéntica. El estudio confirmatorio no permite decir cuánto importa en la práctica (H2 no tenía potencia).
 2. *"¿Por qué no basta con la curva para cada $\delta$?"* — Porque la ley conjunta completa es idéntica: incluye
    todas las curvas para todo $\delta$, medias, marginales y PoI.
-3. *"¿Y si el experimentador hace experimentos heterogéneos?"* — Entonces sí se distinguen: el teorema es sobre
-   información **escalar**; la sección 5 muestra cómo obtener información por máscara barata.
+3. *"¿Y si el experimentador hace experimentos heterogéneos?"* — Ni siquiera hace falta: el teorema es sobre la
+   información de **costes** que publican los estudios escalares. Si se registra $U$, los dos mundos ya difieren
+   (en $\rho=1$, $P(U=0,C_A=0,C_B=1)$ vale $1/12$ frente a $1/24$); y si se registran las trazas, un experimento escalar
+   con $\rho\in(0,1)$ tiene la ley de la propuesta $Q_\rho$ y el Teorema 9 identifica todos los $a_m$. **Esta es la
+   lectura correcta y la que hay que defender:** los resúmenes de costes no bastan; las mismas simulaciones con
+   trazas registradas sí. (Corrección tras la revisión interna; antes el artículo decía "ningún procedimiento
+   basado en experimentos escalares", lo cual era falso.)
 
 ---
 
@@ -154,7 +160,7 @@ de cruce inverso) está dominada por Makarov. Para mejorar hay que mirar **varia
 ## 4.3 Cota de cruce (Prop. 5)
 
 **Enunciado.** $a_m^2\le2p_0$ con $p_0$ el daño con mundos independientes, así que
-$R_{\rm het}\le\sqrt{2p_0}$; $\sqrt2$ es óptimo.
+$R_{\mathrm{het}}\le\sqrt{2p_0}$; $\sqrt2$ es óptimo.
 
 **Demostración.** Dos copias independientes $(A_1,B_1),(A_2,B_2)$ bajo $m$. Si $B_1>A_1+\delta$ y $B_2>A_2+\delta$
 y además $B_1\le A_2+\delta$ y $B_2\le A_1+\delta$, sumando: $B_1+B_2>A_1+A_2+2\delta\ge B_2+B_1$, absurdo. Luego
@@ -195,7 +201,7 @@ Makarov con bandas DKW: 0/157 datasets). De ahí la sección siguiente.
 
 # 5. Una muestra para todas las máscaras
 
-## 5.1 Teorema 9: cambio de medida [DEM][LEAN de extremo a extremo][ENUM]
+## 5.1 Teorema 9: cambio de medida [DEM][LEAN, alcance limitado][ENUM]
 
 **Idea.** En vez de simular cada máscara, se simula una vez con una **propuesta** $Q$: en cada revelación
 compartida (configuración que $A$ ya leyó), $B$ ve el valor de referencia con prob. $\lambda$ y uno fresco con prob.
@@ -224,7 +230,13 @@ El cociente de verosimilitudes de toda la trayectoria es el producto de cociente
    $C_A=X_0X_1$, $C_B=Y_0\oplus Y_1$ binarios: $a_{11}=1/2$ pero el estimador da $3/8$ (¡subestima: un certificado
    sería falso!). $E_Q[W]=1$ sigue valiendo, así que la comprobación de normalización no lo detecta.
 
-**Lean.** Formalizado de extremo a extremo para el conjunto por defecto (todas las lecturas de $A$), máscaras
+**Corrección de la demostración (revisión interna, M6).** Hay que condicionar en la traza **restringida al
+conjunto compartido** (valores en $S_A$; de las demás lecturas de $A$ solo qué configuración fue). Si se condiciona en
+la traza completa y $S_A$ = "todas menos la última" (lo que usan los experimentos), al conservar en la última
+configuración de $A$ la ley condicional sería $\delta$ y no $P$, y la cancelación fallaría. Con la traza restringida
+todo funciona porque $C_A$ no depende del último valor.
+
+**Lean.** Formalizado (no "de extremo a extremo" en sentido amplio) para el conjunto por defecto (todas las lecturas de $A$), máscaras
 cronológicas y $U$ fijo: lema de decisiones diferidas (`lazy_sampling`), modelo de dos campos, frescura de
 lecturas, núcleos, y el teorema `overlap_change_of_measure`.
 
@@ -242,7 +254,9 @@ moneda **marginalizada** y la condición exacta (conjunto de parada) con su cont
 
 ## 5.2 Teorema 10: segundo momento $v^d$ y minimax [DEM][LEAN][ENUM]
 
-**Enunciado.** Con $\lambda=1/2$ y como mucho $d$ revelaciones compartidas: $E_Q[W_m^2]\le v^d$ con
+**Enunciado (corregido).** Con $\lambda=1/2$ y como mucho $d$ revelaciones compartidas: $E_Q[W_m^2/\prod v_s]=1$, luego
+$E_Q[W_m^2]\le v_{\max}^d$ con (la versión anterior escribía "$\le\prod v$", que compara un número con una cantidad
+aleatoria y es falsa camino a camino: en el ejemplo de sombreado $9/4$ frente a $3/2$)
 $v=2/(1+\pi)$ ($v_R=2R/(R+1)$ uniforme). Y $\lambda=1/2$ es la **única** propuesta que minimiza
 $\max(E[w(0)^2],E[w(1)^2])$ entre **todas** las propuestas de una revelación, con valor $2/(1+\pi)$.
 
@@ -264,9 +278,8 @@ bajo las máscaras $(1,\cdot)$ siempre $M=2$, pero bajo la propuesta no; resulta
 inclinación por $W^2$ cambia la ley de $M$ ("sombreado").
 
 **Antecedentes.** $E_Q[W^2]=\exp(D_2)$ (Cortes et al. 2010; Metelli et al. 2018). La versión producto sobre un
-horizonte: Metelli et al. Prop. E.1 ($d_2\le(\sup_sd_2)^H$) y Liu et al. Lema 4 ($E\rho^2\le M^{2k}$). Lo nuestro
-es el refinamiento: propuestas y objetivos dependientes de toda la historia y contar solo los $d$ pasos donde
-difieren. La mezcla defensiva es de Hesterberg (1995).
+horizonte: Metelli et al. Prop. E.1 y Liu et al. Lema 4; y que **solo cuentan los pasos que difieren** está en Guo et
+al. (2017, Corolario 2). **No es nuestro**: es técnica conocida aplicada a este marco. La mezcla defensiva es de Hesterberg (1995).
 
 ## 5.3 Teorema 11: cota inferior para IS [DEM][LEAN][ENUM]
 
@@ -287,8 +300,9 @@ $2^d$ a $v^d$.
 evaluación; Jiang y Li (2016) dan una cota de Cramér–Rao en árboles. Lo nuestro: para **toda** propuesta, con la
 constante exacta y alcanzada.
 
-**Pregunta:** *"¿Es una cota inferior para cualquier método?"* — No, solo para estimadores de tipo IS con
-propuesta por revelación. La cota intrínseca está abierta.
+**Pregunta:** *"¿Es una cota inferior para cualquier método?"* — No, solo para el estimador IS sin normalizar con
+propuesta por revelación. En el propio mundo de la cota, la media simple $\bar D$ tiene varianza $a(1-a)/n$: la cota
+habla del estimador, no del problema. La cota intrínseca está abierta.
 
 ## 5.4 Teorema 12: truncamiento [DEM][LEAN parcial][ENUM]
 
@@ -304,14 +318,14 @@ solapamiento; el precio es un sesgo $\le\max_mP_m(M>d)$.
 
 ## 5.5 Certificado sin unión sobre máscaras [DEM]
 
-**Enunciado.** Con prob. $\ge1-\gamma$: $R_{\rm het}\le\max_m\hat U_m+\sqrt{2v^d\log(K/\gamma)/n}$.
+**Enunciado.** Con prob. $\ge1-\gamma$: $R_{\mathrm{het}}\le\max_m\hat U_m+\sqrt{2v^d\log(K/\gamma)/n}$.
 
 **Demostración.** Sea $m^\star$ la máscara de máximo riesgo (fija aunque desconocida). Los sumandos
 $D_iW_{i,m^\star}$ son $\ge0$ con segundo momento $\le v^d$. Maurer: $P(\bar X\le\mu-t)\le e^{-nt^2/(2v^d)}$ (prueba:
 $e^{-\lambda x}\le1-\lambda x+\lambda^2x^2/2$ si $x\ge0$, y Chernoff). Así $a_{m^\star}\le\hat a_{m^\star}+r\le\max_m\hat a_m+r$. □
 
 **Clave:** no hace falta unión sobre $2^q$ máscaras ni el rango $2^d$, porque solo se usa la cola **inferior** en
-**una** máscara fija. **Pero** solo da **validez**: no garantiza que el certificado esté cerca de $R_{\rm het}$
+**una** máscara fija. **Pero** solo da **validez**: no garantiza que el certificado esté cerca de $R_{\mathrm{het}}$
 (para eso hace falta el rango).
 
 **Antecedentes:** la desigualdad es de Maurer (2003); Kuzborskij et al. (2021, Lema 2) la usan para el
@@ -328,7 +342,7 @@ aparece allí.
 
 1. $E_Q[DW_{\boldsymbol\rho}]=H(\boldsymbol\rho)$ con $W_{\boldsymbol\rho}=\prod[\rho_tw_t(1)+(1-\rho_t)w_t(0)]$.
 2. $E[w_t(\rho_t)^2\mid\cdot]=1+(\rho_t-r)^2\kappa$, $\kappa(\pi,r)=\frac{(1-\pi)^2}{r+(1-r)\pi}+\frac{1-\pi}{1-r}$.
-3. Con prob. $1-\gamma$: $\sup_{\rm caja}H\le\max_{\rm vértices}\hat H+\sqrt{2(1+\kappa\eta^2)^d\log(1/\gamma)/n}$.
+3. Con prob. $1-\gamma$: $\sup_{\mathrm{caja}}H\le\max_{\mathrm{vértices}}\hat H+\sqrt{2(1+\kappa\eta^2)^d\log(1/\gamma)/n}$.
 
 **Demostración de 2.** Objetivo $-$ propuesta $=(\rho-r)(\delta_x-P)$. Entonces
 $E[w^2]=\sum_y\frac{T(y)^2}{Q(y)}=\sum_y\frac{(Q+(\rho-r)(\delta_x-P))^2}{Q}=1+0+(\rho-r)^2\sum_y\frac{(\delta_x-P)^2}{Q}$
@@ -356,7 +370,7 @@ heterogeneidad lejos de la diagonal. Para $q=11$, el radio útil (0,10–0,15) e
 
 # 7. Teorema 14: dureza computacional [DEM][ENUM]
 
-**Enunciado.** Decidir $R_{\rm het}\ge\theta$ exactamente es NP-difícil incluso si cada camino tiene como mucho
+**Enunciado.** Decidir $R_{\mathrm{het}}\ge\theta$ exactamente es NP-difícil incluso si cada camino tiene como mucho
 $d=2$ revelaciones compartidas.
 
 **Reducción desde MAX-CUT.** El prefijo elige un "artilugio":
@@ -370,7 +384,7 @@ $d=2$ revelaciones compartidas.
 Suma: $a_m=\frac18-\frac{\sum_em_am_b}{8|E|}+\frac18+\frac{\sum_v\deg(v)m_v}{16|E|}=\frac14+\frac{\mathrm{cut}(m)}{16|E|}$,
 usando $\mathrm{cut}=\sum_v\deg(v)m_v-2\sum_em_am_b$. Probabilidades: $\frac{|E|}{2|E|}+\frac{2|E|}{4|E|}=1$. □
 
-**Alcance honesto.** $\mathrm{maxcut}\ge|E|/2$, así que $R_{\rm het}\in[9/32,5/16]$: aproximar con error constante es
+**Alcance honesto.** $\mathrm{maxcut}\ge|E|/2$, así que $R_{\mathrm{het}}\in[9/32,5/16]$: aproximar con error constante es
 trivial. La dureza es del cálculo **exacto**. Y nunca se pierde validez: basta una cota superior del máximo.
 
 **Algoritmo positivo:** el estimador es una suma de productos por episodio; su máximo se calcula por eliminación
@@ -382,8 +396,11 @@ de variables en $O(F2^{w+1})$ ($w$ = anchura inducida). En los datos reales ($q=
 
 * **Lean 4.19 + Mathlib:** 42 teoremas, `lake build` correcto (re-ejecutado el 18-12-2026), sin `sorry`, `admit`
   ni axiomas propios; solo `propext`, `Classical.choice`, `Quot.sound` (dos teoremas no usan ninguno).
-* **Qué no está en Lean:** concentración; el paso "ley producto = refresco total" de la cota de cruce; el
-  encadenamiento detenido/no detenido del truncamiento; $U$ aleatorio; máscaras espaciales/adaptativas; dureza.
+* **Qué no está en Lean:** concentración; el paso "ley producto = refresco total" de la cota de cruce; el contenido
+  probabilístico del truncamiento (`truncation_sandwich` es solo álgebra); $U$ aleatorio; máscaras
+  espaciales/adaptativas; el conjunto "todas menos la última"; la igualdad de **leyes conjuntas** del Teorema 2 (Lean
+  solo iguala las curvas de daño); el enlace entre los Teoremas 10–11 (probados para un proceso abstracto de núcleos)
+  y el modelo de dos campos; dureza. **No diga "formalizado de extremo a extremo" sin estas salvedades.**
 * **Enumeración exacta:** 6.000 cambios de medida, 22.800 truncamientos, 2.250 asimetrías, 400 B&B, 450 VE: 0
   discrepancias.
 * **Cobertura:** 0 fallos en 8.400 certificados de cada tipo y en 25.200 adaptativos (21 mundos exactos).
@@ -400,16 +417,21 @@ seguros; 0/192 cambios certificados; menor robustez donde la decisión cambia en
 
 ## 9.2 Confirmación preregistrada
 
-* **Datos nuevos:** 90 + 90 datasets de OpenML, disjuntos del corpus original (por nombre, familia y contenido),
-  elegidos por una regla congelada con semilla.
+* **Datos:** 90 + 90 datasets de OpenML elegidos por una regla congelada con semilla **diseñada** para excluir el
+  corpus original. **La exclusión fue incompleta:** una auditoría posterior (D-C5) encontró 13 que probablemente
+  comparten registros con él (p. ej. `thyroid-allbp`, que la propia D-C2 nombraba como copia, se aceptó), y cinco
+  nombres aparecen en ambos paneles. Sin esos 13: H3′ 58/66, H5a 49/55, H5b 54/65, todas con $p_{\mathrm{Holm}}<10^{-4}$.
 * **Protocolo congelado con hashes antes de ver datos.** Cuatro desviaciones, todas antes de ver resultados y
   ninguna cambia pruebas ni umbrales (D-C1, D-C2: excluir copias; D-C3: aislar un fallo de pyarrow; D-C4: fallo al
   guardar el JSON).
 * **Resultados:** H3′ 66/74 (0,89), H5a 54/62 (0,87), H5b 56/67 (0,84) frente a $p_0=0{,}6$; $p$ de Holm
-  $<10^{-4}$. H2: 0/720 cambios certificados (IC 95 % $[0;0{,}0051]$). Global y Lipschitz: 0.
+  $<10^{-4}$. H2: 0/720, **sin potencia** (la cota inferior $L$ vale 0 en los 543 casos seguros). Global y
+  Lipschitz: 0 **por construcción**.
 
-**Lo que significa:** en esta población, si la decisión escalar en $\rho=1/2$ es segura, casi siempre sigue siéndolo
-aunque cada una de las 11 revelaciones tenga su propia probabilidad de compartir entre 0,4 y 0,6.
+**Lo que significa:** en esta población, si la decisión escalar en $\rho=1/2$ es segura **con un margen de ≈0,03**
+(UCB ≤ 0,07), se puede certificar que sigue siéndolo aunque cada una de las 11 revelaciones tenga su propia
+probabilidad de compartir entre 0,4 y 0,6. La robustez certificada coincide en un 97–100 % con ese margen: el
+certificado añade una garantía cuantitativa, no un poder discriminante nuevo.
 
 **Lo que NO significa:** que la heterogeneidad nunca importe (el Teorema 2 dice que puede), ni nada sobre cajas
 grandes, otros optimizadores u otros presupuestos.
@@ -423,16 +445,19 @@ grandes, otros optimizadores u otros presupuestos.
    práctica habitual en proporciones condicionales.
 3. *"Los certificados no son simultáneos; con 180 datasets habrá falsos."* — Sí: hasta un 5 % por curva. Aun
    restando 4 de 66, la proporción seguiría en 0,84.
-4. *"¿Contaminación con el corpus de desarrollo?"* — Exclusión por nombre, derivados, familia y contenido. Las
-   desviaciones se hicieron al ver que la **selección** aceptaba copias, antes de construir tablas. Riesgo residual:
-   copias transformadas que pasen el filtro del 2 %.
-5. *"Los comparadores (global, Lipschitz) son de paja."* — Son las únicas alternativas válidas sin observar máscaras
-   o sin estructura local; que no certifiquen nada es precisamente el argumento para el certificado local. No hay
-   otro método publicado para este problema.
-6. *"¿Por qué no hay ningún cambio? ¿El método tiene potencia para detectarlos?"* — La cota inferior $L(\eta)$ usa
-   Bernstein con unión sobre los vértices y el rango a priori: es conservadora. Detectar un cambio exige
-   $\mathrm{UCB}(h)\le\alpha<L$, una brecha grande. El IC de H2 dice que los cambios **certificables con 3.000
-   episodios** son raros, no que los cambios pequeños no existan.
+4. *"¿Contaminación con el corpus de desarrollo?"* — **Sí, parcial, y se reconoce.** 13/180 (D-C5, post hoc). La
+   regla de contenido exigía igual número de variables y una columna de más bastó para burlarla. El análisis primario
+   no se toca (prohibido cambiar criterios tras ver resultados); se añade un análisis de sensibilidad post hoc con el
+   que las conclusiones no cambian. Hay que decirlo así, sin minimizarlo.
+5. *"Los comparadores (global, Lipschitz) son de paja."* — **Es cierto**: con $q=11$, UCB$+11\eta>\alpha$ para todo
+   $\eta\ge0{,}01$, y el radio global supera 1. No pueden certificar nada por construcción; el artículo ahora lo dice y
+   no los usa como evidencia. Un comparador no vacío (p. ej. derivadas parciales estimadas por IS) queda pendiente.
+6. *"¿Por qué no hay ningún cambio? ¿El método tiene potencia para detectarlos?"* — **No la tenía.** $L(\eta)=0$ en
+   los 543 casos seguros: el radio de Bernstein con unión sobre $2^{11}$ vértices y rango a priori es 0,13 en
+   $r=0{,}5$, $\eta=0{,}10$, y mayor que 1 en $r=0{,}9$. H2 se informa solo porque estaba preregistrada; no dice nada
+   sobre la frecuencia de cambios.
+6b. *"Las caídas en $r=0{,}9$ y en $\eta=0{,}25$ confirman la teoría de $\kappa$."* — No: son el **suelo** del
+   certificado (0,0998 y 0,151 con daño nulo), independiente de los datos. Reflejan el límite del método.
 7. *"E1 es trivial."* — En parte sí: una curva que cruza $\alpha$ tiene poco margen. El artículo lo dice y lo deja
    como exploratorio.
 
@@ -443,7 +468,7 @@ grandes, otros optimizadores u otros presupuestos.
 1. **"¿Dónde está la BO?"** — El objeto es la **evaluación** de optimizadores adaptativos (BO incluida), no un
    optimizador. Los experimentos usan GP-EI, mezcla de transferencia e ICM reales.
 2. **"El principio del solapamiento efectivo del título no se demuestra."** — Se demuestra en su forma de
-   **validez**: $N_{\rm sim}\propto v^d$ (sin $q$) con cota inferior IS igual; $T_{\rm solve}\propto2^w$. No se
+   **validez**: $N_{\mathrm{sim}}\propto v^d$ (sin $q$) con cota inferior IS igual; $T_{\mathrm{solve}}\propto2^w$. No se
    demuestra una cota inferior intrínseca ni la precisión sin rango.
 3. **"¿Por qué $\lambda=1/2$ si en vuestras ablaciones $\lambda=1/4$ a veces es mejor?"** — $\lambda=1/2$ es óptimo
    en el **peor caso**; con daño conocido se puede adaptar, pero hay que hacerlo con división de muestra para no
