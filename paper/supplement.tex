@@ -1,0 +1,399 @@
+\documentclass[twoside,11pt]{article}
+% DRAFT -- NOT SUBMITTED. Supplementary material for main.tex.
+\usepackage[preprint]{jmlr2e}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xr}
+\externaldocument{main}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Rhet}{R_{\mathrm{het}}}
+\newcommand{\Rhom}{R_{\mathrm{hom}}}
+\newcommand{\bfrho}{\boldsymbol{\rho}}
+\newcommand{\Mk}{\mathrm{Mk}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\G}{\mathcal{G}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\ShortHeadings{Supplement: Heterogeneous Harm Between Adaptive Optimizers}{P\'erez Gonz\'alez}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Supplementary Material for ``Beyond Scalar Couplings: Identifiability, Complexity and Local Certification
+of Heterogeneous Harm Between Adaptive Optimizers''}
+\author{\name Eduardo P\'erez Gonz\'alez \email [to be completed]}
+\editor{---}
+\maketitle
+
+\noindent Section, theorem and equation numbers without the prefix S refer to the main text. Every numerical
+claim is reproduced by the scripts named in brackets; result files are under \texttt{results/}.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Invariance of the marginal laws}\label{s:invariance}
+
+\begin{lemma}\label{lem:invariance}
+Conditionally on $U=u$, the law of $C_A$ and the law of $C_B$ do not depend on the mask $m$; with $m=\mathbf0$,
+$C_A$ and $C_B$ are independent.
+\end{lemma}
+\begin{proof}
+$C_A$ is a function of $(u,X)$ only. For $B$, argue by induction on revelations: given $B$'s history up to
+$t-1$ (which contains $u$ and values at configurations other than $J_t$, because $B$ never revisits and revisits
+return first realizations), $J_t$ is determined, and both $X_{J_t}$ and $Z_{J_t}$ are independent of that history
+with law $P_{J_t}$; hence $Y_{J_t}$ has law $P_{J_t}$ whatever $m_t$, and the law of $B$'s whole trajectory does not
+depend on $m$. With $m=\mathbf0$, $B$ sees only $(u,Z)$ and $A$ only $(u,X)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Details for Section 3}
+
+\subsection{The pair of Theorem 2: joint law}
+Under $\rho\ind$ the law of $(C_A,C_B)$ is $\sum_m\rho^{|m|}(1-\rho)^{2-|m|}\mathcal L_m$, a polynomial of degree at most
+2 in $\rho$ with coefficients in the space of laws on $\{0,1\}^2$. The exact engine (\texttt{worlds.py}) and the
+verbatim reference script of the research proposal compute $\mathcal L_m$ in rational arithmetic; the two worlds
+agree at $\rho\in\{0,\frac14,\frac12,\frac34,1\}$, hence identically. In both worlds $\P(C_A=0)=\frac12$,
+$\P(C_B=1)=\frac16$ and $\P(C_A=0,C_B=1)=\frac1{12}$ for every $\rho$. The Lean file
+\texttt{NonIdentifiability.lean} enumerates the $2\cdot6^4=2592$ outcomes with natural-number folds and proves the
+mask tables of Table~\ref{tab:exact} (\texttt{harmCount\_het}, \texttt{harmCount\_control}), equality of the scalar
+curves (\texttt{same\_scalar\_curve}) and the decision bounds (\texttt{no\_curve\_based\_decision},
+\texttt{minimax\_error}). [\texttt{experiments/exact/counterexamples.py}, C1--C2]
+
+\subsection{Prefix-free versions}\label{s:prefixfree}
+Fields uniform on $\{0,1,2\}$, no common prefix, $\delta=0$, harm $\{C_B=1,C_A=0\}$. World~1: $C_A=\ind\{X_0+X_1\le2\}$,
+$B$ reads coordinates $0,1$ and $C_B=\ind\{Y_1\ge Y_0\}$. World~2: $B$ reads two private coordinates and
+$C_B=\ind\{Y\ge1\}$. Then $a_{00}=a_{11}=2/9$, $a_{10}=4/27$, $a_{01}=8/27$ in World~1 and $a\equiv2/9$ in World~2,
+with identical joint scalar laws. An exhaustive search over binary costs found $1440$ such pairs with three values
+and none with two. \emph{Threshold-crossing variant:} $A$ also reads a private five-valued coordinate $X_2$ and pays
+$1$ if $X_2\le2$ (otherwise as before). Then $h\equiv4/45\approx0.0889$ in both worlds, $\Rhet=16/135\approx0.1185$
+in World~1 and $4/45$ in World~2, so the decisions at $\alpha=0.10$ differ. [C3]
+
+\subsection{Realizability with Bayesian optimizers}\label{s:gp}
+Catalogue of 10 configurations in one dimension, synthetic utility tables with $R=3$ replicates, a shared prefix of
+one configuration, $T=5$, $q=3$ (checked), cost the mean simple regret as in the original study, archived policies
+(\texttt{AdaptiveTransfer} with and without a source, floor $0.1$, $k=1$) imported unmodified from the hash-verified
+snapshot. The $2^3$ coefficients are enumerated exactly and $\Rhom$ is certified by rational de Casteljau
+subdivision (tolerance $10^{-12}$). Of 120 instances, 6 have $\Rhet>\Rhom$; the largest gap is $0.0154$
+($34/243$ versus $\approx0.1245$); none flips at $\alpha=0.10$. [\texttt{gp\_realizability.py}]
+
+\subsection{Chronological versus spatial}\label{s:chrono}
+In random adaptive trees (seed 16) the chronological and spatial models have the same diagonal (as the equivalence
+theorem of the companion manuscript implies for common $\rho$) but $\max_{\rm chrono}a=11/32\ne5/16=\max_{\rm spatial}a$.
+A chronological mask cannot depend on the configuration and a spatial one cannot depend on the time, so neither
+vertex family contains the other. [C5]
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Proofs for Section 4}
+
+\subsection{Crossing bound: optimality and domination}\label{s:crossing}
+\emph{Validity} is proved in the main text using Lemma~\ref{lem:invariance}. \emph{Optimality of $\sqrt2$.} With
+probability $p$ let $A\sim\mathrm{U}\{1,\dots,n\}$ and $B=A+\frac12$; with probability $1-p$ let $A=L$ (large) and
+$B=-L$; take $\delta=0$. The harm under this coupling is $p$, while under independent copies it is
+$p_0=p^2\frac{n+1}{2n}$, so $p/\sqrt{2p_0}=\sqrt{n/(n+1)}\to1$. With the keep-all mask and costs that are arbitrary
+functions of the field read, any coupling of finitely supported laws with rational masses is realizable
+(Proposition~\ref{prop:makarov}), so the sequence is realizable. In 300 random-tree worlds the ratio
+$\Rhet/\sqrt{2p_0}$ reached $0.926$. \emph{Domination.} For every coupling $\P(B-A>\delta)\le\Mk^+(F_A,F_B)$, and
+$\Mk^+\le\sqrt{2p_\perp}$ by the same crossing argument applied to the extremal coupling. Makarov's value was checked
+against the exact linear program on 300 random marginal pairs. [C6, \texttt{tests/test\_bounds.py}]
+
+\paragraph{The algebraic example of the proposal is not realizable.} A multiaffine function with $\max h=1/256$
+and $\max H=1$ has $p_0=H(\mathbf0)=0$, which forces $\Rhet=0$ by the crossing bound (Lean:
+\texttt{harm\_zero\_of\_indep\_zero}). The gap between algebraic and realizable worst cases is therefore real.
+
+\subsection{Swap identity and asymmetry bound}\label{s:multimask}
+\begin{proof}[Proof of Proposition~\ref{prop:swap}]
+$(Z,X)$ has the law of $(X,Z)$. Under the complementary mask $\bar m$ with reference $Z$ and fresh $X$, slot $t$
+reveals $Z$ if $\bar m_t=1$ (i.e.\ $m_t=0$) and $X$ if $m_t=1$: the same values as under $m$ with $(X,Z)$. By
+induction over slots, $B$ follows the same trajectory and has the same cost, while $A$ runs on $Z$. Hence $(A_2,B)$
+has the law of the mask $\bar m$, and the pointwise identity
+$\ind\{b>a_1+\delta\}+\ind\{b>a_2+\delta\}=\ind\{b>a_1\wedge a_2+\delta\}+\ind\{b>a_1\vee a_2+\delta\}$ concludes.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:asym}]
+Let $\alpha(X)=\P(B=1\mid X)$ under mask $10$ and $\beta(X)$ under $01$. Under $10$ slot 2 is fresh, so $\alpha$
+depends only on $X_{J_1}$; under $01$, $\beta$ depends only on values of $X$ at configurations that slot 2 may visit,
+all different from $J_1$ (no revisits). Thus $\alpha,\beta$ are independent with mean $r$ (Lemma~\ref{lem:invariance}).
+Then $r-a_{10}+a_{01}=\E[\alpha\ind\{A=1\}]+\E[\beta\ind\{A=0\}]\ge\E[\min(\alpha,\beta)]\ge\E[\alpha\beta]=r^2$, using
+$\min(x,y)\ge xy$ on $[0,1]$; symmetrically for $a_{01}-a_{10}$. Sharpness: 2{,}250 exact cases have maximum ratio
+exactly $1$.
+\end{proof}
+
+\subsection{The linear program is not sharp}
+Variables $a_m(u)$; constraints $a_{\mathbf0}(u)=p_0(u)$, per-mask Makarov and reverse-crossing lower bounds, Makarov
+and crossing upper bounds, swap intervals for complementary pairs and stratum sums equal to $\binom qk b_k$. In the
+information class of Theorem~\ref{thm:nonid} its value is $1/6$, attained only with $a_{10}(u)=r=1/6$ and $a_{01}(u)=0$
+for both $u$, which violates $a_{10}-a_{01}\le r(1-r)=5/36$. Hence
+$\frac18\le\sup\{\Rhet\}\le\frac12(\frac16+\frac5{36})=\frac{11}{72}<\frac16$. Closing the interval is open.
+[\texttt{identification\_study.py}, \texttt{results/exact/identification.json}]
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Proofs for Section 5}
+
+\subsection{Change of measure}\label{s:com}
+\begin{proof}[Proof of Theorem~\ref{thm:com}]
+Fix $u$ and the mask $m$. Let $\G_0=\sigma(\Tr_A)$ and $\G_t=\G_0\vee\sigma(Y_{J_1},\dots,Y_{J_t})$. $C_A$ is
+$\G_0$-measurable, $C_B$ is a function of $u$ and the revealed values, so $D$ is $\G_q$-measurable. $J_t$ and
+$s_t=\ind\{J_t\in S_A\}$ are $\G_{t-1}$-measurable. Conditional law of $Y_{J_t}$ given $\G_{t-1}$:
+\begin{itemize}[nosep]
+\item under $P_m$ with $s_t=1$: $\delta_{X_{J_t}}$ if $m_t=1$ (and $X_{J_t}$ is $\G_0$-measurable), $P_{J_t}$ if $m_t=0$
+($Z_{J_t}$ is independent of $\G_{t-1}$);
+\item under $P_m$ with $s_t=0$: $P_{J_t}$ in both cases. If $m_t=1$ the value is $X_{J_t}$; since $S_A$ is a stopping
+set, the event $\{\Tr_A=\tau\}$ is a cylinder on the coordinates of $S_A$ and does not involve $X_{J_t}$, and
+$\{J_t\notin S_A\}$ does not depend on $X_{J_t}$; $B$ does not revisit, so $X_{J_t}$ is independent of $\G_{t-1}$;
+\item under $Q_\lambda$: the mixture at shared slots and $P_{J_t}$ elsewhere.
+\end{itemize}
+Both measures agree on $\G_0$ and $P_m(\cdot\mid\G_{t-1})\ll Q(\cdot\mid\G_{t-1})$, so the Radon--Nikodym derivative on
+$\G_q$ is the product of conditional ratios, $w_t(m_t)$ at shared slots and $1$ elsewhere. For spatial or predictable
+adaptive masks the same computation holds with $m_t$ replaced by the $\G_{t-1}$-measurable value
+$\nu(t,J_t,\mathcal F^B_{t-1})$; for heterogeneous coins the target kernel with the coin marginalized is
+$\rho_t\delta_x+(1-\rho_t)P$.
+\end{proof}
+\noindent\emph{Why not condition on $X$.} With $\sigma(X)$ in the filtration, at a non-shared slot the law under
+$m_t=1$ would be $\delta_{X_{J_t}}\ne P_{J_t}$ and the cancellation would fail.
+
+\paragraph{Lean.} \texttt{LazySampling.lean} proves a deferred-decisions lemma: an adaptive procedure that reads
+\emph{new} coordinates of a finite product field, or emits already determined values, has the same law of records as
+the sequential process of kernels. \texttt{OverlapTheorem.lean} models the two fields as one field on
+$\iota\oplus\iota$, proves that reads are fresh when no policy rereads (\texttt{actM\_fresh}), that $A$'s records are
+the $X$ values (\texttt{run\_invA}) and that a keep at a configuration read by $A$ reveals $X_J$
+(\texttt{emit\_is\_reference}), identifies the kernels (\texttt{kernel\_eq\_off\_shared}, \texttt{kernel\_shared}) and
+concludes \texttt{overlap\_change\_of\_measure}: for every chronological mask, $\lambda\in(0,1)$ and every function
+$D$ of the records, the target expectation equals $\E_Q[DW_m]$. Hypotheses: finite catalogue and values,
+deterministic policies given the common information, no rereads, shared set equal to all reads of $A$.
+
+\subsection{Counterexample: value-dependent shared sets}\label{s:stopping}
+Binary uniform fields, $C_A=X_0X_1$, $C_B=Y_0\oplus Y_1$, both read coordinates $0,1$, harm $\{C_B>C_A\}$. Define
+$S_A$ as the reads $j$ such that flipping $X_j$ changes $C_A$ on the realized path. Then $a_{11}=1/2$ but
+$\E_Q[DW_{11}]=3/8$: an \emph{underestimate}, so a safety certificate built on it would be invalid. With
+$C_B=\ind\{Y=(0,0)\}$ one gets $a_{11}=1/4$ but $\E_Q[DW_{11}]=5/16$, and truncation at depth one gives $L=5/16>a$.
+A ``conservative superset'' whose membership depends on the included value
+($\{0,1\}$ if $X_1=1$, else $\{0\}$) gives $a_{01}=1/4$ against $1/8$. $\E_Q[W]=1$ holds in all three cases, so
+normalization checks do not detect the error. Dropping $A$'s last read when its cost ignores that value passed
+1{,}280 checks. [\texttt{tests/test\_reuse.py::test\_non\_stopping\_shared\_set\_fails}, \texttt{audits/POPPER\_report.md}]
+
+\subsection{The naive overlap bound is false}\label{s:naive}
+$A$ and $B$ run the same tree on three-valued fields: read coordinate $0$; then coordinate $1$ if the value is $0$,
+else coordinate $2$. Under the masks $(1,\cdot)$ the second query of $B$ is always in $S_A$ ($M=2$), whereas under the
+proposal it is shared only if $\{Y_0=0\}=\{X_0=0\}$. Exactly, $\E_Q[W^2_{1\cdot}]=9/4=v_3^2>25/12=\E_Q[v^M]$, while for
+the masks $(0,\cdot)$, $\E_Q[W^2]=65/36$. The identity $\E_Q[W_m^2]=\E_{\tilde Q_m}[v^M]$ with
+$d\tilde Q_m=Z_q\,dQ$ explains the failure: the tilt moves mass to large overlaps (shadowing). [C4]
+
+\subsection{Second moment and minimax}
+For a one-revelation proposal with mass $p$ at $x$, $V_1=\E[w(1)^2]=1/p$; by Cauchy--Schwarz off $x$,
+$V_0\ge\pi^2/p+(1-\pi)^2/(1-p)$, with equality iff $Q\propto P$ off $x$. If $p\le(1+\pi)/2$, $V_1\ge2/(1+\pi)$; if
+$p>(1+\pi)/2$, $(1+\pi)[\pi^2(1-p)+(1-\pi)^2p]-2p(1-p)=2(p-\frac{1+\pi}2)(p-\pi^2)\ge0$. Uniqueness: $V_1$ is strictly
+decreasing and the reduced $V_0$ strictly increasing on $[\pi,1)$. Lean: \texttt{minimax\_lower},
+\texttt{minimax\_attained}, \texttt{lambda\_star}; product bound \texttt{second\_moment\_le},
+\texttt{uniform\_local\_moments}; martingale identity checked exactly in 6{,}000 cases. The coin-level weight
+(without marginalizing) has $\E[W'^2_m]=1/\P(\text{coins}=m)$, so $\max_m\ge2^d$.
+
+\subsection{Lower bound}
+Lean: \texttt{prod\_mix\_eq\_sum} (the $\mu$-average of $W_m^2$ is a product), \texttt{weighted\_step} and
+\texttt{weighted\_step\_eq} (one step, with equality at $p=(1+\pi)/2$), \texttt{mix\_moment\_ge} (recursion). Exact
+check: 60 random adaptive proposals (not mixtures), $R\in\{2,3\}$, $d\le3$, no violation; the $\frac12$-mixture
+attains the bound in all 60. [\texttt{tests/test\_complexity.py}]
+
+\subsection{Truncation}
+Lean: \texttt{change\_of\_measure} with optional stopping and \texttt{truncation\_sandwich}; the chaining between the
+stopped and unstopped processes is in the text above, not formalized. Exact: 22{,}800 cases, all depths, zero
+discrepancies. Note that $\P_m(M>d)$ is under the \emph{target} mask and can differ from the proposal's (in
+Section~\ref{s:naive}, $M=2$ almost surely under $(1,\cdot)$).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Certificates: validity, precision, two-sided intervals}\label{s:precision}
+
+\begin{lemma}[Lower tail for non-negative variables; \citealp{maurer2003nonneg}]
+If $X_1,\dots,X_n\ge0$ are i.i.d.\ with mean $\mu$ and $\E X^2\le s^2$, then
+$\P(\bar X\le\mu-t)\le\exp(-nt^2/(2s^2))$.
+\end{lemma}
+\noindent (Proof: $e^{-\lambda x}\le1-\lambda x+\lambda^2x^2/2$ for $x\ge0$ and Chernoff.)
+
+\paragraph{Validity of \eqref{eq:global} with a grid of depths.} For each pre-specified $d$ apply the lemma at the
+fixed $m^\star_d\in\arg\max_mU^{(d)}_m$ with level $\gamma/K$; on the intersection of the $K$ events,
+$\Rhet\le\max_mU^{(d)}_m\le\max_m\hat U_m+\sqrt{2v^d\log(K/\gamma)/n}$ for every $d$, and the minimum over $d$ is valid.
+Choosing $d$ after looking at the data without this union is invalid.
+
+\paragraph{Precision.}
+\begin{proposition}
+With $X_i=D_iW_{i,m}\in[0,b]$ and $\E X^2\le s^2$, Bernstein's inequality with a union over the $2^q$ masks
+($L=q\log2+\log(2/\gamma)$) gives simultaneously $|\hat a_m-a_m|\le r_B=\sqrt{2s^2L/n}+2bL/(3n)$ with probability
+$1-\gamma$; then $\max_m\hat a_m+r_M-\Rhet\le r_B+r_M\le2r_B$.
+\end{proposition}
+\noindent For the cube $s^2=v^d$, $b=2^d$; for the box at $r=\frac12$, $s^2=(1+\kappa\eta^2)^d$ and
+$b=(1+2\eta)^d\le e^{2\eta d}$, subexponential when $\eta=c/\sqrt{\kappa d}$. A simulation of the adversarial review
+(independent shared slots, $R=3$, $D\equiv1$, $n$ chosen for $\varepsilon=0.1$) showed the excess of $\max_m\hat a_m$
+growing with $d$ and exceeding $2\varepsilon$ for $d\ge20$: the range term is needed for precision.
+
+\paragraph{Two-sided interval in the box.} The lower end is $L(\eta)=\max_{\rm vert}\hat H-r_B$ with the union over
+the $2^q$ vertices and the \emph{a priori} range $b(\eta)=\beta(\eta)^d$, where
+$\beta(\eta)=\max\{(\rho+(1-\rho)\pi_{\min})/(r+(1-r)\pi_{\min}),\ (1-\rho)/(1-r)\}$ over the two endpoints $\rho$ of
+the (clipped) interval: the largest possible local weight when every reference value has mass at least $\pi_{\min}$.
+The range is not estimated from data. $\P(L\le\sup_{B_\eta}H\le U)\ge1-2\gamma$ over the grid.
+
+\paragraph{Local second and fourth moments.} At a shared slot with reference mass $\pi$, proposal $r\delta_x+(1-r)P$
+and target $\rho\delta_x+(1-\rho)P$: target minus proposal is $(\rho-r)(\delta_x-P)$, and
+$\sum_y(\delta_x-P)^2(y)/Q_r(y)=\frac{(1-\pi)^2}{r+(1-r)\pi}+\sum_{y\ne x}\frac{P(y)^2}{(1-r)P(y)}=\kappa(\pi,r)$. For the
+fourth moment, at $y=x$ the weight is $(\rho+(1-\rho)\pi)/(r+(1-r)\pi)$ with proposal mass $r+(1-r)\pi$, and at $y\ne x$
+it is $(1-\rho)/(1-r)$ with total proposal mass $(1-r)(1-\pi)$, which gives $m_4$. Lean: \texttt{local\_second\_moment},
+\texttt{kappa\_half\_uniform}; $m_4$ checked exactly in 500 cases.
+
+\paragraph{Variance-adaptive certificate.} Let $Y=DW^2_{\bfrho}\ge0$, so $\E Y^2\le\E W^4\le m_4^d$ with
+$m_4=\max$ over the possible $\pi$ and the box endpoints. At the fixed maximizing vertex $\bfrho^\star$, Maurer on
+$Y$ gives with probability $1-\gamma/2$:
+$\E[DW^2_{\bfrho^\star}]\le\hat s^2:=\min\{(1+\kappa\eta^2)^d,\ \max_{\rm vert}\overline{DW^2}+\sqrt{2m_4^d\log(2K/\gamma)/n}\}$.
+Maurer on $DW_{\bfrho^\star}$ with second moment $\E[DW^2_{\bfrho^\star}]$ gives, with probability $1-\gamma/2$,
+$H(\bfrho^\star)\le\hat H(\bfrho^\star)+\sqrt{2\E[DW^2_{\bfrho^\star}]\log(2K/\gamma)/n}$. On the intersection the
+data-dependent $\hat s^2$ can replace the unknown second moment, so $U=\max_{\rm vert}\hat H+\sqrt{2\hat s^2\log(2K/\gamma)/n}$
+is valid with probability $1-\gamma$. Note $\E[DW^2]\le\E[W^2]$, and with rare harm it is much smaller.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Computation}
+
+\subsection{Hardness}\label{s:hard}
+\emph{Population risk.} Graph $G=(V,E)$, $q=|V|$, binary uniform fields. The common prefix $U$ selects a gadget:
+edge gadget $e=(a,b)$ with probability $1/(2|E|)$: $A$ reads coordinates $0,1$ and pays $X_0\oplus X_1$; $B$ makes its
+slot-$a$ revelation at coordinate $0$, its slot-$b$ revelation at coordinate $1$ and every other slot at a private
+dummy coordinate, and pays $Y_0\oplus Y_1$; the harm $\{C_B>C_A\}$ has $a=(1-m_am_b)/4$. Vertex gadget $v$ with
+probability $\deg(v)/(4|E|)$: $A$ pays $X_0$, $B$ reads coordinate $0$ at slot $v$ and pays $1-Y_0$; $a=(1+m_v)/4$. The
+probabilities sum to $1$ and, using $\mathrm{cut}(m)=\sum_v\deg(v)m_v-2\sum_{(a,b)}m_am_b$,
+$a_m=\frac14+\mathrm{cut}(m)/(16|E|)$. Every path has at most two shared revelations. Since $\mathrm{maxcut}\ge|E|/2$,
+$\Rhet\in[9/32,5/16]$. \emph{Estimator.} For each edge, two episodes with $D=1$ (coincidence at $a$ and not at $b$, and
+conversely); for each vertex, $\deg(v)$ episodes with one coincident slot; then $\hat H(m)=\mathrm{const}+c\cdot\mathrm{cut}(m)$
+with $c>0$. Both reductions were verified exactly on random graphs. [\texttt{hardness.py}, C8]
+
+\subsection{Scalability}\label{s:scal}
+2{,}000 episodes, $R=10$, three replicates (\texttt{results/exact/scalability.json}):
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+Overlap structure & $q$ & induced width $w$ & variable elimination & branch-and-bound ($2\cdot10^5$ nodes)\\
+\midrule
+Real pilot (P1) & 11 & 10 & 0.03 s & complete, 0.006 s\\
+Bands, $d=3$ / $d=6$ & 12--48 & 2 / 5 & 0.01--0.03 s & complete up to $q=16$; gap 0.07--2.7 from $q=24$\\
+Random, $d=3$ & 12/16/24/32/48 & 11/15/21--22/27--28/39 & 0.01/0.02/1.4--2.8 s/skipped/skipped & complete up to 16\\
+Random, $d=6$ & 24/32/48 & 23/31/46 & skipped ($w>22$) & gap 0.08--2.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Lean formalization map}\label{s:lean}
+
+Lean 4.19.0 (\texttt{leanprover/lean4:v4.19.0}) with Mathlib v4.19.0, built from source; directory
+\texttt{formal/HeteroBO}. \texttt{lake build} succeeds; \texttt{grep} finds no \texttt{sorry}, \texttt{admit} or
+\texttt{axiom}; \texttt{Axioms.lean} prints the axioms of the 42 theorems below, all within
+\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+
+\begin{center}\small
+\begin{tabular}{p{4.3cm}p{3.4cm}p{6.8cm}}
+\toprule
+Paper result & File & Lean theorems\\
+\midrule
+Lemma~\ref{lem:multiaffine} & Definitions, VertexExtrema, DiagonalRestriction & \texttt{sum\_maskProb}, \texttt{isGreatest\_harm}, \texttt{isLeast\_harm}, \texttt{harm\_diagonal\_bernstein}, \texttt{diagonal\_eq\_of\_stratumSum\_eq}\\
+Theorem~\ref{thm:nonid} (core) & NonIdentifiability & \texttt{harmCount\_het}, \texttt{harmCount\_control}, \texttt{same\_scalar\_curve}, \texttt{no\_curve\_based\_decision}, \texttt{minimax\_error}\\
+Stratum bounds & PartialIdentification & \texttt{stratumMean\_le}, \texttt{coeff\_le\_min}\\
+Prop.~\ref{prop:crossing} (core) & CrossingBound & \texttt{crossing\_sq}, \texttt{crossing\_sqrt}, \texttt{harm\_zero\_of\_indep\_zero}, \texttt{mixture\_bound}\\
+Props.~\ref{prop:swap}, \ref{prop:asym}, reverse crossing & Identification & \texttt{swap\_identity}, \texttt{asymmetry\_core}, \texttt{reverse\_crossing}\\
+Theorem~\ref{thm:vd} (minimax, product) & LocalMinimax, OverlapMoments & \texttt{minimax\_lower}, \texttt{minimax\_attained}, \texttt{lambda\_star}, \texttt{second\_moment\_le}, \texttt{uniform\_local\_moments}\\
+Theorem~\ref{thm:box} (local moment) & LocalMinimax & \texttt{local\_second\_moment}, \texttt{kappa\_half\_uniform}\\
+Sequential IS identity & ImportanceIdentity & \texttt{change\_of\_measure}, \texttt{importance\_identity}\\
+Theorem~\ref{thm:com} (end to end) & LazySampling, OverlapTheorem & \texttt{lazy\_sampling}, \texttt{actM\_fresh}, \texttt{run\_invA}, \texttt{emit\_is\_reference}, \texttt{kernel\_eq\_off\_shared}, \texttt{kernel\_shared}, \texttt{overlap\_change\_of\_measure}\\
+Theorem~\ref{thm:trunc} (sandwich) & Truncation & \texttt{truncation\_sandwich}\\
+Theorem~\ref{thm:lower} & LowerBound & \texttt{weighted\_step}, \texttt{weighted\_step\_eq}, \texttt{prod\_mix\_eq\_sum}, \texttt{mix\_moment\_ge}\\
+Branch-and-bound dominance & BranchBound & \texttt{objective\_le\_partialBound}, \texttt{completion\_le}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Not formalized:} concentration inequalities and certificate validity; the modelling step identifying
+the product law with full refreshing (Proposition~\ref{prop:crossing}); the stopped/unstopped chaining of
+Theorem~\ref{thm:trunc}; random common information (the Lean statement fixes it); spatial and adaptive masks in
+Theorem~\ref{thm:com}; the hardness reductions; the Makarov sharpness construction.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Exact validation and coverage}\label{s:coverage}
+\emph{Study A} (zero discrepancies): change of measure (6{,}000 checks, 300 worlds, uniform and non-uniform
+marginals, $\lambda\in\{\frac14,\frac12,\frac34\}$); martingale second-moment identity (6{,}000); truncation
+(22{,}800); spatial and adaptive masks (\texttt{tests/test\_reuse.py}); branch-and-bound (400) and variable
+elimination (450) against brute force; diagonal against brute-force per-coordinate refresh.
+\emph{Coverage} (\texttt{coverage\_study.py}, \texttt{coverage\_adaptive.py}): 21 worlds with exactly known risk
+(18 adaptive trees with null, mixed and full overlap; 3 GP worlds), 200 repetitions, two box widths and
+$n\in\{300,3000\}$: 0/8{,}400 failures for the global certificate (target $\le5\%$), 0/8{,}400 for the local upper
+bound, 0/8{,}400 for the two-sided interval (target $\le10\%$), and 0/25{,}200 for the variance-adaptive local bound.
+The certificates are conservative (median excess $0.074$ with $n=3000$ for the global one).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Empirical study: further details}\label{s:empirical}
+
+\subsection{Development pilot (exploratory)}
+36 random datasets of panel P1 of the companion study (\texttt{results/pilot36/phase6\_analysis.json}), centre
+$r=\frac12$, 3{,}000 episodes:
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+& transfer & ICM 0.5\\
+\midrule
+Median overlap $M$ (of 11) & 8.3 & 6.0\\
+Scalar decision at $\rho=\frac12$ certified safe / unsafe & 30 / 5 & 30 / 5\\
+Robust among safe at $\eta=0.05/0.10/0.15/0.20/0.25$ & 28/25/23/9/0 & 27/27/24/11/0\\
+Certified flips & 0 & 0\\
+Global certificate $\le\alpha$; Lipschitz comparator & 0; 0 & 0; 0\\
+Spearman($\eta_{\rm cert}$, $M$) & $+0.17$ ($p=0.37$) & $+0.20$ ($p=0.30$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Centres $0.1$ and $0.9$ on 12 random datasets, and 12 datasets whose decision changed in the companion study, gave
+the pattern reported in the main text (robustness at $\pm0.10$ in $3/11$ at centre $0.9$ for random datasets and $0/11$
+for datasets with a decision change).
+
+\subsection{Confirmatory protocol}
+Frozen files: \texttt{protocols/CONFIRMATORY\_PROTOCOL.md}, \texttt{HYPOTHESES.md},
+\texttt{STATISTICAL\_ANALYSIS\_PLAN.md}, \texttt{DATA\_SPLITS.json} and \texttt{FROZEN\_CODE\_CONFIRM.sha256} (hashes of
+the library, the confirmatory scripts, the adapters and the protocol). Selection: OpenML datasets active at
+selection time, eligible by metadata as in the companion corpus, excluding every dataset of the development corpus,
+derived names (seeded subsamples, artificial benchmarks, renamed re-uploads), content copies (same raw features and
+class proportions or target quantiles within $2\%$) and keeping one dataset per family; examined in a seeded random
+order and built with the companion corpus code (same download, checksum and preprocessing rules); a dataset is
+accepted if it builds without error and passes the target rules; 90 per task. Tables: frozen
+\texttt{tables.one} of the companion study. Episodes: 3{,}000 per dataset, arm and centre, seeds
+\texttt{seed\_of("hetero-confirm-l<$\lambda$>", panel, dataset, episode)}; 400 endpoint episodes at $\rho=0$ and $\rho=1$.
+
+\paragraph{Deviations (all before any outcome was seen).} \textbf{D-C1}: the first selection run accepted derived
+copies of development datasets; derived names were excluded. \textbf{D-C2}: renamed re-uploads remained; a content
+rule was added and the \texttt{openml.org} host allowed. \textbf{D-C3}: a native crash of the Parquet reader aborted
+the selection; each build now runs in an isolated process and a crash counts as a build error (already a rejection
+reason). \textbf{D-C4}: the first analysis run failed while serializing its output (a \texttt{numpy.bool\_}), before
+printing anything; the conversion was fixed. Each deviation was committed with re-frozen hashes before the next run.
+
+\subsection{Exploratory E1}
+\begin{table}[h]
+\centering\small
+\input{generated/tab_e1.tex}
+\caption{Robustness at $\eta=0.10$ among scalar-safe datasets (centre $0.5$) with and without a scalar endpoint flip
+($\hat h(0)>\alpha\ge\hat h(1)$, 400 endpoint episodes). No multiplicity correction.}\label{tab:e1}
+\end{table}
+
+\paragraph{Exploratory H4 (withdrawn).} Spearman($\eta_{\rm cert}$, $\bar M$) was $+0.31$ ($p=0.007$, classification,
+transfer), $-0.15$, $+0.17$ and $+0.02$ in the other cells: no consistent pattern, and the sign of the only nominally
+significant value is opposite to the withdrawn hypothesis.
+
+\subsection{Reproduction}
+\begin{verbatim}
+python -m pytest -q                                  # 37 tests
+cd formal && lake build                              # Lean
+python experiments/exact/validate_theory.py          # Study A
+python experiments/exact/coverage_study.py           # coverage
+python experiments/confirm/analyse_confirm.py        # confirmatory analysis
+python experiments/confirm/descriptive_confirm.py    # descriptives
+python scripts/make_paper_assets.py                  # tables and figures
+\end{verbatim}
+Selection, tables and episodes use the pinned upstream environment (\texttt{.venv-upstream}) and take about
+$3$ hours on four cores.
+
+\bibliography{references}
+
+\end{document}

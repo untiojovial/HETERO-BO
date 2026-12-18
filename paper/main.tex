@@ -1,0 +1,661 @@
+\documentclass[twoside,11pt]{article}
+% DRAFT -- NOT SUBMITTED. Do not distribute, post or submit without the explicit authorization of the author.
+\usepackage[preprint]{jmlr2e}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{lastpage}
+\usepackage{xr}
+\externaldocument{supplement}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Rhet}{R_{\mathrm{het}}}
+\newcommand{\Rhom}{R_{\mathrm{hom}}}
+\newcommand{\bfrho}{\boldsymbol{\rho}}
+\newcommand{\Mk}{\mathrm{Mk}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\supp}{\textsc{supp}}
+\input{generated/h2.tex}
+
+\ShortHeadings{Heterogeneous Harm Between Adaptive Optimizers}{P\'erez Gonz\'alez}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Beyond Scalar Couplings: Identifiability, Complexity and Local Certification of Heterogeneous Harm Between Adaptive Optimizers}
+
+\author{\name Eduardo P\'erez Gonz\'alez \email [e-mail to be completed by the author]\\
+       \addr [Affiliation to be completed by the author]}
+
+\editor{---}
+
+\maketitle
+
+\begin{abstract}%
+Comparisons of adaptive optimizers often share randomness between runs, and harm (the probability that a
+candidate does worse than a reference by more than a margin) has been certified as a function of one scalar
+sharing level $\rho$. We ask what can be certified when sharing is heterogeneous, $\bfrho\in[0,1]^q$.
+\emph{Impossibility:} two realizable comparisons can have the same joint cost law at every scalar level yet
+opposite heterogeneous safety, so no procedure based on scalar experiments decides correctly in both; marginal
+(Makarov) bounds are sharp in the realizable class, genuine multi-mask constraints exist, and the natural linear
+program is not sharp. \emph{Possibility:} one sample from a defensive-mixture proposal reweights to every
+predictable mask; the second moment is at most $v^d$ in the number $d$ of shared influential revelations, $v^d$
+is optimal among per-revelation importance proposals, truncation removes overlap assumptions, and boxes of
+half-width $\eta\lesssim(\kappa d)^{-1/2}$ around a scalar level are certified at a cost independent of $d$.
+\emph{Complexity:} exact maximization is NP-hard already with $d=2$ but takes $O(F2^{w+1})$ time in the
+interaction width $w$. Central steps are formalized in Lean~4. In a preregistered study on 180 new OpenML
+datasets, scalar-safe decisions were certified robust to $\pm0.10$ heterogeneity in 84--89\% of cases, and no
+heterogeneous decision flip was certified ($\HtwoK/\HtwoN$).
+\end{abstract}
+
+\begin{keywords}
+  common random numbers, partial identification, importance sampling, certification, Bayesian optimization
+\end{keywords}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+When two adaptive optimizers $A$ (a reference) and $B$ (a candidate, for example a transfer-learning variant)
+are compared on the same task, the experimenter decides how much randomness the two runs share: the initial
+design, the data splits used to score a configuration, the seeds of a noisy simulator. The amount of sharing
+changes the answer to a natural safety question: \emph{how likely is $B$ to end up worse than $A$ by more than
+$\delta$?} A companion manuscript \citep{perezgonzalez2026coupled} makes this precise for a \emph{scalar}
+coupling: every evaluation of $B$ reuses the reference value with probability $\rho$ and draws a fresh one
+otherwise, and the harm probability $h(\rho)$ is certified as a curve over $\rho\in[0,1]$.
+
+Real pipelines rarely share uniformly. Seeds may be shared early and not late, some evaluations may be cached
+and others recomputed, and the sharing level may change along the run. This paper studies the
+\emph{heterogeneous} model, in which the $t$-th influential revelation of $B$ is shared with probability
+$\rho_t$, and asks three questions:
+\begin{enumerate}[nosep]
+\item Does the complete scalar evaluation (the joint cost law for every $\rho$) determine whether the
+candidate is safe for every $\bfrho\in[0,1]^q$? (\emph{Identification.})
+\item How many simulations are needed to certify heterogeneous safety, and does the answer depend on the
+horizon $q$ or only on how much the two runs actually overlap? (\emph{Statistical complexity.})
+\item How hard is the computation that turns simulations into a certificate? (\emph{Computational
+complexity.})
+\end{enumerate}
+
+\paragraph{Contributions.} We state each contribution with its relation to known results; Table~\ref{tab:status}
+summarizes the status (proof, Lean formalization, exact enumeration, prior art) of every claim.
+\begin{itemize}[nosep]
+\item \textbf{Non-identifiability} (Section~\ref{sec:ident}). Two realizable comparisons with the same joint law of
+$(C_A,C_B)$ at every scalar level have heterogeneous worst-case harms $1/8$ and $1/12$
+(Theorem~\ref{thm:nonid}); any decision based on scalar experiments has worst-case error at least $1/2$ for
+$\alpha\in[1/12,1/8)$. Variants without a random prefix exist. That the diagonal of a multiaffine function
+depends only on stratum means is classical: it is the signature representation of system reliability
+\citep{samaniego1985,boland2001}, which holds for all coherent systems if and only if component states are
+exchangeable \citep[Theorem~4]{marichal2011signature}. What is new is realizability by adaptive optimizers with an
+identical \emph{joint} scalar law, for a coupling chosen by design and observed at every level; this differs from
+non-identification of harm from marginals in causal inference \citep{kallus2022harm}.
+\item \textbf{Partial identification} (Section~\ref{sec:partial}). Given only marginals, the Makarov bound is
+attained by a realizable comparison (Proposition~\ref{prop:makarov}), so it dominates every single-mask
+inequality, including a ``crossing'' bound $\Rhet\le\sqrt{2p_0}$ whose constant $\sqrt2$ is optimal. We give
+two genuinely multi-mask constraints (a swap identity and a sharp asymmetry bound) and show that the natural
+linear program using the scalar curve is not sharp.
+\item \textbf{Reuse and its statistical cost} (Section~\ref{sec:reuse}). One sample drawn from a defensive mixture
+proposal reweights to every chronological, spatial or predictable adaptive mask
+(Theorem~\ref{thm:com}); this is sequential importance sampling, and our contribution is the structural
+reduction and its exact conditions (the shared set must be a stopping set; a value-dependent rule is biased).
+The second moment is at most $v^d$, $v=2/(1+\pi)$ (Theorem~\ref{thm:vd}), a refinement of known tensorized
+bounds \citep[Prop.~E.1]{metelli2018pois}, \citep[Lemma~4]{liu2020curse} to adaptive proposals and to the count $d$
+of differing steps; a naive bound in terms of the proposal law of the overlap is false; and $v^d$ is a lower bound
+for every adaptive per-revelation proposal, with the constant attained (Theorem~\ref{thm:lower}); exponential
+worst cases for a fixed behaviour policy are known \citep{guo2017options}. Truncation at a predictable stopping time removes all overlap assumptions
+(Theorem~\ref{thm:trunc}).
+\item \textbf{Local certification} (Section~\ref{sec:local}). Around a scalar level $r$, the per-slot variance factor is
+$1+\kappa\eta^2$, so boxes of half-width $\eta\le(\kappa d)^{-1/2}$ are certified with
+$O(\log(1/\gamma)/\varepsilon^2)$ simulations, independent of $d$ and $q$ (Theorem~\ref{thm:box}); a two-stage
+variance-adaptive version keeps validity.
+\item \textbf{Computation} (Section~\ref{sec:comp}). Deciding $\Rhet\ge\theta$ exactly is NP-hard even when every
+episode has at most $d=2$ shared revelations, for realizable adaptive policies (Theorem~\ref{thm:hard}); the
+estimator is a sum of products and is maximized by variable elimination in $O(F2^{w+1})$.
+\item \textbf{Verification and evidence} (Sections~\ref{sec:verif}--\ref{sec:empirical}). The central identities and
+inequalities are formalized in Lean~4 with Mathlib (42 theorems, no \texttt{sorry}, standard axioms only)
+and checked by exact rational enumeration. A development pilot on data of \citet{perezgonzalez2026coupled}
+fixed the hypotheses, and a preregistered confirmatory study on 180 OpenML datasets disjoint from that corpus
+tested them.
+\end{itemize}
+
+\paragraph{What the paper does not claim.} We do not propose a new optimizer. The certificate over the whole cube
+$[0,1]^q$ remains statistically inaccessible when the runs overlap almost completely, as they do in our data
+($d\approx q$); the practically useful object is the local certificate. The confirmatory study supports
+robustness of scalar-safe decisions; it does not show that heterogeneity changes decisions in practice.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{p{4.6cm}p{1.1cm}p{1.2cm}p{1.4cm}p{4.9cm}}
+\toprule
+Result & Proof & Lean & Exact enum. & Prior art / status\\
+\midrule
+Lemma~\ref{lem:multiaffine} (representation, vertices) & yes & yes & yes & classical \citep{rosenberg1972,boros2002pseudo}\\
+Diagonal depends only on strata & yes & yes & yes & classical signatures \citep{samaniego1985,marichal2011signature}\\
+Thm~\ref{thm:nonid} (identical joint scalar law) & yes & core & yes & new as stated\\
+Prop.~\ref{prop:chrono} (chronological $\ne$ spatial) & example & -- & yes & new\\
+Prop.~\ref{prop:makarov} (Makarov realizable) & yes & -- & yes & Makarov bounds classical; realizability new\\
+Prop.~\ref{prop:crossing} (crossing, $\sqrt2$ sharp) & yes & core & yes & elementary; dominated by Makarov\\
+Props.~\ref{prop:swap}--\ref{prop:asym} (multi-mask) & yes & core & yes & not found in the literature\\
+LP not sharp ($[1/8,11/72]$ vs $1/6$) & yes & -- & -- & new\\
+Thm~\ref{thm:com} (change of measure) & yes & end-to-end & yes & sequential IS \citep{rowland2020cis,liu2020curse}\\
+Stopping-set requirement, counterexample & yes & -- & yes & new\\
+Thm~\ref{thm:vd} ($v^d$, minimax $\lambda=\frac12$) & yes & yes & yes & refines \citet{metelli2018pois,liu2020curse}; device \citep{hesterberg1995defensive}\\
+Naive $\E_Q[v^M]$ bound false & example & -- & yes & new\\
+Thm~\ref{thm:lower} (IS lower bound) & yes & yes & yes & new as stated; cf.\ \citet{guo2017options}\\
+Thm~\ref{thm:trunc} (truncation) & yes & partial & yes & optional stopping, classical tool\\
+Certificate~\eqref{eq:global} & yes & -- & coverage & inequality known \citep{maurer2003nonneg,kuzborskij2021confident}; fixed-maximizer device new\\
+Thm~\ref{thm:box} (local box) & yes & partial & yes & new as stated\\
+Variance-adaptive certificate & yes & -- & coverage & new as stated\\
+Thm~\ref{thm:hard} (NP-hard, $d=2$) & yes & -- & yes & PBO hardness classical; $d=2$ realizable new\\
+Variable elimination $O(F2^{w+1})$ & yes & -- & yes & classical\\
+Confirmatory H3$'$, H5a, H5b & -- & -- & -- & preregistered, supported\\
+\bottomrule
+\end{tabular}
+\caption{Status of every claim. ``Core'': the combinatorial or algebraic core is formalized, not the probabilistic
+modelling step; ``coverage'': validated by simulation in exact worlds. Supplement~\ref{s:lean} lists Lean
+names.}\label{tab:status}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Setting}\label{sec:setting}
+
+\paragraph{Worlds and policies.} A finite catalogue $\mathcal X$ of configurations is given. Two independent random
+fields $X=(X_j)_{j\in\mathcal X}$ (reference) and $Z=(Z_j)$ (fresh) have independent coordinates with laws $P_j$
+on a finite set. A common random element $U$ (the shared initial design and its observations, shared seeds) is
+independent of $(X,Z)$. Policy $A$ is deterministic given $U$ and reads values of $X$; its \emph{trace}
+$\Tr_A=(J^A_1,X_{J^A_1},J^A_2,\dots)$ determines its cost $C_A$. Policy $B$ is deterministic given $U$ and its
+own history. At its $t$-th \emph{new} revelation (first read of a configuration) it chooses
+$J_t=\pi_B(U,\mathcal F^B_{t-1})$ and observes $Y_{J_t}=X_{J_t}$ if $M_t=1$ and $Y_{J_t}=Z_{J_t}$ if $M_t=0$. A
+revisit returns the first realization. Only the first $q$ revelations can influence $C_B$. Harm at margin
+$\delta$ is $D=\ind\{C_B-C_A>\delta\}$.
+
+\paragraph{Coupling models.} In the \emph{chronological heterogeneous} model the coins $M_t\sim\Ber(\rho_t)$ are
+independent of each other and of $(U,X,Z)$; in the \emph{spatial} model the coin is attached to the configuration
+$J_t$; the \emph{scalar} model is $\rho_t\equiv\rho$. For a deterministic mask $m\in\{0,1\}^q$ let
+$a_m=\P(D=1\mid \mathrm{do}(M=m))$. The harm surface, its diagonal and the two worst cases are
+\[
+H(\bfrho)=\P_{\bfrho}(D=1),\qquad h(\rho)=H(\rho\ind),\qquad \Rhet=\sup_{\bfrho\in[0,1]^q}H(\bfrho),\qquad
+\Rhom=\sup_{\rho\in[0,1]}h(\rho).
+\]
+The \emph{scalar evaluation} of a comparison is the family of joint laws of $(C_A,C_B)$ under $\rho\ind$,
+$\rho\in[0,1]$; it contains $h$ for every $\delta$, the marginals and every mean difference.
+
+\paragraph{Instantiation.} In \citet{perezgonzalez2026coupled} the budget is $T=15$ evaluations, the shared prefix
+has $p=3$ configurations, the policies never repeat a query and the cost (mean simple regret over evaluations
+$4,\dots,15$) depends on the configurations chosen, not on the value observed in the last one; hence $q=T-p-1=11$.
+The original coupling is spatial; with a common $\rho$ it is equivalent in law to the chronological one, but not
+with heterogeneous $\bfrho$ (Proposition~\ref{prop:chrono}).
+
+\begin{lemma}[Multiaffine representation; vertex reduction]\label{lem:multiaffine}
+$H(\bfrho)=\sum_{m\in\{0,1\}^q}a_m\prod_t\rho_t^{m_t}(1-\rho_t)^{1-m_t}$. Consequently $\Rhet=\max_ma_m$, and on any
+box $\prod_t[l_t,u_t]$ the extrema of $H$ are attained at the $2^q$ vertices of the box. The diagonal is
+$h(\rho)=\sum_{k=0}^q\binom qk\rho^k(1-\rho)^{q-k}b_k$ with stratum means $b_k=\binom qk^{-1}\sum_{|m|=k}a_m$, so the
+map $a\mapsto h$ has a kernel of dimension $2^q-q-1$.
+\end{lemma}
+\begin{proof}
+The coins are independent of $(U,X,Z)$, so $\P(D=1\mid M=m)=a_m$ and the law of total probability gives the
+formula. $H$ is affine in each coordinate, hence its extrema over a box are at vertices
+\citep{rosenberg1972,boros2002pseudo}. Grouping masks by $|m|$ gives the Bernstein form; $a\mapsto b$ is onto
+$\mathbb R^{q+1}$.
+\end{proof}
+The adaptivity of the policies only affects the coefficients $a_m$. The stratum means $b_k$ are exactly the
+coefficients certified in \citet{perezgonzalez2026coupled}.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Non-identifiability from scalar experiments}\label{sec:ident}
+
+\begin{theorem}[Non-identifiability]\label{thm:nonid}
+Let $X_1,X_2,Z_1,Z_2$ be i.i.d.\ uniform on $\{0,\dots,5\}$, $U\sim\Ber(1/2)$ shared, $\delta=0$, and let both
+policies read coordinates $1,2$ in this order. In World~1, $C_A=\ind\{X_{1+U}\ge3\}$ and $C_B=\ind\{Y_{1+U}=3U\}$;
+World~2 differs only in $C_B=\ind\{Y_{2-U}=3U\}$. Then
+\begin{enumerate}[nosep]
+\item for every $\rho\in[0,1]$ the joint law of $(C_A,C_B)$ under the scalar coupling $\rho\ind$ is the same in
+both worlds (and $h\equiv1/12$);
+\item $\Rhet=1/8$ in World~1 and $\Rhet=1/12$ in World~2 (Table~\ref{tab:exact});
+\item for $\alpha\in[1/12,1/8)$, every (possibly randomized) rule that decides ``$\Rhet\le\alpha$'' as a function
+of the scalar evaluation has error probability at least $1/2$ in one of the two worlds, with equality for the
+rule that accepts with probability $1/2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(2) In World~1 with $U=0$, harm means $Y_1=0$ and $X_1<3$: probability $1/6$ if the slot is kept and
+$\frac16\cdot\frac12$ if refreshed, i.e.\ $\frac1{12}+\frac{\rho_1}{12}$. With $U=1$, harm means $Y_2=3$ and
+$X_2<3$: impossible if kept, $\frac1{12}$ if refreshed, i.e.\ $\frac1{12}-\frac{\rho_2}{12}$. Averaging,
+$H=\frac1{12}+\frac{\rho_1-\rho_2}{24}$, maximized at $(1,0)$. In World~2, $C_B$ reads the coordinate that $C_A$
+does not read, so $a_m\equiv1/12$. (1) The joint law under $\rho\ind$ is a polynomial of degree at most $2$ in
+$\rho$; exact rational enumeration shows equality at $5$ distinct levels, hence everywhere. (3) The rule sees the
+same object in both worlds; if it accepts with probability $p$, its errors are $p$ in World~1 and $1-p$ in
+World~2.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\input{generated/tab_exact.tex}
+\caption{Mask coefficients of the two worlds of Theorem~\ref{thm:nonid} (exact). The stratum means coincide
+($b_0=b_1=b_2=1/12$), hence the scalar curves coincide; Figure~\ref{fig:nonid}.}\label{tab:exact}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nonidentifiability.pdf}
+\caption{Left: harm surface of World~1; the scalar couplings explore only the diagonal, on which $H\equiv1/12$.
+Right: both worlds have the same scalar curve, but only World~2 is safe at $\alpha=0.10$ for every
+heterogeneous coupling.}\label{fig:nonid}
+\end{figure}
+
+\paragraph{Without a random prefix, and crossing a practical threshold.} An exhaustive search over binary costs
+on three-valued fields (none exists with two values) gives a prefix-free pair with
+$a_{00}=a_{11}=2/9$, $a_{10}=4/27$, $a_{01}=8/27$ versus $a\equiv2/9$, again with identical joint scalar
+laws; adding to $A$ a private five-valued read yields $h\equiv4/45\approx0.089$ in both worlds and
+$\Rhet=16/135\approx0.119$ versus $4/45$, so the decision at $\alpha=0.10$ differs (Supplement~\ref{s:prefixfree}).
+
+\paragraph{With Bayesian optimizers.} With the archived GP-EI and transfer-mixture policies of
+\citet{perezgonzalez2026coupled} on $120$ enumerable micro-worlds ($q=3$), $\Rhet>\Rhom$ occurred in 6 worlds,
+with a largest gap of $0.0154$; for every $\alpha$ in such a gap the scalar and heterogeneous decisions differ,
+but no flip at $\alpha=0.10$ occurred in this family (Supplement~\ref{s:gp}).
+
+\begin{proposition}[Chronological and spatial models differ]\label{prop:chrono}
+There are adaptive comparisons whose chronological and spatial models have the same diagonal but different
+heterogeneous suprema ($11/32$ versus $5/16$); neither family of vertices contains the other.
+\end{proposition}
+The example is found by exact enumeration (Supplement~\ref{s:chrono}). Masks that depend on the history of $B$
+contain both families; Section~\ref{sec:reuse} reweights to all of them from one sample.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{What scalar and marginal information can identify}\label{sec:partial}
+
+Everything in this section is conditional on $U=u$ and averaged afterwards. Let $F_A,F_B$ be the laws of
+$C_A$ and $C_B$; they do not depend on the mask (Lemma~\ref{lem:invariance} in the supplement: at each
+revelation, $X_{J_t}$ and $Z_{J_t}$ are independent of $B$'s history and have the same law). Let $p_0=a_{\mathbf
+0}$ be the harm with fully independent runs and $\Mk^\pm(F_A,F_B)$ the supremum and infimum of $\P(C_B-C_A>\delta)$
+over couplings with these marginals \citep{makarov1981,frank1987best,fan2010sharp}.
+
+\begin{proposition}[Makarov is sharp in the realizable class]\label{prop:makarov}
+For finitely supported $F_A,F_B$ with rational masses and any $\delta$, there is a realizable comparison
+($q=1$, no prefix) with these marginals whose keep-all mask attains $\Mk^+$ exactly (and another attaining
+$\Mk^-$). Hence, given marginals only, $\Rhet\le\E_U\,\Mk^+(F_{A\mid U},F_{B\mid U})$ is the best possible bound,
+and it dominates every inequality that constrains one mask at a time.
+\end{proposition}
+\begin{proof}
+Take an extremal coupling $\pi$, let $K$ be a common denominator of its masses and $X_0$ uniform on
+$\{0,\dots,K-1\}$, split into blocks of size $K\pi(a,b)$. Policy $A$ reads $X_0$ and pays $a$ on its block;
+$B$ reads $X_0$ at slot $1$ and pays $b$. Keeping the slot realizes $\pi$.
+\end{proof}
+
+\begin{proposition}[Crossing bound]\label{prop:crossing}
+For every mask, $a_m(u)^2\le2p_0(u)$; hence $\Rhet\le\min\{1,\sqrt{2p_0}\}$. The constant $\sqrt2$ cannot be
+improved, and the bound is dominated by $\Mk^+$.
+\end{proposition}
+\begin{proof}
+Let $(A_i,B_i)$, $i=1,2$, be independent copies of $(C_A,C_B)$ under $m$ given $u$. If $B_1>A_1+\delta$ and
+$B_2>A_2+\delta$, then $B_1>A_2+\delta$ or $B_2>A_1+\delta$ (otherwise adding the four inequalities is
+contradictory). $(A_2,B_1)$ has the product of the marginals, which is the law under $m=\mathbf0$, so
+$a_m^2\le2p_0$. Optimality and domination are shown in Supplement~\ref{s:crossing}.
+\end{proof}
+The bound needs a single scalar, $p_0=h(0)$, but it is informative only when $p_0$ is tiny ($p_0\le0.005$ to
+certify $0.10$). A symmetric argument gives a \emph{reverse crossing} bound
+$a_m\ge p_0-\frac12(1-\max(\tau_A,\tau_B))$ with $\tau$ the collision probabilities.
+
+\paragraph{Multi-mask constraints.} Single-mask information cannot beat Makarov, so any improvement must couple
+masks. Two such constraints hold for adaptive policies.
+\begin{proposition}[Swap identity]\label{prop:swap}
+Let $A_1=C_A(X)$, $A_2=C_A(Z)$ and $B$ the candidate cost under mask $m$. Then
+$a_m+a_{\bar m}=\P(B>A_1\wedge A_2+\delta)+\P(B>A_1\vee A_2+\delta)$, where $\bar m$ is the complementary mask.
+\end{proposition}
+\begin{proposition}[Asymmetry bound]\label{prop:asym}
+For $q=2$, binary costs and harm $\{B=1,A=0\}$, with $r=\P(B=1\mid u)$: $|a_{10}-a_{01}|\le r(1-r)$, also for
+adaptive $B$, and the bound is sharp.
+\end{proposition}
+Proofs are in Supplement~\ref{s:multimask}. Combining per-mask Makarov bounds, the swap pairs and the stratum
+sums of the scalar curve gives a valid linear program. It is \emph{not sharp}: for the information class of
+Theorem~\ref{thm:nonid} it equals $1/6$ while the asymmetry bound shows
+$\frac18\le\sup\{\Rhet\}\le\frac{11}{72}<\frac16$. On $240$ random adaptive trees and $40$ GP micro-worlds all
+bounds were valid; Makarov beat the Bernstein-stratum bound in $214$ of $233$ trees, and the linear program beat
+every marginal bound in only $12$. On real data (development panel of \citealp{perezgonzalez2026coupled}),
+Makarov bounds with DKW bands certified nothing ($0/157$ datasets). \textbf{Conclusion:} certifying
+heterogeneous safety requires observing individual masks, which is what the next section makes affordable.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{One sample for all masks: reuse and its statistical cost}\label{sec:reuse}
+
+Run $A$ on $X$ and let $S_A$ be the \emph{shared set}: the configurations whose reference value $B$ may reuse.
+For $B$'s $t$-th revelation let $s_t=\ind\{J_t\in S_A\}$ and $M=\sum_ts_t$ (the overlap). The proposal $Q_\lambda$
+draws $Y_{J_t}\sim\lambda\delta_{X_{J_t}}+(1-\lambda)P_{J_t}$ if $s_t=1$ and $Y_{J_t}\sim P_{J_t}$ otherwise. With
+$x=X_{J_t}$ and $\pi=P_{J_t}(x)$ the local weights are
+\[
+w_t(1;y)=\frac{\ind\{y=x\}}{\lambda+(1-\lambda)\pi},\qquad
+w_t(0;y)=\frac{P_{J_t}(y)}{\lambda\ind\{y=x\}+(1-\lambda)P_{J_t}(y)},\qquad
+W_m=\prod_{t:s_t=1}w_t(m_t).
+\]
+These weights marginalize the latent coin (they are conditional expectations of the coin-level weights).
+
+\begin{definition}[Stopping shared set]
+$S_A$ is a stopping set if, for each $u$, membership in $S_A$ and the value of $C_A$ are determined by the
+values on $S_A$, read by a decision tree that reads only $S_A$. All reads of $A$ form a stopping set; so do all
+reads but the last when $C_A$ does not depend on the last observed value.
+\end{definition}
+
+\begin{theorem}[Change of measure]\label{thm:com}
+If $S_A$ is a stopping set and $B$ never revisits, then for every deterministic mask $m$,
+$a_m=\E_{Q_\lambda}[DW_m]$ and $\E_{Q_\lambda}[W_m]=1$. The same holds for spatial masks, for every predictable
+adaptive mask $\nu(t,J_t,\mathcal F^B_{t-1})$, and for heterogeneous coins, with $w_t(\bfrho)=\rho_tw_t(1)+(1-\rho_t)w_t(0)$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Condition on $\G_0=\sigma(U,\Tr_A)$, the trace of $A$, \emph{not} the full field $X$, and let
+$\G_t=\G_0\vee\sigma(Y_{J_1},\dots,Y_{J_t})$. $D$ is $\G_q$-measurable and $s_t$ is $\G_{t-1}$-measurable. Under the
+mask law, the conditional law of $Y_{J_t}$ is $\delta_{X_{J_t}}$ or $P_{J_t}$ when $s_t=1$, and $P_{J_t}$ when
+$s_t=0$: in the latter case $X_{J_t}$ is not in the trace, the event $\{J_t\notin S_A\}$ does not depend on it
+(stopping set) and $B$ does not revisit, so it is independent of $\G_{t-1}$. The proposal agrees with the target
+off the shared slots, so the Radon--Nikodym derivative on $\G_q$ is $W_m$. Full proof in
+Supplement~\ref{s:com}; formalized end-to-end in Lean (Section~\ref{sec:verif}).
+\end{proof}
+\noindent Two conditions are essential. Conditioning on the full field breaks the cancellation at non-shared
+slots. A value-dependent shared set (``$X_j$ influences $C_A$ on this path'') is not a stopping set and biases
+the identity in both directions; an exact counterexample gives $3/8$ instead of $1/2$
+(Supplement~\ref{s:stopping}). The identity is an instance of sequential importance sampling
+\citep{rowland2020cis,liu2020curse}; what is specific here is that, under refreshing, the targets of all masks
+differ from each other only at shared revelations.
+
+\begin{theorem}[Second moment]\label{thm:vd}
+Let $\lambda=1/2$ and suppose $M\le d$ $Q$-a.s. Then $\E_Q[W_m^2]\le\prod v(X_{J_s})\le v_{\max}^d$ for every
+mask, where $v(x)=2/(1+P(x))$; for uniform marginals on $R$ values, $v_R=2R/(R+1)$. Moreover, $\lambda=1/2$ is the
+unique minimizer of $\max\{\E[w(0)^2],\E[w(1)^2]\}$ over \emph{all} one-revelation proposals, with value
+$2/(1+\pi)$.
+\end{theorem}
+\begin{proof}
+With $\lambda=1/2$, $\E_Q[w_t(m_t)^2\mid\G_{t-1}]=v(X_{J_t})$ if $s_t=1$ and $1$ otherwise; both are predictable,
+so $W_{m,t}^2/\prod_{s\le t,s_s=1}v(X_{J_s})$ is a martingale with initial value $1$. For the minimax claim, a
+proposal with mass $p$ at $x$ has $V_1=1/p$ and, by Cauchy--Schwarz off $x$,
+$V_0\ge\pi^2/p+(1-\pi)^2/(1-p)$; if $p>(1+\pi)/2$ then
+$(1+\pi)[\pi^2(1-p)+(1-\pi)^2p]-2p(1-p)=2(p-\frac{1+\pi}2)(p-\pi^2)\ge0$.
+\end{proof}
+\noindent The defensive mixture is a known device \citep{hesterberg1995defensive,owen2000safe}, and
+$\E_Q[W^2]$ is the exponential of the R\'enyi divergence of order two \citep{cortes2010learning,metelli2018pois}, so the
+minimax claim reduces to a short computation. The product bound is the tensorization of
+\citet[Prop.~E.1]{metelli2018pois} and \citet[Lemma~4]{liu2020curse}; our version allows proposals and targets that
+depend on the whole past and counts only the $d$ revelations at which target and proposal differ. That the
+coin-marginalized weights have a smaller second moment than coin-level weights is an instance of conditional
+importance sampling \citep[Prop.~4.2]{rowland2020cis}; note that we condition the single full weight, which is
+always beneficial, whereas conditioning terms of a sum separately need not be \citep[Lemma~2]{liu2020curse}. The natural
+substitution $\E_Q[W_m^2]\le\E_Q[v^M]$ is \emph{false}: tilting by $W^2$ changes the law of $M$. When $A$ and $B$
+run the same tree on three-valued fields, $\E_Q[W^2]=9/4=v^2>25/12=\E_Q[v^M]$ for the masks $(1,\cdot)$
+(Supplement~\ref{s:naive}); this ``shadowing'' is the empirically relevant regime.
+
+\begin{theorem}[Lower bound for importance sampling]\label{thm:lower}
+Consider a world in which all $d$ revelations of $B$ are shared on every path and the reference value has mass
+$\pi$. For \emph{any} per-revelation proposal $Q_t(\cdot\mid\text{past})$, adaptive and not necessarily a mixture,
+that dominates the targets,
+\[
+\max_{m\in\{0,1\}^d}\E_Q[W_m^2]\ \ge\ \Big(\frac{2}{1+\pi}\Big)^d,
+\]
+with equality for the mixture with $\lambda=1/2$.
+\end{theorem}
+\begin{proof}
+Let $\mu$ be the product law on masks with $\mu_0=\frac1{2(1+\pi)}$ and $\mu_1=1-\mu_0$. On each path,
+$\sum_m\mu(m)W_m^2=\prod_t(\mu_0w_t(0)^2+\mu_1w_t(1)^2)$. Conditionally on the past, the expectation of the
+$t$-th factor is $\mu_0V_0(Q_t)+\mu_1V_1(Q_t)\ge2/(1+\pi)$, by Cauchy--Schwarz off $x$ and the identity
+$(1+\pi)^2(1-p)+(1-\pi)^2p-4p(1-p)=(1+\pi-2p)^2$. Iterating gives
+$\sum_m\mu(m)\E_Q[W_m^2]\ge v^d$, and the maximum exceeds the $\mu$-average.
+\end{proof}
+\noindent Consequently, if $D$ is independent of everything with $\P(D=1)=a$, some mask has mean squared error at
+least $(av^d-a^2)/n$: within importance sampling, the $v^d$ dependence is unavoidable, and marginalizing the coin is
+what brings it down from $2^d$. Related results show that, for a fixed behaviour policy, some evaluation policy
+has $\Omega(2^H)$ error \citep[Theorems~1--2]{guo2017options}; Theorem~\ref{thm:lower} instead lower-bounds every
+proposal, adaptive ones included, with the exact constant. A lower bound for arbitrary experiments and estimators in
+the realizable class, in the spirit of the Cram\'er--Rao bound of \citet[Theorem~2]{jiang2016dr}, is open
+(Section~\ref{sec:discussion}).
+
+\begin{theorem}[Truncation at a predictable time]\label{thm:trunc}
+Let $L^{(d)}_m=\E_Q[DW_m\ind\{M\le d\}]$ and $U^{(d)}_m=L^{(d)}_m+\E_Q[W^{(d)}_m\ind\{M>d\}]$, where $W^{(d)}$ stops the
+product before the $(d+1)$-st shared revelation. Then $L^{(d)}_m\le a_m\le U^{(d)}_m$ and
+$U^{(d)}_m-L^{(d)}_m=\P_m(M>d)$.
+\end{theorem}
+\begin{proof}
+Split $a_m$ on $\{M\le d\}$ and $\{M>d\}$. The first part is $L^{(d)}_m$ by Theorem~\ref{thm:com}. The second
+lies in $[0,\P_m(M>d)]$. The time $\tau$ of the $(d+1)$-st shared query is detected before its value is revealed
+($s_t$ is predictable), $\{M>d\}\in\G_{\tau-1}$ and the derivative on the stopped $\sigma$-field is $W^{(d)}$.
+\end{proof}
+
+\paragraph{A one-sided certificate without a union over masks.} For safety only upper bounds are needed.
+Let $m^\star\in\arg\max_ma_m$ (fixed, unknown) and $\hat U_m$ the empirical version of $U^{(d)}_m$. The summands are
+non-negative with second moment at most $v^d$, so the lower-tail inequality for non-negative variables
+\citep{maurer2003nonneg}, \citep[Lemma~2]{kuzborskij2021confident} at the fixed $m^\star$ gives, with probability at least $1-\gamma$,
+\begin{equation}\label{eq:global}
+\Rhet\ \le\ \max_m\hat U_m+\sqrt{2v^d\log(K/\gamma)/n},
+\end{equation}
+with $K$ pre-specified depths $d$. The radius does not depend on $m$, which is what makes the certificate compatible
+with the factorized maximization of Section~\ref{sec:comp}; no range term appears. One-sided bounds of this kind
+are standard in off-policy evaluation \citep{thomas2015hcope,kuzborskij2021confident}, where selection among $N$
+candidates is handled by a union bound; the fixed-maximizer argument removes the union over $2^q$ masks. This is a statement about \emph{validity}: the excess
+$\max_m\hat U_m-\Rhet$ is driven by the heavy upper tail, and bounding it requires the range (Supplement~\ref{s:precision}).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Local certification around a scalar level}\label{sec:local}
+
+On our data $d\approx q$ and \eqref{eq:global} is vacuous with thousands of episodes. The practical question is
+usually narrower: \emph{does a scalar conclusion at level $r$ survive moderate heterogeneity?}
+
+\begin{theorem}[Box certificate]\label{thm:box}
+Let the proposal have $\lambda=r\in(0,1)$ and $W_{\bfrho}=\prod_{t:s_t=1}[\rho_tw_t(1)+(1-\rho_t)w_t(0)]$.
+\begin{enumerate}[nosep]
+\item $\E_Q[DW_{\bfrho}]=H(\bfrho)$, and $\hat H(\bfrho)=\frac1n\sum_iD_iW_{i,\bfrho}$ is the multiaffine extension of
+the $\hat a_m$.
+\item $\E_Q[w_t(\rho_t)^2\mid\G_{t-1}]=1+(\rho_t-r)^2\kappa(\pi,r)$ with
+$\kappa(\pi,r)=\frac{(1-\pi)^2}{r+(1-r)\pi}+\frac{1-\pi}{1-r}$; for $r=\frac12$ and uniform marginals,
+$\kappa=4(R-1)/(R+1)\le4$. Hence $\E_Q[W_{\bfrho}^2]\le(1+\kappa\eta^2)^d$ on $B_\eta=\prod_t[r-\eta,r+\eta]$ if
+$M\le d$.
+\item With probability at least $1-\gamma$,
+$\sup_{B_\eta}H\le\max_{\bfrho\in\mathrm{vert}(B_\eta)}\hat H(\bfrho)+\sqrt{2(1+\kappa\eta^2)^d\log(1/\gamma)/n}$.
+If $\eta^2\le1/(\kappa d)$ the factor is at most $e$, and $n=O(\log(1/\gamma)/\varepsilon^2)$ suffices for a
+radius $\varepsilon$, independently of $d$ and $q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) At a shared slot the target with the coin marginalized is $\rho_t\delta_x+(1-\rho_t)P$, whose ratio to the
+proposal is $\rho_tw(1)+(1-\rho_t)w(0)$; apply Theorem~\ref{thm:com}. (2) Target minus proposal is
+$(\rho_t-r)(\delta_x-P)$, so the conditional second moment is $1+(\rho_t-r)^2\sum_y(\delta_x-P)^2(y)/Q_r(y)$, and the
+sum equals $\kappa$. The product bound follows as in Theorem~\ref{thm:vd}. (3) $H$ is multiaffine, so its supremum
+on the box is at a vertex (Lemma~\ref{lem:multiaffine}); apply Maurer's inequality at that fixed vertex.
+\end{proof}
+\noindent With $r=\eta=\frac12$ (the whole cube) the factor is $1+\kappa/4=v_R$ and Theorem~\ref{thm:vd} is recovered.
+The certifiable radius is therefore $\eta\asymp(\kappa d)^{-1/2}$; beyond it the cost grows like
+$(1+\kappa\eta^2)^d$. Near a fully shared level ($r=0.9$) $\kappa$ is about $10$ and the radius shrinks
+accordingly, as observed in Section~\ref{sec:empirical}.
+
+\paragraph{Variance-adaptive certificate.} With rare harm the worst-case factor is very conservative. Let
+$m_4(\pi,r,\rho)=\frac{(\rho+(1-\rho)\pi)^4}{(r+(1-r)\pi)^3}+\frac{(1-\rho)^4(1-\pi)}{(1-r)^3}$ be the local fourth
+moment. A first Maurer bound on $Y=DW_{\bfrho}^2$ at the fixed maximizing vertex gives, with probability
+$1-\gamma/2$, an upper bound $\hat s^2$ of $\E[DW^2_{\bfrho^\star}]$ (capped by $(1+\kappa\eta^2)^d$), and the
+certificate $\max_{\rm vert}\hat H+\sqrt{2\hat s^2\log(2K/\gamma)/n}$ is valid with probability $1-\gamma$ (union of
+the two events). In exact worlds it had no coverage failure in $25{,}200$ certificates (Section~\ref{sec:verif}),
+and on real data it roughly halves the certificate.
+
+\paragraph{Two-sided intervals.} A lower bound $L(\eta)$ for $\sup_{B_\eta}H$ uses Bernstein's inequality at the
+empirical maximizing vertex with an \emph{a priori} range $b(\eta)=\prod\max(w(0),w(1))$ on the box
+(Supplement~\ref{s:precision}). A \emph{certified heterogeneous flip} at level $r$ is
+$\mathrm{UCB}(h(r))\le\alpha<L(\eta)$: the scalar decision is certified safe but some heterogeneous coupling in
+the box is certified unsafe.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Computation}\label{sec:comp}
+
+The estimator is additive over episodes: $\hat H(m)=\sum_ic_i\prod_{t\in S_i}w_{it}(m_t)$, with $S_i$ the shared slots
+of episode $i$. Its maximum over masks (or box vertices) is a max-sum problem on a factor graph.
+
+\begin{theorem}[Hardness with overlap two]\label{thm:hard}
+Deciding $\Rhet\ge\theta$ is NP-hard for realizable comparisons given as polynomial-size decision DAGs with a
+common prefix and binary uniform fields, even when every path has at most $d=2$ shared revelations. Maximizing
+the estimator $\hat H$ with admissible weights is NP-hard under the same restriction.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Reduction from MAX-CUT \citep{garey1976simplified}. The prefix selects an edge gadget (an XOR of two shared reads, contributing
+$(1-m_am_b)/4$) or a vertex gadget (contributing $(1+m_v)/4$); weighting edges by $1/(2|E|)$ and vertices by
+$\deg(v)/(4|E|)$ cancels linear terms and gives $a_m=\frac14+\mathrm{cut}(m)/(16|E|)$ for every chronological mask.
+Details and exact verification on random graphs in Supplement~\ref{s:hard}.
+\end{proof}
+\noindent The scope matters: hardness is for exact computation (or precision $O(1/|E|)$). In these instances
+$\Rhet\in[9/32,5/16]$, so constant additive approximation is trivial; a statistical--computational separation at
+constant precision is open. Validity is never lost computationally: any upper bound on the maximum (an interrupted
+branch-and-bound) yields a valid, if looser, certificate.
+
+\begin{proposition}[Variable elimination]
+With an elimination order of induced width $w$, the maximum of $\hat H$ is computed exactly in time
+$O(F2^{w+1})$ and memory $O(2^{w+1})$, with $F\le\min(n,\#\text{scopes})$ factors.
+\end{proposition}
+\noindent This is standard bucket elimination \citep{dechter1999bucket}; we include it because it combines with \eqref{eq:global}: the
+radius does not depend on $m$, so $N_{\rm sim}=\lceil2v^d\log(K/\gamma)/\varepsilon^2\rceil$ for validity and
+$T_{\rm solve}=O(F2^{w+1})$. On the real comparisons ($q=11$, $w=10$) the maximization takes milliseconds; with
+unstructured overlap and $q\gtrsim24$ the induced width exceeds $22$ and only a branch-and-bound upper bound is
+available (Supplement~\ref{s:scal}).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Formal verification and exact validation}\label{sec:verif}
+
+\paragraph{Lean.} We formalized the central identities and inequalities in Lean~4.19 \citep{demoura2021lean4} with
+Mathlib \citep{mathlib2020} (17 files;
+\texttt{lake build} succeeds; no \texttt{sorry}, \texttt{admit} or user axioms; \texttt{\#print axioms} reports
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all 42 listed theorems). This includes
+Lemma~\ref{lem:multiaffine}, the counting core of Theorem~\ref{thm:nonid} (enumeration of $2\cdot6^4$ outcomes),
+the decision-error bound, the crossing, swap, reverse-crossing and asymmetry cores, the minimax and local second
+moments, Theorem~\ref{thm:com} \emph{end to end} for the default shared set (a deferred-decision lemma for adaptive
+reads of a product field, the two-field model, freshness of reads and the kernel identities), the martingale
+bound of Theorem~\ref{thm:vd}, the recursion of Theorem~\ref{thm:lower}, the truncation sandwich and the
+branch-and-bound dominance. Not formalized: the concentration inequalities, the identification of the product
+law with full refreshing in Proposition~\ref{prop:crossing}, the stopped/unstopped chaining in
+Theorem~\ref{thm:trunc}, and the hardness reduction. Supplement~\ref{s:lean} maps every theorem to its Lean
+name.
+
+\paragraph{Exact enumeration.} Every new identity was first checked in rational arithmetic with zero discrepancies:
+6{,}000 change-of-measure checks on 300 random worlds (uniform and non-uniform marginals,
+$\lambda\in\{\frac14,\frac12,\frac34\}$), 22{,}800 truncation cases, 2{,}250 asymmetry cases (maximum ratio exactly $1$),
+400 branch-and-bound instances and 450 variable-elimination instances against brute force.
+
+\paragraph{Coverage.} On 21 worlds with exactly known risk (18 adaptive trees with null, mixed and full overlap
+and 3 GP worlds), 200 repetitions at two sample sizes gave 0 failures in 8{,}400 global, 8{,}400 local and 8{,}400
+two-sided certificates, and 0 failures in 25{,}200 variance-adaptive local certificates.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Empirical study}\label{sec:empirical}
+
+\subsection{Design}
+We use the frozen setting of \citet{perezgonzalez2026coupled} without modification: utility tables $U[x,r]$ over a
+fixed catalogue with $R=10$ evaluation replicates (panel P1: SVC with balanced accuracy for classification; panel P3:
+SVR with clipped $R^2$ for regression), budget $15$, prefix $3$, the archived GP-EI reference, the transfer mixture
+and an ICM (multi-task GP, weight $0.5$) candidate, the ``nearest'' source rule and $\delta=0.005$. For each
+dataset, arm and centre $r\in\{0.5,0.9\}$ we draw $3{,}000$ episodes from the proposal with $\lambda=r$. The scalar
+decision at $\rho=r$ uses one-sided Clopper--Pearson bounds \citep{clopper1934} of $h(r)$ (the proposal has the law of the scalar
+coupling at $r$); robustness at $\eta$ means $U(\eta)\le\alpha=0.10$ for the variance-adaptive box certificate;
+$\gamma=0.05$ per certificate, with a union over the grid $\eta\in\{0.05,\dots,0.25\}$.
+
+\paragraph{Development pilot (exploratory).} On 36 random datasets of P1 (data already analysed in
+\citealp{perezgonzalez2026coupled}), robustness at $\pm0.10$ was certified for 25 of 30 scalar-safe datasets
+(transfer) and 27 of 30 (ICM); the global and Lipschitz comparators certified none; no heterogeneous flip was
+certified ($0/192$); and robustness was markedly lower on datasets whose scalar decision changed between $\rho=0$
+and $\rho=1$. A hypothesis that the certified radius is explained by the overlap $M$ was not supported and was
+withdrawn. These results fixed the hypotheses below; they are not confirmatory.
+
+\subsection{Preregistered confirmation}
+\paragraph{Protocol.} Before any confirmatory data were accessed we froze the protocol, the hypotheses, the
+analysis plan and SHA-256 hashes of all code. Hypotheses (one-sided exact binomial tests against $p_0=0.6$, Holm
+\citep{holm1979} at level $0.05$): \textbf{H3$'$} (primary) among classification datasets whose scalar decision at $\rho=\frac12$
+is certified safe, the proportion certified robust at $\eta=0.10$ exceeds $p_0$ (transfer arm); \textbf{H5a} the
+same for ICM; \textbf{H5b} the same on the regression panel (transfer). \textbf{H2} (descriptive): frequency of
+certified heterogeneous flips with an exact 95\% interval. \textbf{E1} (exploratory): robustness with versus without
+a scalar endpoint flip. The power analysis from the pilot required at least 75 datasets per panel.
+
+\paragraph{Data.} The confirmatory datasets are new OpenML datasets \citep{vanschoren2014openml} selected by a frozen
+seeded rule, disjoint from the development corpus. Four pre-outcome deviations are recorded in the repository: two
+tightened the exclusion of copies of development datasets (by derived name and by content, after the first runs
+accepted re-uploads), one isolated each dataset build in a subprocess after a native crash of a Parquet reader, and
+one fixed the JSON serialization of the analysis output, which failed before printing anything. None changed a test,
+threshold or estimator. Table~\ref{tab:selection} gives the selection flow.
+
+\begin{table}[t]
+\centering\small
+\input{generated/tab_selection.tex}
+\caption{Confirmatory selection (frozen rule, seed 20261217).}\label{tab:selection}
+\end{table}
+
+\paragraph{Results.} All three hypotheses are supported (Table~\ref{tab:hyp}, Figure~\ref{fig:confirm}); the
+confirmatory proportions ($0.84$--$0.89$) are in the range of the pilot ($0.83$--$0.90$). No certified heterogeneous
+flip occurred in $\HtwoK$ of $\HtwoN$ combinations (two panels $\times$ two arms $\times$ two centres $\times$ 90
+datasets), exact 95\% interval $[0,\HtwoHi]$. Each certificate has error at most $\gamma$ for its own curve, not
+simultaneously across datasets; the hypotheses concern frequencies of certificates and would hold even if $5\%$ of
+them were wrong.
+
+\begin{table}[t]
+\centering\small
+\input{generated/tab_hypotheses.tex}
+\caption{Confirmatory tests (one-sided exact binomial against $p_0=0.6$, Holm over the three).}\label{tab:hyp}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/confirm_robustness.pdf}
+\caption{Proportion of scalar-safe datasets certified robust in the box of half-width $\eta$ around
+$\rho=\frac12\ind$ (confirmatory data, centre $r=0.5$). The tests are at $\eta=0.10$.}\label{fig:confirm}
+\end{figure}
+
+\paragraph{Pre-specified descriptives.} Table~\ref{tab:desc} reports all panels, arms and centres. The truncated
+global certificate and a Lipschitz comparator ($\mathrm{UCB}+q\eta$) certified nothing. At centre $0.9$ robustness
+at $0.10$ dropped to $8$--$13$ datasets per cell, with $46$--$76$ inconclusive, as predicted by the larger $\kappa$.
+As a sanity check, the empirical mean of $W$ for the all-refresh and all-keep masks had median $0.94$--$1.03$ at
+$r=0.5$; at $r=0.9$ the all-refresh mask is not estimable (median $0.05$--$0.22$, maximum $44$), in line with the
+$v^d$ theory.
+
+\begin{table}[t]
+\centering\small
+\input{generated/tab_descriptive.tex}
+\caption{Descriptive results by panel, arm and centre (90 datasets each). ``Global cert.'': truncated
+certificate~\eqref{eq:global} over the whole cube, reported at $r=0.5$.}\label{tab:desc}
+\end{table}
+
+\paragraph{Exploratory E1.} Robustness is missing almost only where the scalar curve crosses $\alpha$ between
+$\rho=0$ and $\rho=1$ (Table~\ref{tab:e1} in the supplement; for example $1/5$ versus $65/69$ for classification with
+transfer). This is partly geometric (a curve that crosses $\alpha$ has less margin near $\frac12$) and does not
+reveal hidden heterogeneity.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What is known and what is new.} The multiaffine representation and vertex reduction are classical;
+the defensive mixture, the sequential importance-sampling identity and one-sided concentration for non-negative
+variables are standard tools. Our contribution is the theory they combine into: a realizable impossibility with
+identical joint scalar laws; sharpness of Makarov in the realizable class together with multi-mask constraints that
+it misses; the exact conditions (stopping shared sets) under which one sample reweights to every predictable
+coupling; the $v^d$ upper bound with a matching lower bound for importance sampling; a dimension-free local radius
+$\eta\asymp(\kappa d)^{-1/2}$; and NP-hardness with overlap two. The ``effective overlap principle'' holds in its
+validity form: the statistical cost depends on $d$, not on $q$, and $T_{\rm solve}$ on the interaction width.
+
+\paragraph{Limitations.} (i) The data overlap almost completely ($d\approx q$), so only local certificates are
+informative. (ii) Certificates are valid per curve; they are not simultaneous across datasets. (iii) Precision
+(as opposed to validity) of the global certificate needs the range term. (iv) The confirmatory study covers two
+panels of one HPO setting, three policies and boxes up to $\eta=0.25$; it says nothing about other optimizers or
+larger heterogeneity. (v) The exact identified set (a bilinear problem), an intrinsic lower bound for arbitrary
+designs in the realizable class, hardness of approximation and the supremum over history-dependent masks (a control
+problem; cf.\ \citealp{goyal2023robust,moulos2020bicausal}) are open.
+
+\paragraph{Practical recommendation.} Report the scalar harm curve together with a local heterogeneity
+certificate at the operating level; the latter costs no additional simulations when the episodes are drawn from
+the proposal at that level, because the proposal has the law of the scalar coupling there.
+
+% ---------------------------------------------------------------------------------------------------------
+\acks{[To be completed by the author: acknowledgements, disclosure of funding and competing interests, and a
+statement on the use of AI-assisted tools in preparing the code, proofs and text, as required by the
+target venue.]}
+
+\paragraph{Code and data availability.} All code, Lean sources, frozen protocols, deviations, manifests, utility
+tables, episode records and analysis outputs are in the project repository; \texttt{scripts/make\_paper\_assets.py}
+regenerates every table and figure of this paper from the committed results.
+
+% ---------------------------------------------------------------------------------------------------------
+
+
+\bibliography{references}
+
+\end{document}
