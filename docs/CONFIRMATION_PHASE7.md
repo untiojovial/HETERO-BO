@@ -83,8 +83,9 @@ los elementos estaban preespecificados en el plan, su implementación no. No hay
 | Regr., ICM, 0,5 | 55 / 32 | 48 / 48 / 41 / 23 | 7 | 0 | 0 |
 | Regr., ICM, 0,9 | 56 / 33 | 48 / 10 / 0 / 0 | 46 | — | 0 |
 
-* Mediana del radio certificado entre seguros: 0,15 con $r=0{,}5$ y 0,05 con $r=0{,}9$ (en $r=0{,}9$ la caja de
-  radio $\ge0{,}15$ sale de $[0,1]$; el factor local es $\kappa\approx10$, como predijo la fase 6).
+* Mediana del radio certificado entre seguros: 0,15 con $r=0{,}5$ y 0,05 con $r=0{,}9$ (en $r=0{,}9$ el factor local es
+  $\kappa\approx10$, como predijo la fase 6; la caja se recorta a $[0,1]$, de modo que con $\eta\ge0{,}15$ es
+  $[0{,}9-\eta,1]$. *Corrección del 18-12-2026: antes decía que la caja "salía" de $[0,1]$, lo que no es exacto.*)
 * $\eta=0{,}25$: 0 en todas las filas (consistente con $\eta_{\rm cert}\asymp1/\sqrt{\kappa d}$).
 * **Certificado global truncado** ($d\in\{3,\dots,11\}$): 0 datasets certificados; mediana 1,0. **Comparador
   lipschitziano** ($\mathrm{UCB}+q\eta$): 0. Igual que en el piloto: sin explotar la estructura local, la

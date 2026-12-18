@@ -38,20 +38,18 @@
 \maketitle
 
 \begin{abstract}%
-Comparisons of adaptive optimizers often share randomness between runs, and harm (the probability that a
-candidate does worse than a reference by more than a margin) has been certified as a function of one scalar
-sharing level $\rho$. We ask what can be certified when sharing is heterogeneous, $\bfrho\in[0,1]^q$.
-\emph{Impossibility:} two realizable comparisons can have the same joint cost law at every scalar level yet
-opposite heterogeneous safety, so no procedure based on scalar experiments decides correctly in both; marginal
-(Makarov) bounds are sharp in the realizable class, genuine multi-mask constraints exist, and the natural linear
-program is not sharp. \emph{Possibility:} one sample from a defensive-mixture proposal reweights to every
-predictable mask; the second moment is at most $v^d$ in the number $d$ of shared influential revelations, $v^d$
-is optimal among per-revelation importance proposals, truncation removes overlap assumptions, and boxes of
-half-width $\eta\lesssim(\kappa d)^{-1/2}$ around a scalar level are certified at a cost independent of $d$.
-\emph{Complexity:} exact maximization is NP-hard already with $d=2$ but takes $O(F2^{w+1})$ time in the
-interaction width $w$. Central steps are formalized in Lean~4. In a preregistered study on 180 new OpenML
-datasets, scalar-safe decisions were certified robust to $\pm0.10$ heterogeneity in 84--89\% of cases, and no
-heterogeneous decision flip was certified ($\HtwoK/\HtwoN$).
+Comparisons of adaptive optimizers often share randomness between runs, and the harm probability of a
+candidate relative to a reference has been certified as a function of one sharing level $\rho$. We study
+heterogeneous sharing, $\bfrho\in[0,1]^q$. \emph{Impossibility:} two realizable comparisons can have the same joint
+cost law at every scalar level yet opposite heterogeneous safety; marginal (Makarov) bounds are sharp in the
+realizable class, and the natural linear program using the scalar curve is not. \emph{Possibility:} one sample from
+a defensive mixture reweights to every predictable sharing pattern; the second moment is at most $v^d$ in the
+number $d$ of shared revelations, which is optimal among importance-sampling proposals, and boxes of half-width
+$\eta\lesssim(\kappa d)^{-1/2}$ around a scalar level are certified with a sample size independent of $d$.
+\emph{Complexity:} exact certification is NP-hard already with $d=2$ and takes $O(F2^{w+1})$ time in the
+interaction width $w$. Central steps are formalized in Lean~4. In a preregistered study on 180 new OpenML datasets,
+scalar-safe decisions were certified robust to $\pm0.10$ heterogeneity in 84--89\% of cases, and no heterogeneous
+decision flip was certified ($\HtwoK/\HtwoN$).
 \end{abstract}
 
 \begin{keywords}
