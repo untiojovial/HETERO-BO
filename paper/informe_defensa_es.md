@@ -418,11 +418,11 @@ seguros; 0/192 cambios certificados; menor robustez donde la decisión cambia en
 ## 9.2 Confirmación preregistrada
 
 * **Datos:** 90 + 90 datasets de OpenML elegidos por una regla congelada con semilla **diseñada** para excluir el
-  corpus original. **La exclusión fue incompleta:** una auditoría posterior (D-C5) encontró 13 que probablemente
+  corpus original. **La exclusión fue incompleta:** una auditoría posterior fila a fila (D-C6) encontró 17 que
   comparten registros con él (p. ej. `thyroid-allbp`, que la propia D-C2 nombraba como copia, se aceptó), y cinco
-  nombres aparecen en ambos paneles. Sin esos 13: H3′ 58/66, H5a 49/55, H5b 54/65, todas con $p_{\mathrm{Holm}}<10^{-4}$.
+  nombres aparecen en ambos paneles (9 pares comparten filas). Sin esos 17: H3′ 58/66, H5a 50/55, H5b 50/61, con $p_{\mathrm{Holm}}\le2{,}1\times10^{-4}$.
 * **Protocolo congelado con hashes antes de ver datos.** Cuatro desviaciones, todas antes de ver resultados y
-  ninguna cambia pruebas ni umbrales (D-C1, D-C2: excluir copias; D-C3: aislar un fallo de pyarrow; D-C4: fallo al
+  ninguna cambia pruebas ni umbrales (D-C1, D-C2: excluir copias; D-C3: aislar un fallo nativo de pandas; D-C4: fallo al
   guardar el JSON).
 * **Resultados:** H3′ 66/74 (0,89), H5a 54/62 (0,87), H5b 56/67 (0,84) frente a $p_0=0{,}6$; $p$ de Holm
   $<10^{-4}$. H2: 0/720, **sin potencia** (la cota inferior $L$ vale 0 en los 543 casos seguros). Global y
@@ -445,8 +445,9 @@ grandes, otros optimizadores u otros presupuestos.
    práctica habitual en proporciones condicionales.
 3. *"Los certificados no son simultáneos; con 180 datasets habrá falsos."* — Sí: hasta un 5 % por curva. Aun
    restando 4 de 66, la proporción seguiría en 0,84.
-4. *"¿Contaminación con el corpus de desarrollo?"* — **Sí, parcial, y se reconoce.** 13/180 (D-C5, post hoc). La
-   regla de contenido exigía igual número de variables y una columna de más bastó para burlarla. El análisis primario
+4. *"¿Contaminación con el corpus de desarrollo?"* — **Sí, parcial, y se reconoce.** Al menos 17/180 (D-C6, post hoc),
+   14 de ellos comprobados comparando las filas. La regla de contenido exigía igual número de variables y la misma tarea,
+   y una columna de más o un objetivo distinto bastaban para burlarla. El análisis primario
    no se toca (prohibido cambiar criterios tras ver resultados); se añade un análisis de sensibilidad post hoc con el
    que las conclusiones no cambian. Hay que decirlo así, sin minimizarlo.
 5. *"Los comparadores (global, Lipschitz) son de paja."* — **Es cierto**: con $q=11$, UCB$+11\eta>\alpha$ para todo

@@ -18,7 +18,7 @@ de Maurer, eliminación de variables) son conocidas y se atribuyen.
 |---|---|---|
 | Representación multiafín, vértices | Rosenberg 1972; Boros–Hammer 2002 (no leído completo) | **Conocido**: lema atribuido |
 | Diagonal = medias por estrato | Samaniego 1985 / Boland 2001 (fórmula de la firma), Marichal et al. 2011, ec. (2)–(3) p. 2; Thm 4 p. 4 ("si y solo si intercambiables") | **Conocido**: atribuido |
-| No identificabilidad con **ley conjunta escalar idéntica** (solo costes), realizable con políticas de árbol de decisión | Kallus 2022, Thms 1–3 p. 4 | Nuevo como construcción; **alcance limitado**: con $U$ o trazas registradas sí se identifica (Observación 3 del artículo) |
+| No identificabilidad con **ley conjunta escalar idéntica** (solo costes), realizable con políticas de árbol de decisión | Kallus 2022, Thms 1–3 p. 4 | Nuevo como construcción; **alcance limitado**: con $U$ o trazas registradas sí se identifica (Observación 1 del artículo) |
 | Makarov agudo en la clase realizable | Makarov 1981; Kallus 2022 Lema 4 y **Teorema 2** (cota aguda condicional en covariables) | Cota condicional **conocida**; realizabilidad nueva pero sencilla (construcción por bloques) |
 | Cota de cruce, $\sqrt2$ óptimo | No encontrada; dominada por Makarov | Elemental, posible folclore (riesgo medio) |
 | Intercambio y asimetría (multi-máscara) | No encontrados | Nuevo (riesgo bajo-medio) |
@@ -33,7 +33,7 @@ de Maurer, eliminación de variables) son conocidas y se atribuyen.
 | Certificado adaptativo de dos etapas (cuarto momento) | No encontrado | Nuevo (riesgo medio) |
 | NP-difícil con $d=2$ realizable | Boros–Hammer 2002 (PBO general) | Restricción realizable con $d=2$ **nueva** |
 | Eliminación de variables $O(F2^{w+1})$ | Dechter 1999 | **Conocido** |
-| Estudio confirmatorio | Pérez González 2026 (homogéneo, en revisión en JMLR) | Datos mayoritariamente nuevos (13/180 solapan con el corpus de desarrollo, D-C5); poca información: H2 sin potencia, robustez ≈ margen escalar |
+| Estudio confirmatorio | Pérez González 2026 (homogéneo, en revisión en JMLR) | Datos mayoritariamente nuevos (al menos 17/180 solapan con el corpus de desarrollo, D-C6); poca información: H2 sin potencia, robustez ≈ margen escalar |
 
 ## Tras la revisión adversarial interna (`reviewer_2_report.md`)
 

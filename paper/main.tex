@@ -5,6 +5,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{lastpage}
 \usepackage{xr}
@@ -22,10 +23,12 @@
 \newcommand{\Ber}{\mathrm{Ber}}
 \newcommand{\supp}{\textsc{supp}}
 \input{generated/h2.tex}
+\newtheorem{obs}{Remark}   % own counter, so theorem numbers match the supplement, Lean map and audit files
 
 \ShortHeadings{Heterogeneous Harm Between Adaptive Optimizers}{P\'erez Gonz\'alez}
 \firstpageno{1}
 
+\emergencystretch=4em
 \begin{document}
 
 \title{Beyond Scalar Couplings: Identifiability, Complexity and Local Certification of Heterogeneous Harm Between Adaptive Optimizers}
@@ -49,7 +52,7 @@ half-width $\eta\lesssim(\kappa d)^{-1/2}$ around a scalar level are certified w
 \emph{Complexity:} exact certification is NP-hard already with $d=2$ and takes $O(F2^{w+1})$ time in the interaction
 width $w$. Core steps are checked in Lean~4. In a preregistered study on 180 OpenML datasets, scalar-safe decisions
 were certified robust to $\pm0.10$ heterogeneity in 84--89\% of cases, essentially when the scalar harm bound had a
-margin of about $0.03$; 13 datasets found post hoc to overlap the development corpus do not change this.
+margin of about $0.03$; removing 17 datasets that overlap the development corpus does not change this.
 \end{abstract}
 
 \begin{keywords}
@@ -135,7 +138,7 @@ the data, where the certificate is run with $d=q$.
 
 \begin{table}[tbp]
 \centering\small
-\begin{tabular}{p{4.6cm}p{1.1cm}p{1.2cm}p{1.4cm}p{4.9cm}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{p{3.9cm}p{1.35cm}p{2.0cm}p{1.6cm}>{\raggedright\arraybackslash}p{5.0cm}}
 \toprule
 Result & Proof & Lean & Exact enum. & Prior art / status\\
 \midrule
@@ -158,7 +161,7 @@ Thm~\ref{thm:box} (local box) & yes & local moment & yes & $\chi^2$ tensorizatio
 Variance-adaptive certificate & yes & -- & coverage & new as stated\\
 Thm~\ref{thm:hard} (NP-hard, $d=2$) & yes & -- & yes & PBO hardness classical; $d=2$ realizable new\\
 Variable elimination $O(F2^{w+1})$ & yes & -- & yes & classical\\
-Confirmatory H3$'$, H5a, H5b & -- & -- & -- & preregistered, supported; also without the 13 overlapping datasets (post hoc)\\
+Confirmatory H3$'$, H5a, H5b & -- & -- & -- & preregistered, supported; also without the 17 overlapping datasets (post hoc)\\
 \bottomrule
 \end{tabular}
 \caption{Status of every claim. ``Core'': the combinatorial or algebraic core is formalized, not the probabilistic
@@ -201,7 +204,7 @@ The original coupling is spatial; with a common $\rho$ it is equivalent in law t
 with heterogeneous $\bfrho$ (Proposition~\ref{prop:chrono}).
 
 \begin{lemma}[Multiaffine representation; vertex reduction]\label{lem:multiaffine}
-$H(\bfrho)=\sum_{m\in\{0,1\}^q}a_m\prod_t\rho_t^{m_t}(1-\rho_t)^{1-m_t}$. Consequently $\Rhet=\max_ma_m$, and on any
+\[H(\bfrho)=\sum_{m\in\{0,1\}^q}a_m\prod_t\rho_t^{m_t}(1-\rho_t)^{1-m_t}.\] Consequently $\Rhet=\max_ma_m$, and on any
 box $\prod_t[l_t,u_t]$ the extrema of $H$ are attained at the $2^q$ vertices of the box. The diagonal is
 $h(\rho)=\sum_{k=0}^q\binom qk\rho^k(1-\rho)^{q-k}b_k$ with stratum means $b_k=\binom qk^{-1}\sum_{|m|=k}a_m$, so the
 map $a\mapsto h$ has a kernel of dimension $2^q-q-1$.
@@ -257,14 +260,14 @@ Right: both worlds have the same scalar curve, but only World~2 is safe at $\alp
 heterogeneous coupling.}\label{fig:nonid}
 \end{figure}
 
-\begin{remark}[What the obstruction is]\label{rem:traces}
+\begin{obs}[What the obstruction is]\label{rem:traces}
 Theorem~\ref{thm:nonid} concerns the information that scalar studies report: the costs. It is not a statement about
 scalar \emph{experiments}. If $U$ is recorded, the law of $(U,C_A,C_B)$ already differs between the two worlds for every
 $\rho>0$ (at $\rho=1$, $\P(U=0,C_A=0,C_B=1)$ is $1/12$ in World~1 and $1/24$ in World~2). More generally, a scalar
 experiment at $\rho\in(0,1)$ has the law of the proposal $Q_\rho$ of Section~\ref{sec:reuse}, so logging $A$'s trace and
 $B$'s revealed values identifies every $a_m$ through Theorem~\ref{thm:com}. The practical message is therefore: scalar
 summaries of costs cannot certify heterogeneous safety, but the same simulations, if their traces are logged, can.
-\end{remark}
+\end{obs}
 \noindent Lean verifies the mask tables, the equality of the harm curves and the decision bound; the equality of the
 \emph{joint} cost laws is verified by exact enumeration only.
 
@@ -353,8 +356,8 @@ For $B$'s $t$-th revelation let $s_t=\ind\{J_t\in S_A\}$ and $M=\sum_ts_t$ (the 
 draws $Y_{J_t}\sim\lambda\delta_{X_{J_t}}+(1-\lambda)P_{J_t}$ if $s_t=1$ and $Y_{J_t}\sim P_{J_t}$ otherwise. With
 $x=X_{J_t}$ and $\pi=P_{J_t}(x)$ the local weights are
 \[
-w_t(1;y)=\frac{\ind\{y=x\}}{\lambda+(1-\lambda)\pi},\qquad
-w_t(0;y)=\frac{P_{J_t}(y)}{\lambda\ind\{y=x\}+(1-\lambda)P_{J_t}(y)},\qquad
+w_t(1;y)=\frac{\ind\{y=x\}}{\lambda+(1-\lambda)\pi},\quad
+w_t(0;y)=\frac{P_{J_t}(y)}{\lambda\ind\{y=x\}+(1-\lambda)P_{J_t}(y)},\quad
 W_m=\prod_{t:s_t=1}w_t(m_t).
 \]
 These weights marginalize the latent coin (they are conditional expectations of the coin-level weights).
@@ -484,7 +487,7 @@ $\kappa(\pi,r)=\frac{(1-\pi)^2}{r+(1-r)\pi}+\frac{1-\pi}{1-r}$; for $r=\frac12$ 
 $\kappa=4(R-1)/(R+1)\le4$. Hence $\E_Q[W_{\bfrho}^2]\le(1+\kappa\eta^2)^d$ on $B_\eta=\prod_t[r-\eta,r+\eta]$ if
 $M\le d$.
 \item With probability at least $1-\gamma$,
-$\sup_{B_\eta}H\le\max_{\bfrho\in\mathrm{vert}(B_\eta)}\hat H(\bfrho)+\sqrt{2(1+\kappa\eta^2)^d\log(1/\gamma)/n}$.
+\[\sup_{B_\eta}H\le\max_{\bfrho\in\mathrm{vert}(B_\eta)}\hat H(\bfrho)+\sqrt{2(1+\kappa\eta^2)^d\log(1/\gamma)/n}.\]
 If $\eta^2\le1/(\kappa d)$ the factor is at most $e$, and $n=O(\log(1/\gamma)/\varepsilon^2)$ suffices for a
 radius $\varepsilon$, independently of $d$ and $q$.
 \end{enumerate}
@@ -611,21 +614,22 @@ a scalar endpoint flip. The power analysis from the pilot required at least 75 d
 \paragraph{Data.} The confirmatory datasets are OpenML datasets \citep{vanschoren2014openml} selected by a frozen
 seeded rule designed to exclude the development corpus. Four pre-outcome deviations are recorded in the repository:
 two tightened the exclusion of copies of development datasets (by derived name and by content, after the first
-selection runs accepted re-uploads), one isolated each dataset build in a subprocess after a native crash of a
-Parquet reader, and one fixed the JSON serialization of the analysis output, which failed before printing anything.
+selection runs accepted re-uploads), one isolated each dataset build in a subprocess after a native library crash, and one fixed the JSON serialization of the analysis output, which failed before printing anything.
 None changed a test, threshold or estimator; all were committed, with re-frozen hashes, before the outcome files.
 Table~\ref{tab:selection} gives the selection flow.
 
 \paragraph{Post-hoc overlap audit.} After the analysis, an internal adversarial review found that the exclusion was
-incomplete. Thirteen accepted datasets plausibly share records with the development corpus
-(\texttt{results/confirm/overlap\_audit.json}): eleven by documented relations (e.g.\ \texttt{Fetal\_cardiotocography}
-is \texttt{cardiotocography} with one more column; \texttt{communities\_and\_crime} and two variants share the records of
-\texttt{us\_crime}; \texttt{cholesterol} and \texttt{heart-statlog} use the Cleveland heart records; \texttt{thyroid-allbp},
-which deviation D-C2 itself named as a copy, was accepted because the frozen content rule required equal feature
-counts) and two by a weaker automatic fingerprint match. Five names occur in both panels. The 180 datasets are
-therefore neither fully new nor 180 independent units. Re-running the frozen tests without the 13 suspects, a
-post-hoc sensitivity analysis declared as deviation D-C5, gives H3$'$ $58/66=0.88$, H5a $49/55=0.89$ and H5b
-$54/65=0.83$, all with $p_{\rm Holm}<10^{-4}$; the preregistered primary analysis below is unchanged.
+incomplete. We then compared the actual rows of the 180 datasets with those of the 319 development datasets and with
+each other, ignoring names, tasks and numbers of columns (deviation D-C6). Fourteen accepted datasets share their rows
+with a development dataset (match at least $0.85$, chance level at most $0.002$), among them the three Communities and
+Crime tables (\texttt{us\_crime}), two Cleveland heart tables, two cardiotocography tables, two news tables and
+\texttt{ada\_prior} (\texttt{adult}); three more come from the same source according to their documentation. One of them,
+\texttt{thyroid-allbp}, had been named as a copy in deviation D-C2 and still passed the frozen rules. In addition, nine
+pairs across the two panels share rows. The 180 datasets are therefore neither fully new nor 180 independent units, and
+since recoded tables escape the comparison, 17 is a lower bound. Re-running the tests without the 17 datasets gives
+H3$'$ $58/66=0.88$, H5a $50/55=0.91$ and H5b $50/61=0.82$, with $p_{\rm Holm}$ of $1.3\times10^{-6}$,
+$1.0\times10^{-6}$ and $2.1\times10^{-4}$. This sensitivity analysis is post hoc; the preregistered primary analysis
+below is unchanged.
 
 \begin{table}[t]
 \centering\small
@@ -651,13 +655,13 @@ value is confirming that transfer on new data, not discovering an effect.
 $L(\eta)$ subtracts a Bernstein radius with a union over the $2^{11}$ vertices and an a-priori range. With $n=3{,}000$
 that radius is $0.13$ at $r=0.5$, $\eta=0.10$ and exceeds $1$ at $r=0.9$ for $\eta\ge0.10$. In all 543 scalar-safe
 combinations $L(\eta)=0$ for every $\eta$. The observed ``$\HtwoK$ of $\HtwoN$'' certified flips is therefore
-uninformative: the design could not have certified a flip unless heterogeneity raised the harm by about $0.13$ above
-the scalar bound at $r=0.5$, and could not certify one at all at $r=0.9$. We report it only because it was
+uninformative: at $\eta=0.10$ the design could not have certified a flip unless heterogeneity raised the harm by about
+$0.13$ at $r=0.5$, and at $r=0.9$ only $\eta=0.05$ could certify one at all, for a rise of about $0.36$. We report it only because it was
 preregistered.
 
 \begin{table}[t]
 \centering\small
-\input{generated/tab_hypotheses.tex}
+\footnotesize\setlength{\tabcolsep}{4pt}\input{generated/tab_hypotheses.tex}
 \caption{Confirmatory tests (one-sided exact binomial against $p_0=0.6$, Holm over the three).}\label{tab:hyp}
 \end{table}
 
@@ -709,7 +713,7 @@ importance-sampling estimators; our data do not exercise it.
 
 \paragraph{Limitations.} (i) The data overlap almost completely ($d\approx q$), so only local certificates are
 informative, and the analysis uses $d=q$. (ii) Certificates are valid per curve; they are not simultaneous across
-datasets. (iii) The confirmatory sample partly overlaps the development corpus (13 of 180 datasets); conclusions
+datasets. (iii) The confirmatory sample partly overlaps the development corpus (at least 17 of 180 datasets); conclusions
 survive their removal, but only in a post-hoc analysis. (iv) The design had no power to certify heterogeneous
 flips, and robustness is certified essentially when the scalar margin is about $0.03$. (v) Precision (as opposed to
 validity) of the global certificate needs the range term. (vi) The confirmatory study covers two panels of one HPO

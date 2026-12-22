@@ -277,9 +277,12 @@ otro caso $Y\sim P_{J_t}$. Pesos locales en ranuras compartidas, con $x=X_{J_t}$
 $$w(1;y)=\frac{\mathbf 1\{y=x\}}{\lambda+(1-\lambda)\pi},\qquad w(0;y)=\frac{P(y)}{\lambda\mathbf 1\{y=x\}+(1-\lambda)P(y)},$$
 que con $\lambda=1/2$ y $P$ uniforme son los de §8.3 del prompt (`tests/test_importance.py`).
 
-### 7.2 Teorema 5 [DEM][LEAN de extremo a extremo para el conjunto compartido por defecto, ver `docs/REUSE_PHASE3.md`][ENUM]
+### 7.2 Teorema 5 [DEM][LEAN para información común fija, máscaras cronológicas y conjunto compartido por defecto, ver `docs/REUSE_PHASE3.md`][ENUM]
 
 $a_m=\mathbb E_Q[D_\delta W_m]$ y $\mathbb E_Q[W_m]=1$ para toda máscara determinista $m$.
+
+*Corrección (18-12-2026):* $\mathcal T_A$ denota aquí la traza **restringida a $S_A$** (valores solo en $S_A$; de las demás
+lecturas de A, únicamente qué configuración fue). Con la traza completa la prueba falla si $S_A$ omite la última lectura.
 
 *Demostración.* Sea $\mathcal G_0=\sigma(U,\mathcal T_A)$ (la traza de A, **no** el campo $X$ completo) y
 $\mathcal G_t=\mathcal G_0\vee\sigma(Y_{J_1},\dots,Y_{J_t})$. $C_A$ es $\mathcal G_0$-medible y $C_B$ es función

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 — 2026-12-22 (revisión de cierre de la fase 8)
+
+* Auditoría de solapamiento **fila a fila** (`record_overlap*.py`, D-C6): 17/180 datasets (antes 13); sensibilidad
+  recalculada. Corregida la causa del fallo nativo de D-C3 (`pandas.to_numeric`).
+* Restaurada la numeración de teoremas del artículo, que una observación nueva había desplazado respecto a los demás
+  documentos; retiradas afirmaciones ya refutadas que seguían en la carta, el README y los informes de fases 3, 7 y 8.
+
 ## 0.8.0 — 2026-12-18 (fase 8: publicación, NO enviado)
 
 * `paper/`: manuscrito en formato JMLR (`main.tex`), suplemento, bibliografía, figuras y tablas generadas desde

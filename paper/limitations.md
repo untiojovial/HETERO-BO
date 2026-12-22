@@ -49,7 +49,7 @@ manuscrito. Las etiquetas siguen `docs/MATH_PHASE1_2.md`.*
     heterogeneidad grande.
 13. **H2 no tenía potencia.** La cota inferior $L(\eta)$ vale 0 en los 543 casos escalarmente seguros: no se
     podía certificar un cambio salvo que la heterogeneidad subiera el daño ≈0,13 sobre la cota escalar en $r=0{,}5$,
-    y nunca en $r=0{,}9$ con $\eta\ge0{,}10$. "0/720" **no** es evidencia de que los cambios sean raros. (Revisión
+    y en $r=0{,}9$ solo con $\eta=0{,}05$ y una subida ≈0,36. "0/720" **no** es evidencia de que los cambios sean raros. (Revisión
     interna, M3.)
 13b. **"Robusto" ≈ margen escalar:** la robustez a ±0,10 coincide en un 97–100 % con $\mathrm{UCB}(h(\frac12))\le0{,}07$;
     el certificado añade una garantía cuantitativa (≈0,03 sobre la cota escalar), no poder discriminante nuevo.
@@ -59,10 +59,10 @@ manuscrito. Las etiquetas siguen `docs/MATH_PHASE1_2.md`.*
 13d. **La teoría del solapamiento no se usa en los datos:** el análisis emplea $d=q=11$.
 14. **E1 es en parte geométrico:** la falta de robustez donde la curva escalar cruza $\alpha$ entre los extremos
     refleja sobre todo el margen escalar, no heterogeneidad oculta.
-15. **Contaminación confirmada (post hoc):** 13 de los 180 datasets probablemente comparten registros con el corpus
-    de desarrollo (D-C5; la regla de contenido exigía igual número de variables y `thyroid-allbp`, nombrado en D-C2,
-    se aceptó). Sin ellos, las tres hipótesis siguen apoyadas, pero solo en un análisis post hoc. Cinco nombres están
-    en ambos paneles: no son 180 unidades independientes. El prerregistro se apoya solo en marcas de tiempo de git
+15. **Contaminación confirmada (post hoc):** al menos 17 de los 180 datasets proceden de la misma fuente que uno
+    del corpus de desarrollo (14 verificados fila a fila, 3 documentados; D-C6). `thyroid-allbp`, nombrado como copia en
+    D-C2, se aceptó. Sin ellos, las tres hipótesis siguen apoyadas, pero solo en un análisis post hoc. Además, 9 pares
+    comparten filas entre los dos paneles: no son 180 unidades independientes. El prerregistro se apoya solo en marcas de tiempo de git
     controladas por el autor; un registro externo con fecha lo reforzaría (requiere autorización).
 16. **Descriptivos tardíos:** `descriptive_confirm.py` se escribió después del análisis confirmatorio (los
     elementos estaban preespecificados en el plan; su código no estaba congelado).

@@ -7,18 +7,18 @@ Investigación independiente que extiende *Coupled-Harm-BO* (manuscrito enviado 
 [coupled-harm-bo](https://github.com/untiojovial/coupled-harm-bo) @ `1016968`, no modificado) del acoplamiento
 escalar $\rho\in[0,1]$ al acoplamiento heterogéneo $\boldsymbol\rho\in[0,1]^q$.
 
-## Estado (fases 0–2, 16-12-2026)
+## Estado (fases 0–8, 22-12-2026)
 
 | Resultado | Estado |
 |---|---|
 | Representación multiafín, extremos en vértices, restricción diagonal | Demostrado + Lean (clásico, no se reivindica) |
-| No identificabilidad: misma ley escalar conjunta de costes, distinta seguridad heterogénea | Demostrado + Lean + enumeración; versiones sin prefijo |
+| No identificabilidad: misma ley escalar conjunta de costes, distinta seguridad heterogénea | Demostrado + enumeración (Lean: curvas de daño y decisión); solo información de **costes**: con trazas sí se identifica |
 | Brecha $R_{\rm het}>R_{\rm hom}$ con GP-EI/transferencia archivados | Enumeración exacta: 5 % de 120 micro-mundos, máx. 0,0154 |
 | Cota de cruce $R_{\rm het}\le\sqrt{2p_0}$, $\sqrt2$ óptimo | Demostrado + Lean |
 | **Fase 2 (identificación):** Makarov agudo en la clase realizable; intercambio y asimetría (multi-máscara, aguda); LP con curva escalar no agudo; cotas marginales vacías en P1 | Demostrado + Lean (núcleos) + enumeración — `docs/IDENTIFICATION_PHASE2.md` |
-| Identidad de reutilización por solapamiento (adaptativa, con parada) | Demostrado + **Lean de extremo a extremo** (decisiones diferidas + modelo de campos) + 6.000 comprobaciones exactas |
-| **Fase 8 (publicación, no enviado):** manuscrito JMLR + suplemento (`paper/`), auditorías, informe de defensa; la revisión adversarial interna (revisión mayor) obligó a acotar afirmaciones: Thm 2 solo para información de costes, 13/180 datasets solapados (D-C5), H2 sin potencia | `paper/`, `paper/reviewer_2_response.md` |
-| **Fase 7 (confirmación, opción A):** 90 + 90 datasets OpenML nuevos; H3′ 66/74, H5a 54/62, H5b 56/67 robustos a ±0,10 (todas apoyadas, Holm); 0/720 cambios heterogéneos certificados | `docs/CONFIRMATION_PHASE7.md`, `results/confirm/` |
+| Identidad de reutilización por solapamiento (adaptativa, con parada) | Técnica conocida (IS secuencial), condiciones exactas propias; demostrado + Lean (información común fija, máscaras cronológicas, conjunto por defecto) + 6.000 comprobaciones exactas |
+| **Fase 8 (publicación, no enviado):** manuscrito JMLR + suplemento (`paper/`), auditorías, informe de defensa; la revisión adversarial interna (revisión mayor) obligó a acotar afirmaciones: Thm 2 solo para información de costes, al menos 17/180 datasets solapados (D-C6), H2 sin potencia | `paper/`, `paper/reviewer_2_response.md` |
+| **Fase 7 (confirmación, opción A):** 90 + 90 datasets OpenML nuevos; H3′ 66/74, H5a 54/62, H5b 56/67 robustos a ±0,10 (todas apoyadas, Holm; ≈ margen escalar de 0,03); H2 (0/720) sin potencia, no informativa | `docs/CONFIRMATION_PHASE7.md`, `results/confirm/` |
 | **Fase 6 (piloto):** certificado local adaptativo; robustez a ±0,10 certificada en el 83–90 % de los datasets escalarmente seguros de P1; 0 cambios heterogéneos certificados; hipótesis confirmatorias fijadas (congeladas antes de la fase 7) | `docs/PILOT_PHASE6.md`, `protocols/HYPOTHESES.md` |
 | **Fase 5 (implementación):** canal `certificates.py` + CLI `heterobo-certify`; cobertura 0 fallos en 8.400 certificados por tipo sobre 21 mundos exactos | `docs/IMPLEMENTATION_PHASE5.md` |
 | **Fase 4 (complejidad):** $v^d$ óptimo para IS (cota inferior, Lean); precisión de dos lados; eliminación de variables $O(F2^{w+1})$; escalabilidad | `docs/COMPLEXITY_PHASE4.md` |
@@ -42,16 +42,18 @@ Documento principal: **[`docs/MATH_PHASE1_2.md`](docs/MATH_PHASE1_2.md)**. Error
 
 ```
 src/heterobo/      motor exacto (racional) y métodos: masks, worlds, importance, coupling, partial_bounds,
-                   moments, concentration, branch_bound, hardness, identifiability, trajectories
-experiments/exact/ validate_theory.py, counterexamples.py, gp_realizability.py
-results/exact/     salidas JSON (validation, counterexamples, gp_realizability)
+                   moments, concentration, branch_bound, complexity, hardness, identifiability, trajectories,
+                   reuse, realizability, certificates, simulate, cli
+experiments/       exact/ (mundos exactos), pilot/ (desarrollo), confirm/ (estudio preregistrado y auditorías post hoc)
+results/           salidas JSON de cada estudio
+paper/             manuscrito, suplemento, informe de defensa y auditorías (nada enviado)
 formal/HeteroBO/   Lean 4.19 + Mathlib v4.19.0 (lake build; Axioms.lean imprime los axiomas)
 reference/         manifiesto y adaptador con verificación SHA-256 del código upstream
 docs/ literature/ protocols/ audits/
 ```
 
-Módulos del §17 aún no creados (`factor_graph`, `sensitivity`, `acquisition`, `optimizer`, `certificates`):
-corresponden a fases posteriores y no se han creado vacíos para no aparentar trabajo hecho.
+No se crearon los módulos `factor_graph`, `sensitivity`, `acquisition` ni `optimizer` del §17 del encargo: su función
+está en `complexity.py` y `certificates.py`, o se descartó (la extensión a un optimizador, §15, queda fuera del alcance).
 
 ## Reproducción
 

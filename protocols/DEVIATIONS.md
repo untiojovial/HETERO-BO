@@ -81,3 +81,33 @@ agrupamiento que el filtro de datos artificiales no detectó.
 **Análisis de sensibilidad (post hoc):** sin los 13, H3′ 58/66 = 0,88, H5a 49/55 = 0,89, H5b 54/65 = 0,83; todas
 con $p_{\rm Holm}<10^{-4}$. Las conclusiones no cambian, pero el conjunto confirmatorio **no** es enteramente nuevo
 ni consta de 180 unidades independientes, y así se declara en el artículo.
+
+## D-C6. Auditoría a nivel de registro (22-12-2026, post hoc): corrige D-C5 y la causa indicada en D-C3
+
+**Sustituye al recuento de D-C5.** Aquella lista (11 relaciones documentadas + 2 coincidencias de huella dentro de la
+misma tarea) era incompleta y contenía dos falsos positivos. `experiments/confirm/record_overlap_fetch.py` y
+`record_overlap.py` comparan ahora las **filas reales** de los 180 datasets confirmatorios con las de los 319 del
+corpus de desarrollo y entre sí (73.530 pares), sin usar nombre, tarea ni número de variables.
+
+* **17 datasets proceden de la misma fuente que uno del corpus de desarrollo** (10 de clasificación, 7 de regresión):
+  14 verificados fila a fila (coincidencia ≥ 0,85, azar ≤ 0,002) y 3 documentados que no se pueden detectar comparando
+  filas (`TabClustPFN-openml-16`, `TabClustPFN-uci-breast`, `BNG(mv)`).
+* **No estaban en D-C5:** `ada_prior` (⊂ `adult`), `autoHorse` (= `auto_insurance_losses`), `news_channel` y
+  `news_popularity2` (⊂ `OnlineNewsPopularity`), `Fetal_cardiotocography` del panel de regresión, y `BNG(mv)`.
+* **Falsos positivos de D-C5, retirados:** `rl` y `Phishing_Legitimate_full` no comparten filas con el corpus.
+* **Dentro de la muestra** hay 10 pares con las mismas filas (9 entre paneles: `bank8FM`, `triazines`,
+  `melbourne_airbnb`, `Fetal_cardiotocography`, `support`/`Support2`, `arsenic-*`, Cleveland y dos de Communities and
+  Crime; 1 dentro de regresión, también de Communities and Crime), además de `servo`, igual por nombre.
+* **Causa en `thyroid-allbp`:** D-C5 la atribuía al número de variables; también difieren la codificación del objetivo
+  y el nombre de familia, así que ninguna de las reglas podía detectarlo.
+
+**Sensibilidad sin los 17:** H3′ 58/66 = 0,88; H5a 50/55 = 0,91; H5b 50/61 = 0,82; $p_{\rm Holm}$ = $1{,}3\times10^{-6}$,
+$1{,}0\times10^{-6}$ y $2{,}1\times10^{-4}$. Las tres siguen apoyadas. El análisis primario no cambia. Los umbrales de
+la comparación se eligieron viendo las puntuaciones; todas las parejas con señal están en
+`results/confirm/record_overlap.json`. No se detectan tablas recodificadas, reescaladas o solo con columnas de pocos
+valores, de modo que 17 es una **cota inferior**.
+
+**Causa real de D-C3.** El fallo nativo que rechazó `openml-46055` y `openml-43471` se produce en
+`pandas.to_numeric` (llamado por `corpus.py`, línea 221), no en pyarrow como se escribió (`openml-43471` falla además al
+leerlo por separado). La regla, el rechazo y los resultados no cambian. El comentario de `select_confirm.py` conserva la
+atribución antigua porque el fichero está congelado.

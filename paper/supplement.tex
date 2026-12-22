@@ -5,6 +5,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{xr}
 \externaldocument{main}
@@ -24,6 +25,10 @@
 \ShortHeadings{Supplement: Heterogeneous Harm Between Adaptive Optimizers}{P\'erez Gonz\'alez}
 \firstpageno{1}
 
+\emergencystretch=4em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\sloppy
 \begin{document}
 
 \title{Supplementary Material for ``Beyond Scalar Couplings: Identifiability, Complexity and Local Certification
@@ -273,6 +278,7 @@ with $c>0$. Both reductions were verified exactly on random graphs. [\texttt{har
 \subsection{Scalability}\label{s:scal}
 2{,}000 episodes, $R=10$, three replicates (\texttt{results/exact/scalability.json}):
 \begin{center}\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
 Overlap structure & $q$ & induced width $w$ & variable elimination & branch-and-bound ($2\cdot10^5$ nodes)\\
@@ -282,7 +288,7 @@ Bands, $d=3$ / $d=6$ & 12--48 & 2 / 5 & 0.01--0.03 s & complete up to $q=16$; ga
 Random, $d=3$ & 12/16/24/32/48 & 11/15/21--22/27--28/39 & 0.01/0.02/1.4--2.8 s/skipped/skipped & complete up to 16\\
 Random, $d=6$ & 24/32/48 & 23/31/46 & skipped ($w>22$) & gap 0.08--2.1\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 % ---------------------------------------------------------------------------------------------------------
@@ -294,7 +300,7 @@ Lean 4.19.0 (\texttt{leanprover/lean4:v4.19.0}) with Mathlib v4.19.0, built from
 \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
 
 \begin{center}\small
-\begin{tabular}{p{4.3cm}p{3.4cm}p{6.8cm}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{>{\raggedright}p{3.7cm}>{\raggedright}p{3.4cm}>{\raggedright\arraybackslash}p{7.4cm}}
 \toprule
 Paper result & File & Lean theorems\\
 \midrule
@@ -306,7 +312,7 @@ Props.~\ref{prop:swap}, \ref{prop:asym}, reverse crossing & Identification & \te
 Theorem~\ref{thm:vd} (minimax, product) & LocalMinimax, OverlapMoments & \texttt{minimax\_lower}, \texttt{minimax\_attained}, \texttt{lambda\_star}, \texttt{second\_moment\_le}, \texttt{uniform\_local\_moments}\\
 Theorem~\ref{thm:box} (local moment) & LocalMinimax & \texttt{local\_second\_moment}, \texttt{kappa\_half\_uniform}\\
 Sequential IS identity & ImportanceIdentity & \texttt{change\_of\_measure}, \texttt{importance\_identity}\\
-Theorem~\ref{thm:com} (end to end) & LazySampling, OverlapTheorem & \texttt{lazy\_sampling}, \texttt{actM\_fresh}, \texttt{run\_invA}, \texttt{emit\_is\_reference}, \texttt{kernel\_eq\_off\_shared}, \texttt{kernel\_shared}, \texttt{overlap\_change\_of\_measure}\\
+Theorem~\ref{thm:com} (fixed $U$, chronological masks, all-reads set) & LazySampling, OverlapTheorem & \texttt{lazy\_sampling}, \texttt{actM\_fresh}, \texttt{run\_invA}, \texttt{emit\_is\_reference}, \texttt{kernel\_eq\_off\_shared}, \texttt{kernel\_shared}, \texttt{overlap\_change\_of\_measure}\\
 Theorem~\ref{thm:trunc} (sandwich) & Truncation & \texttt{truncation\_sandwich}\\
 Theorem~\ref{thm:lower} & LowerBound & \texttt{weighted\_step}, \texttt{weighted\_step\_eq}, \texttt{prod\_mix\_eq\_sum}, \texttt{mix\_moment\_ge}\\
 Branch-and-bound dominance & BranchBound & \texttt{objective\_le\_partialBound}, \texttt{completion\_le}\\
@@ -376,17 +382,25 @@ accepted if it builds without error and passes the target rules; 90 per task. Ta
 
 \paragraph{Deviations D-C1 to D-C4 (all before any outcome was seen).} \textbf{D-C1}: the first selection run accepted derived
 copies of development datasets; derived names were excluded. \textbf{D-C2}: renamed re-uploads remained; a content
-rule was added and the \texttt{openml.org} host allowed. \textbf{D-C3}: a native crash of the Parquet reader aborted
+rule was added and the \texttt{openml.org} host allowed. \textbf{D-C3}: a native crash (in \texttt{pandas.to\_numeric}) aborted
 the selection; each build now runs in an isolated process and a crash counts as a build error (already a rejection
 reason). \textbf{D-C4}: the first analysis run failed while serializing its output (a \texttt{numpy.bool\_}), before
 printing anything; the conversion was fixed. Each deviation was committed with re-frozen hashes before the next run.
-\textbf{D-C5 (post hoc, after the outcomes)}: an internal adversarial review found 13 accepted datasets that plausibly
-share records with the development corpus (\texttt{experiments/confirm/overlap\_audit.py},
-\texttt{results/confirm/overlap\_audit.json}); the frozen content rule missed them because it required equal feature
-counts, and the name rule did not strip the prefix \texttt{TabClustPFN-openml-}. The primary analysis is unchanged;
-a sensitivity analysis without them is reported in the main text. Five dataset names occur in both panels, and two
-regression datasets (\texttt{S1}, \texttt{S3}) appear to be synthetic clustering benchmarks that the artificial-data
-filter missed.
+\textbf{D-C5 and D-C6 (post hoc, after the outcomes)}: overlap with the development corpus. D-C5 listed 13 suspects from
+documentation and a fingerprint rule; the row-level comparison of D-C6 (\texttt{record\_overlap.py}, 73{,}530 pairs)
+supersedes it, adding six datasets and removing two false positives.
+
+\paragraph{Row-level comparison.} Columns of the smaller table with at least five distinct values are aligned one-to-one
+with columns of the larger one when at least $80\%$ of the rows are matched by equal values with multiplicity. The match
+rate is the fraction of (up to 2{,}000 sampled) rows whose tuple over the aligned columns occurs in the larger table; the
+chance level repeats this after permuting each column independently. A pair overlaps if the match is at least $0.8$, the
+chance level at most $0.05$, and the evidence uses at least three columns (or five are aligned). These thresholds were
+chosen after seeing the scores; against the development corpus the accepted scores are at least $0.85$ and the next one
+is $0.75$ (shared zeros). All pairs with signal are in \texttt{results/confirm/record\_overlap.json}. The three
+documented cases are \texttt{TabClustPFN-openml-16} (same digits as \texttt{mfeat-factors}, other features),
+\texttt{TabClustPFN-uci-breast} (recoded \texttt{breast\_cancer}) and \texttt{BNG(mv)} (a synthetic resample of
+\texttt{mv}). Two regression datasets (\texttt{S1}, \texttt{S3}) also appear to be synthetic clustering benchmarks that
+the artificial-data filter missed. Suspects remain in the pool from which transfer sources are chosen for the others.
 
 \subsection{Exploratory E1}
 \begin{table}[h]

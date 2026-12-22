@@ -1,5 +1,9 @@
 # Lista de envío y elección de sede (fase 8)
 
+> **Atención (22-12-2026):** el repositorio de GitHub es **público**, de modo que este borrador, la carta y la revisión
+> interna son visibles para cualquiera. No es un preprint ni un envío, pero conviene decidir si se hace privado hasta
+> el envío (TMLR usa doble ciego; JMLR admite versiones públicas previas).
+
 **Estado: NO ENVIADO.** No se ha enviado el artículo, ni publicado preprint, ni generado DOI, ni aceptado
 condiciones editoriales. Todo ello requiere la autorización expresa del investigador.
 
@@ -27,7 +31,7 @@ condiciones editoriales. Todo ello requiere la autorización expresa del investi
 *Revisado tras la revisión adversarial interna (revisión mayor aceptada): el artículo es ahora teórico-metodológico
 con un estudio confirmatorio modesto; la parte de reutilización es técnica conocida aplicada a este marco.*
 
-1. **JMLR.** Encaja con teoría + evaluación (§25 del prompt), sin tasas; extensión 19 + 9 = 28 páginas (< 35). Con el
+1. **JMLR.** Encaja con teoría + evaluación (§25 del prompt), sin tasas; extensión 20 + 10 = 30 páginas (< 35). Con el
    alcance corregido, el atractivo es menor: el revisor de JMLR pedirá un comparador no vacío y un diseño con potencia
    para detectar cambios. **Riesgo:** el artículo previo del autor está en revisión en JMLR; hay que declararlo en la carta
    (punto 1) y decidir si conviene esperar su decisión (este trabajo se apoya en él).
@@ -47,7 +51,7 @@ con un estudio confirmatorio modesto; la parte de reutilización es técnica con
 - [ ] Completar autor, afiliación, correo y título corto (portada de `main.tex`).
 - [ ] Completar agradecimientos, financiación y conflictos (JMLR exige ambas declaraciones).
 - [ ] Decidir y redactar la declaración de uso de herramientas de IA.
-- [x] Resumen ≤ 200 palabras (200 en el texto extraído del PDF, contando los símbolos matemáticos como palabras; ≈190 en prosa), 5 palabras clave, título corto de 46 caracteres.
+- [x] Resumen ≤ 200 palabras (198 en el texto extraído del PDF, contando los símbolos matemáticos como palabras; ≈190 en prosa), 5 palabras clave, título corto de 46 caracteres.
 - [x] Todas las cifras generadas desde `results/` (`scripts/make_paper_assets.py`).
 - [x] Matriz afirmación–evidencia (`claim_evidence_matrix.csv`) y limitaciones (`limitations.md`).
 - [x] Problemas mayores M1–M9 de `reviewer_2_report.md` aceptados y corregidos en el texto (`reviewer_2_response.md`).

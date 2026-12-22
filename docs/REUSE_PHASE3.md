@@ -5,7 +5,11 @@ como en `docs/MATH_PHASE1_2.md`.*
 
 ---
 
-## R.1 Teorema 5 formalizado de extremo a extremo [DEM][LEAN]
+## R.1 Teorema 5 formalizado desde el modelo de dos campos [DEM][LEAN, alcance limitado]
+
+> *Precisión del 22-12-2026:* Lean cubre información común fija, máscaras cronológicas deterministas y conjunto
+> compartido = todas las lecturas de A. No cubre el conjunto «todas menos la última» de los experimentos ni las
+> máscaras espaciales, adaptativas o heterogéneas (demostradas y comprobadas por enumeración).
 
 La revisión adversarial (POPPER, hallazgo D) señaló que Lean solo verificaba la identidad genérica de IS
 secuencial, no el paso del modelo "objetivo = propuesta fuera de las ranuras compartidas", que es donde falla

@@ -1,11 +1,11 @@
 # Fase 7 — Confirmación (opción A: conjunto OpenML nuevo, con exclusión del corpus de desarrollo)
 
 > **Actualización del 18-12-2026 (fase 8, tras la revisión adversarial interna).** Tres correcciones a este
-> informe: (1) la exclusión del corpus de desarrollo fue **incompleta**: 13 de los 180 datasets probablemente
-> comparten registros con él (desviación post hoc D-C5); sin ellos las tres hipótesis siguen apoyadas (H3′ 58/66,
-> H5a 49/55, H5b 54/65). (2) **H2 no tenía potencia**: la cota inferior $L(\eta)$ vale 0 en los 543 casos
+> informe: (1) la exclusión del corpus de desarrollo fue **incompleta**: 17 de los 180 datasets proceden
+> de la misma fuente que uno de él, 14 de ellos verificados fila a fila (desviaciones post hoc D-C5 y D-C6); sin ellos
+> las tres hipótesis siguen apoyadas (H3′ 58/66, H5a 50/55, H5b 50/61). (2) **H2 no tenía potencia**: la cota inferior $L(\eta)$ vale 0 en los 543 casos
 > escalarmente seguros, de modo que "0/720" no es informativo (no se podía certificar un cambio salvo que la
-> heterogeneidad subiera el daño ≈0,13 en $r=0{,}5$, y nunca en $r=0{,}9$). (3) "Robusto" coincide en un 97–100 % con
+> heterogeneidad subiera el daño ≈0,13 en $r=0{,}5$, y en $r=0{,}9$ solo con $\eta=0{,}05$ y una subida ≈0,36). (3) "Robusto" coincide en un 97–100 % con
 > $\mathrm{UCB}(h(\tfrac12))\le0{,}07$; las caídas en $\eta\ge0{,}15$ con $r=0{,}9$ y en $\eta=0{,}25$ son el **suelo**
 > del certificado (independiente de los datos), y los comparadores global y lipschitziano no pueden certificar nada
 > por construcción. Las conclusiones de la §5 deben leerse con estas correcciones; ver `paper/main.tex` §9.
@@ -68,8 +68,8 @@ Piloto de desarrollo: 25/30 (0,83) y 27/30 (0,90). Las proporciones confirmatori
 
 **H2 (descriptiva):** cambios de decisión heterogéneos certificados ($\mathrm{UCB}(h(r))\le\alpha<L(\eta)$ para
 algún $\eta\le0{,}25$): **0 de 720** combinaciones (2 paneles × 2 brazos × 2 centros × 90). IC exacto al 95 %:
-$[0;\ 0{,}0051]$. Es decir, si los cambios certificables existen en esta población, ocurren en menos del 0,5 % de
-las combinaciones (al 95 %).
+$[0;\ 0{,}0051]$. **Este resultado no es informativo:** el diseño no tenía potencia (ver la actualización inicial) y las
+720 combinaciones no son independientes. *(Se retira la lectura anterior, que lo presentaba como evidencia de rareza.)*
 
 **Lectura correcta.** Cada certificado tiene error $\le\gamma$ por curva, **no** simultáneo entre datasets. Las
 hipótesis hablan de la frecuencia de certificados válidos entre datasets: ni siquiera si un 5 % de ellos fuera
@@ -96,7 +96,7 @@ los elementos estaban preespecificados en el plan, su implementación no. No hay
 * Mediana del radio certificado entre seguros: 0,15 con $r=0{,}5$ y 0,05 con $r=0{,}9$ (en $r=0{,}9$ el factor local es
   $\kappa\approx10$, como predijo la fase 6; la caja se recorta a $[0,1]$, de modo que con $\eta\ge0{,}15$ es
   $[0{,}9-\eta,1]$. *Corrección del 18-12-2026: antes decía que la caja "salía" de $[0,1]$, lo que no es exacto.*)
-* $\eta=0{,}25$: 0 en todas las filas (consistente con $\eta_{\rm cert}\asymp1/\sqrt{\kappa d}$).
+* $\eta=0{,}25$: 0 en todas las filas, **forzado por el suelo del certificado** (0,151 aun sin daño observado).
 * **Certificado global truncado** ($d\in\{3,\dots,11\}$): 0 datasets certificados; mediana 1,0. **Comparador
   lipschitziano** ($\mathrm{UCB}+q\eta$): 0. Igual que en el piloto: sin explotar la estructura local, la
   heterogeneidad no se certifica en absoluto.
@@ -131,16 +131,15 @@ robustez); no hay patrón consistente.
 
 ## 5. Conclusión (etiquetas: ENUM = datos; CONJ = interpretación)
 
-1. **ENUM.** En un conjunto nuevo de 180 datasets de OpenML disjunto del corpus de desarrollo, la robustez
+1. **ENUM.** En 180 datasets de OpenML (al menos 17 no son nuevos respecto al corpus de desarrollo), la robustez
    heterogénea local ($\pm0{,}10$ en 11 coordenadas) de una decisión escalarmente segura se certifica en el
    84–89 % de los casos, en los dos brazos y en clasificación y regresión. Las tres hipótesis confirmatorias
    se apoyan tras Holm.
-2. **ENUM.** No se ha certificado ningún cambio de decisión heterogéneo (0/720; cota superior 0,51 %).
-3. **ENUM.** Los métodos globales (truncado, lipschitziano) no certifican nada; solo el certificado local
-   adaptativo es informativo, y solo cerca del centro de la propuesta.
-4. **CONJ.** Para estas políticas y estos paneles, la heterogeneidad del acoplamiento en un entorno de $\pm0{,}10$
-   **no** cambia la decisión sobre daño cuando la decisión escalar es segura y la curva escalar no cruza el
-   umbral entre los extremos. El fenómeno de no identificabilidad (Teorema 3) es real en teoría, pero no
-   aparece como cambio certificable en la práctica estudiada.
+2. **ENUM.** No se ha certificado ningún cambio de decisión heterogéneo (0/720), pero el diseño no podía
+   certificarlos: no dice nada sobre su frecuencia.
+3. **ENUM.** Los métodos globales (truncado, lipschitziano) no certifican nada, **por construcción** con estos
+   tamaños; no es evidencia a favor del certificado local.
+4. **ENUM.** Cuando la cota escalar deja un margen de ≈0,03 ($\mathrm{UCB}\le0{,}07$), se certifica que una heterogeneidad
+   de $\pm0{,}10$ no cambia la decisión. Si la heterogeneidad cambia decisiones en los demás casos queda sin responder.
 5. Lo que **no** dice: nada sobre cajas grandes ($\eta\ge0{,}25$), centros alejados de la propuesta, ni otros
    optimizadores; la garantía es por curva (no simultánea).

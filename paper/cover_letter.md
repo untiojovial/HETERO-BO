@@ -14,19 +14,22 @@ Certification of Heterogeneous Harm Between Adaptive Optimizers", for publicatio
 Research.
 
 The paper asks what can be certified about the harm of one adaptive optimizer relative to another when the
-randomness shared between their runs is heterogeneous. It gives (i) a realizable non-identifiability theorem: the
-complete scalar evaluation does not determine heterogeneous safety; (ii) sharp limits of marginal information and
-genuine multi-mask constraints; (iii) a reuse identity with its exact conditions, a second-moment bound in the
-number of shared revelations with a matching lower bound for importance sampling, and a local certificate whose
-cost does not grow with that number inside a box of radius of order $(\kappa d)^{-1/2}$; (iv) NP-hardness with
-overlap two and a width-parameterized exact algorithm. Central steps are formalized in Lean 4. A preregistered
-confirmatory study on 180 new OpenML datasets supports robustness of scalar-safe decisions and finds no certified
-heterogeneous decision flip.
+randomness shared between their runs is heterogeneous. It shows (i) that the joint cost laws of
+scalar experiments do not identify heterogeneous safety, even for realizable policies, while the same experiments with
+logged traces do; (ii) sharp limits of marginal information and
+genuine multi-mask constraints; (iii) the exact conditions under which one importance-sampling design serves every
+sharing pattern (the identity and second-moment bound are known techniques, attributed in the paper), with an exact
+lower bound for per-revelation proposals and a local certificate for boxes of radius of order $(\kappa d)^{-1/2}$; (iv) NP-hardness with
+overlap two and a width-parameterized exact algorithm. Core steps are checked in Lean 4, with their scope stated. In a
+preregistered study on 180 OpenML datasets, 84--89% of scalar-safe decisions were certified robust to moderate
+heterogeneity, essentially when the scalar bound had some margin. The paper reports openly that part of the sample was
+found, after the analysis, to overlap the development corpus (conclusions unchanged without it) and that the study had
+no power to certify decision flips.
 
 **1. Related submissions.** The paper builds on the author's manuscript "Is Transfer Safe? It Depends on the
 Coupling: Certified Harm Curves for Comparing Adaptive Optimizers", currently under review at JMLR [manuscript
 number to be added]. That manuscript studies the homogeneous (scalar) coupling. The present paper studies
-heterogeneous couplings, proves new theorems not contained there, and uses new confirmatory data; it reuses the
+heterogeneous couplings, proves theorems not contained there, and uses a separate confirmatory sample; it reuses the
 policies, utility-table pipeline and development data of the earlier study only as a frozen experimental setting
 and as exploratory pilot data. [Author: attach the earlier manuscript as a supplementary document if requested,
 and decide whether to wait for its decision before submitting this one.]
