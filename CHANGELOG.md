@@ -4,6 +4,7 @@
 
 * `scripts/make_tmlr_anonymous.py`: PDF anónimo en plantilla TMLR (`paper/tmlr/`) y ZIP suplementario anónimo, con
   comprobación automática de rastros. Nada enviado.
+* La forma de Bernstein de la diagonal se atribuye expresamente al artículo anterior (Lema 1).
 * Versión JMLR: corregidos los encabezados de demostración; la revisión interna se describe como asistida por IA.
 
 ## 0.8.1 — 2026-12-22 (revisión de cierre de la fase 8)
