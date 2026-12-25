@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 — 2026-12-25 (versión para doble ciego)
+
+* `scripts/make_tmlr_anonymous.py`: PDF anónimo en plantilla TMLR (`paper/tmlr/`) y ZIP suplementario anónimo, con
+  comprobación automática de rastros. Nada enviado.
+* Versión JMLR: corregidos los encabezados de demostración; la revisión interna se describe como asistida por IA.
+
 ## 0.8.1 — 2026-12-22 (revisión de cierre de la fase 8)
 
 * Auditoría de solapamiento **fila a fila** (`record_overlap*.py`, D-C6): 17/180 datasets (antes 13); sensibilidad

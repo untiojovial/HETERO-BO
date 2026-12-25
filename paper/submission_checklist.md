@@ -26,24 +26,30 @@ condiciones editoriales. Todo ello requiere la autorización expresa del investi
 | Mathematics of Operations Research | **No verificado**: el servidor devolvió 403 | pubsonline.informs.org |
 | AISTATS | **No verificado**: la web no muestra convocatoria vigente ("next meeting 2027") | aistats.org |
 
-## 2. Recomendación de sede (decisión del investigador)
+## 2. Recomendación de sede (actualizada el 25-12-2026; decide el investigador)
 
-*Revisado tras la revisión adversarial interna (revisión mayor aceptada): el artículo es ahora teórico-metodológico
-con un estudio confirmatorio modesto; la parte de reutilización es técnica conocida aplicada a este marco.*
+1. **TMLR (recomendada).** Evalúa si las afirmaciones están respaldadas y si interesan a parte de su público, lo que encaja
+   con un artículo de alcance acotado. Sin tasas ni límite de extensión. **Consultar antes a los editores** si reutilizar
+   el entorno y los datos del artículo anterior (en revisión en otra revista) es compatible con su norma de originalidad:
+   los análisis son nuevos, pero la decisión es suya.
+2. **JMLR.** Si se acepta el artículo anterior y se añaden un comparador no vacío y un diseño con potencia para cambios.
+3. **COLT / Mathematics of Operations Research.** Solo con un resultado teórico más fuerte (cota inferior intrínseca o
+   conjunto identificado exacto). Requisitos no verificados.
 
-1. **JMLR.** Encaja con teoría + evaluación (§25 del prompt), sin tasas; extensión 20 + 10 = 30 páginas (< 35). Con el
-   alcance corregido, el atractivo es menor: el revisor de JMLR pedirá un comparador no vacío y un diseño con potencia
-   para detectar cambios. **Riesgo:** el artículo previo del autor está en revisión en JMLR; hay que declararlo en la carta
-   (punto 1) y decidir si conviene esperar su decisión (este trabajo se apoya en él).
-2. **TMLR (alternativa razonable tras la revisión).** Sus criterios publicados priorizan que las afirmaciones estén
-   respaldadas y que interesen a parte de su audiencia, lo que encaja con un artículo honesto de alcance acotado.
-   **Obstáculo:** su política prohíbe reutilizar **resultados** de un trabajo enviado en paralelo a otra sede
-   archivada; el piloto reutiliza datos del artículo en revisión. Opciones: quitar el piloto (las hipótesis se
-   fijaron con él, lo que debe declararse igualmente) o consultar a los editores.
-3. **COLT / Mathematics of Operations Research.** Solo si se obtiene una cota inferior intrínseca (no solo para IS)
-   o la caracterización exacta del conjunto identificado; hoy no.
-4. No se recomienda NeurIPS/ICML: el resultado empírico es de robustez (no hay un método con ventaja), y el
-   formato corto obligaría a sacar las demostraciones al apéndice.
+## 2b. Versión para doble ciego (TMLR)
+
+* `paper/tmlr/submission.pdf`: artículo y apéndice en un solo PDF, plantilla oficial, sin autor.
+* `supplementary.zip` (10,5 MB; límite 100 MB): código, Lean, protocolos y resultados. No se guarda en el repositorio; se
+  genera con `python scripts/make_tmlr_anonymous.py --out DIR`, que **falla si queda algún rastro**.
+* Cambios: autor, cita y código del artículo anterior ocultos; proyecto, paquete, hashes de commits y repositorios
+  renombrados (eran localizables en GitHub). Comprobado en el ZIP descomprimido: 37 pruebas, `lake build` y los mismos
+  resultados de análisis y tablas.
+- [ ] **No subir `main.pdf`, `cover_letter.md` ni enlaces al repositorio** en OpenReview.
+- [ ] Declarar en los campos confidenciales de OpenReview: identidad, financiación, conflictos y el artículo relacionado
+  en revisión. Decidir si se adjunta también una versión anónima de ese artículo para los revisores.
+- [ ] El artículo menciona que la revisión adversarial interna fue asistida por IA; decidir el resto de la declaración.
+- [ ] El título coincide con el del repositorio público: quien lo busque encontrará el nombre del autor. La norma de TMLR
+  solo prohíbe enlazarlo, pero hacer privado el repositorio lo evita.
 
 ## 3. Lista de comprobación antes de enviar
 

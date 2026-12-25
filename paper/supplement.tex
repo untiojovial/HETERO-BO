@@ -26,6 +26,7 @@
 \firstpageno{1}
 
 \emergencystretch=4em
+\renewenvironment{proof}[1][Proof]{\par\noindent{\bf #1\ }}{\hfill\BlackBox\\[2mm]}
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\allowbreak}
 \sloppy
@@ -61,7 +62,7 @@ depend on $m$. With $m=\mathbf0$, $B$ sees only $(u,Z)$ and $A$ only $(u,X)$.
 \subsection{The pair of Theorem 2: joint law}
 Under $\rho\ind$ the law of $(C_A,C_B)$ is $\sum_m\rho^{|m|}(1-\rho)^{2-|m|}\mathcal L_m$, a polynomial of degree at most
 2 in $\rho$ with coefficients in the space of laws on $\{0,1\}^2$. The exact engine (\texttt{worlds.py}) and the
-verbatim reference script of the research proposal compute $\mathcal L_m$ in rational arithmetic; the two worlds
+independent reference script compute $\mathcal L_m$ in rational arithmetic; the two worlds
 agree at $\rho\in\{0,\frac14,\frac12,\frac34,1\}$, hence identically. In both worlds $\P(C_A=0)=\frac12$,
 $\P(C_B=1)=\frac16$ and $\P(C_A=0,C_B=1)=\frac1{12}$ for every $\rho$. The Lean file
 \texttt{NonIdentifiability.lean} enumerates the $2\cdot6^4=2592$ outcomes with natural-number folds and proves the
@@ -107,7 +108,7 @@ $\Rhet/\sqrt{2p_0}$ reached $0.926$. \emph{Domination.} For every coupling $\P(B
 $\Mk^+\le\sqrt{2p_\perp}$ by the same crossing argument applied to the extremal coupling. Makarov's value was checked
 against the exact linear program on 300 random marginal pairs. [C6, \texttt{tests/test\_bounds.py}]
 
-\paragraph{The algebraic example of the proposal is not realizable.} A multiaffine function with $\max h=1/256$
+\paragraph{An algebraic example that is not realizable.} A multiaffine function with $\max h=1/256$
 and $\max H=1$ has $p_0=H(\mathbf0)=0$, which forces $\Rhet=0$ by the crossing bound (Lean:
 \texttt{harm\_zero\_of\_indep\_zero}). The gap between algebraic and realizable worst cases is therefore real.
 
@@ -234,7 +235,7 @@ With $X_i=D_iW_{i,m}\in[0,b]$ and $\E X^2\le s^2$, Bernstein's inequality with a
 $1-\gamma$; then $\max_m\hat a_m+r_M-\Rhet\le r_B+r_M\le2r_B$.
 \end{proposition}
 \noindent For the cube $s^2=v^d$, $b=2^d$; for the box at $r=\frac12$, $s^2=(1+\kappa\eta^2)^d$ and
-$b=(1+2\eta)^d\le e^{2\eta d}$, subexponential when $\eta=c/\sqrt{\kappa d}$. A simulation of the adversarial review
+$b=(1+2\eta)^d\le e^{2\eta d}$, subexponential when $\eta=c/\sqrt{\kappa d}$. A simulation of an internal, AI-assisted adversarial review
 (independent shared slots, $R=3$, $D\equiv1$, $n$ chosen for $\varepsilon=0.1$) showed the excess of $\max_m\hat a_m$
 growing with $d$ and exceeding $2\varepsilon$ for $d\ge20$: the range term is needed for precision.
 

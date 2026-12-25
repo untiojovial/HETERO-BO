@@ -29,6 +29,7 @@
 \firstpageno{1}
 
 \emergencystretch=4em
+\renewenvironment{proof}[1][Proof]{\par\noindent{\bf #1\ }}{\hfill\BlackBox\\[2mm]}
 \begin{document}
 
 \title{Beyond Scalar Couplings: Identifiability, Complexity and Local Certification of Heterogeneous Harm Between Adaptive Optimizers}
@@ -618,7 +619,7 @@ selection runs accepted re-uploads), one isolated each dataset build in a subpro
 None changed a test, threshold or estimator; all were committed, with re-frozen hashes, before the outcome files.
 Table~\ref{tab:selection} gives the selection flow.
 
-\paragraph{Post-hoc overlap audit.} After the analysis, an internal adversarial review found that the exclusion was
+\paragraph{Post-hoc overlap audit.} After the analysis, an internal, AI-assisted adversarial review found that the exclusion was
 incomplete. We then compared the actual rows of the 180 datasets with those of the 319 development datasets and with
 each other, ignoring names, tasks and numbers of columns (deviation D-C6). Fourteen accepted datasets share their rows
 with a development dataset (match at least $0.85$, chance level at most $0.002$), among them the three Communities and
